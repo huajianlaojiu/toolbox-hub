@@ -45,6 +45,16 @@ export default function AboutPage() {
           <I18nText id="A tool page states what that one tool does, when it is the right job, how to run it, and where it stops. Limits on the page match the code. The site does not publish invented user counts, reviews, or awards. If a result is wrong, the contact address below is the way to report it." />
         </p>
 
+        <h2 className="text-xl font-semibold text-foreground"><I18nText id="Which version is maintained" /></h2>
+        <p>
+          <I18nText id="English is the version checked against the tools. A limit on an English page is a limit in the code. Other languages are machine-assisted translations of earlier copy. They are there so a visitor can find a control, and they can lag or mix with English. They are not a second site. If a translated sentence and the English page disagree, use the English page." />
+        </p>
+
+        <h2 className="text-xl font-semibold text-foreground"><I18nText id="How the directory is organized" /></h2>
+        <p>
+          <I18nText id="The homepage, and the PDF, image, and video sections, are the front door. The full directory under More tools keeps the calculators, text tools, and developer utilities. Those pages are real tools. The site does not drop them, and it does not pretend to be a PDF product only. Guides for the file jobs live on the blog, and each file-tool page points at the other page when that page is the job you actually have." />
+        </p>
+
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="Contact" /></h2>
         <p>
           <I18nText id="Toolbox Hub is an independent project. For a bug, a correction, or a tool request, email" />{" "}

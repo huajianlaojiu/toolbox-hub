@@ -4,6 +4,7 @@ import I18nLink from "@/components/i18n-link";
 import { I18nText } from "@/components/i18n-text";
 import { pageWrap } from "@/components/page-wrap";
 import SiteFaq from "@/components/site-faq";
+import WorkshopGuide from "@/components/workshop-guide";
 import ToolTile, { ToneWell } from "@/components/tool-tile";
 import {
   HOME_SHORTCUTS,
@@ -166,6 +167,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <WorkshopGuide />
       <SiteFaq />
     </div>
   );

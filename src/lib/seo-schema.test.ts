@@ -14,7 +14,7 @@ test("website schema does not advertise a search URL", () => {
 
 test("site FAQ uses Question and acceptedAnswer", () => {
   const items = siteFaqItems();
-  assert.equal(items.length, 5);
+  assert.equal(items.length, 6);
   const page = faqPageJsonLd(items);
   assert.equal(page["@type"], "FAQPage");
   for (const entity of page.mainEntity) {

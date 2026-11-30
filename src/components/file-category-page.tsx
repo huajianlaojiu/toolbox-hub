@@ -5,14 +5,20 @@ import { pageWrap } from "@/components/page-wrap";
 import ToolTile from "@/components/tool-tile";
 import { getIcon } from "@/lib/icon-map";
 import {
+  FILE_GUIDES,
   homeLabel,
+  IMAGE_DECISIONS,
   imageTools,
   orderedPdfListings,
+  PDF_DECISIONS,
   tileDescription,
   tileLabel,
+  VIDEO_DECISIONS,
   videoTools,
+  type FileDecision,
   type HomeTone,
 } from "@/lib/file-catalog";
+import I18nLink from "@/components/i18n-link";
 import type { ToolMeta } from "@/lib/tools-data";
 
 export type FileCategory = "pdf" | "images" | "video";
@@ -100,6 +106,12 @@ const COPY: Record<
   },
 };
 
+const DECISIONS: Record<FileCategory, FileDecision[]> = {
+  pdf: PDF_DECISIONS,
+  images: IMAGE_DECISIONS,
+  video: VIDEO_DECISIONS,
+};
+
 const GRID: Record<FileCategory, string> = {
   pdf: "grid-cols-2 min-[720px]:grid-cols-3 min-[1100px]:grid-cols-6",
   images: "grid-cols-2 min-[720px]:grid-cols-3 min-[1100px]:grid-cols-4",
@@ -141,6 +153,23 @@ export default function FileCategoryPage({ category }: { category: FileCategory 
         ))}
       </div>
 
+      <section className="mt-8 max-w-3xl">
+        <h2 className="text-xl font-semibold text-foreground">
+          <I18nText id="Open the page that matches the file" />
+        </h2>
+        <ul className="mt-3 space-y-3">
+          {DECISIONS[category].map((item) => (
+            <li key={`${item.href}#${item.hash ?? ""}`} className="text-sm leading-6 text-muted-foreground">
+              <I18nLink href={item.href} hash={item.hash} className="font-semibold text-primary">
+                <I18nText id={item.label} />
+              </I18nLink>
+              {" — "}
+              <I18nText id={item.when} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <div className={`mt-6 grid gap-2.5 ${GRID[category]}`}>
         {category === "pdf"
           ? pdf.map((action) => (
@@ -165,6 +194,16 @@ export default function FileCategoryPage({ category }: { category: FileCategory 
               />
             ))}
       </div>
+
+      {FILE_GUIDES.filter((guide) => guide.topic === category).map((guide) => (
+        <p key={guide.href} className="mt-8 max-w-3xl text-sm leading-7 text-muted-foreground">
+          <I18nText id="A longer walkthrough:" />{" "}
+          <I18nLink href={guide.href} className="font-semibold text-primary">
+            <I18nText id={guide.title} />
+          </I18nLink>
+          . <I18nText id={guide.detail} />
+        </p>
+      ))}
 
       {copy.sections.map((section) => (
         <section key={section.title} className="mt-10 max-w-3xl">

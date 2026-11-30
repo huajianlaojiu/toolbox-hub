@@ -1,6 +1,7 @@
 import { I18nProvider, type Messages, type ToolCardCopy } from "@/lib/i18n";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import LocaleNotice from "@/components/locale-notice";
 import ConsentBanner from "@/components/shared/consent-banner";
 
 /**
@@ -22,6 +23,7 @@ export default function SiteShell({
   return (
     <I18nProvider lang={lang} dict={dict} cards={cards}>
       <Header />
+      <LocaleNotice />
       <main className="flex-1">{children}</main>
       <Footer />
       {/* 同意管理横幅放在 Provider 内，文案可随当前语言字典翻译 */}

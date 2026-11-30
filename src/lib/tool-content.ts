@@ -1,5 +1,13 @@
-import type { ComponentType } from "react";
+import { toolAlternatives } from "@/lib/tool-alternatives";
 import { tools } from "@/lib/tools-data";
+
+export interface ToolAlternative {
+  /** 另一页才是这个任务。 */
+  when: string;
+  href: string;
+  label: string;
+  hash?: string;
+}
 
 export interface ToolContent {
   intro: string;
@@ -7,6 +15,8 @@ export interface ToolContent {
   faq: { q: string; a: string }[];
   tips?: string[];
   useCases?: string[];
+  /** 英文页上的「换一页」。译文整篇替换时不带这个字段，避免中英混排。 */
+  instead?: ToolAlternative[];
   introZh?: string;
   howToZh?: { step: string; detail: string }[];
   faqZh?: { q: string; a: string }[];
@@ -2901,7 +2911,7 @@ const overrides: Record<string, ToolContent> = {
   },
   "rotate-pdf": {
     intro:
-      "Rotate PDF is for a scan that came out sideways, or for the one landscape page inside a portrait document. It turns pages by 90, 180, or 270 degrees. Leave every page selected, or turn that off and pick page numbers. A long document can use a range such as 1-3, 5. The turn is added to any rotation already stored in the file, then the new PDF downloads. The page rotation flag changes. Text and images stay selectable when they were before. The file is not uploaded, and no account is required.",
+      "Rotate PDF is for a scan that came out sideways, or for the one landscape page inside a portrait document. It turns pages by 90, 180, or 270 degrees. Leave every page selected, or turn that off and pick page numbers. A long document can use a range such as 1-3, 5. The turn is added to any rotation already stored in the file, then the new PDF downloads. The page rotation flag changes. Text and images stay selectable when they were before. The file is not uploaded, and no account is required.\n\nUse it when the whole page is sideways. If the page is upright and only a photo on it is sideways, this tool turns the text as well. Export that page as a PNG from the PDF toolkit, rotate the picture, and leave the rest of the document alone. A range such as 1-3, 5 leaves every page you did not name as it was. The download is a new PDF. The file on your computer is not changed. A 90 degree turn makes a portrait page landscape, because the page itself changes orientation. A second 90 degree turn is 180 degrees from the file you started with, not a second copy of the first result, unless you upload the download and turn that.",
     howTo: [
       { step: "Choose a PDF", detail: "The page count appears after the file loads." },
       { step: "Pick a turn", detail: "Choose 90, 180, or 270 degrees." },
@@ -2921,7 +2931,7 @@ const overrides: Record<string, ToolContent> = {
   },
   "organize-pdf": {
     intro:
-      "Organize PDF is for a file whose pages are in the wrong order, or that still contains a blank or a cover you do not want. Each page is a large card with Up, Down, and Remove, so the same controls work with a thumb on a phone. Download builds a new PDF in the order left on screen. At least one page has to stay. The small line under a moved card is the page number it had in the original file. Thumbnails are small JPEG previews, so a very long PDF can still be heavy on a phone. The file stays in this browser, and no account is required.",
+      "Organize PDF is for a file whose pages are in the wrong order, or that still contains a blank or a cover you do not want. Each page is a large card with Up, Down, and Remove, so the same controls work with a thumb on a phone. Download builds a new PDF in the order left on screen. At least one page has to stay. The small line under a moved card is the page number it had in the original file. Thumbnails are small JPEG previews, so a very long PDF can still be heavy on a phone. The file stays in this browser, and no account is required.\n\nThis page reorders one PDF. It does not join two documents. If the pages you want live in separate files, merge them first, then come back here. Up and Down move a card by one place. There is no drag handle. The number under a card stays the original page number while the card moves, so you can see that page 7 is now first. Remove drops that page from the download only. It does not delete the file on your computer, and the last remaining page cannot be removed.",
     howTo: [
       { step: "Choose a PDF", detail: "Thumbnails appear as each page is drawn. A long file can take a moment." },
       { step: "Move or remove pages", detail: "Up and Down change the order. Remove drops a page. At least one page has to stay." },
@@ -2940,7 +2950,7 @@ const overrides: Record<string, ToolContent> = {
   },
   "watermark-pdf": {
     intro:
-      "Watermark PDF stamps every page before you send a draft or add a small logo. The stamp can be text, a PNG or JPG, or both. You set the position, the opacity, the rotation, the text size, and, for an image, how wide it is relative to the page. Those values are written into the downloaded PDF, not only drawn in a preview. WebP is not an image stamp here. Open the result in a viewer, because a stamp in the margin can cover a footer that was already there. The file is not uploaded, and no account is required.",
+      "Watermark PDF stamps every page before you send a draft or add a small logo. The stamp can be text, a PNG or JPG, or both. You set the position, the opacity, the rotation, the text size, and, for an image, how wide it is relative to the page. Those values are written into the downloaded PDF, not only drawn in a preview. WebP is not an image stamp here. Open the result in a viewer, because a stamp in the margin can cover a footer that was already there. The file is not uploaded, and no account is required.\n\nText and an image use the same position, so they stack when you use both. The stamp is drawn on top of the page content. It is not a header that flows around the words. A large stamp in the center will cover a paragraph. A corner and a lower opacity keep a draft mark visible without hiding the line under it. The controls start at the word DRAFT, 35 percent opacity, and 45 degrees. The image width is a share of the page width, from 10 to 80 percent, and it only appears after you choose a PNG or JPG. If the words and the logo need to sit in different corners, stamp once, then stamp the download again.",
     howTo: [
       { step: "Choose a PDF", detail: "One PDF per run." },
       { step: "Set the stamp", detail: "Type the text, add a PNG or JPG if you want one, then set position, opacity, and rotation." },
@@ -2959,7 +2969,7 @@ const overrides: Record<string, ToolContent> = {
   },
   "pdf-page-numbers": {
     intro:
-      "Page Numbers is for a packet that was merged from several files, or for a section that should not start at 1. It writes a number on every page. You choose a corner or the center of the top or bottom edge, Helvetica, Times, or Courier, a font size, the number the first page shows, and a label: the number alone, \"Page 5\", or \"5 of 12\". Later pages count up from the start value. The number sits in the margin you picked, so check a page that already has a footer. The file stays in this browser, and no account is required.",
+      "Page Numbers is for a packet that was merged from several files, or for a section that should not start at 1. It writes a number on every page. You choose a corner or the center of the top or bottom edge, Helvetica, Times, or Courier, a font size, the number the first page shows, and a label: the number alone, \"Page 5\", or \"5 of 12\". Later pages count up from the start value. The number sits in the margin you picked, so check a page that already has a footer. The file stays in this browser, and no account is required.\n\nThe number is drawn in Helvetica, Times, or Courier. It does not use a font already embedded in the PDF, so it will not match a custom typeface on the page. Start at is the number printed on the first page of this file. Later pages count up from that value. There is no switch here to leave the cover unnumbered and start at 1 on the second page. If the packet is still several files, merge it first so one count runs across the whole document. \"5 of 12\" uses the page count of the file you opened, not the count of a longer work this file was cut from.",
     howTo: [
       { step: "Choose a PDF", detail: "One file is numbered in a single pass." },
       { step: "Set the style", detail: "Pick a position, Helvetica, Times, or Courier, a size, a starting number, and a format." },
@@ -3123,7 +3133,9 @@ const overrides: Record<string, ToolContent> = {
 };
 
 export function getToolContent(slug: string): ToolContent {
-  return overrides[slug] ?? generic();
+  const base = overrides[slug] ?? generic();
+  const instead = toolAlternatives[slug];
+  return instead ? { ...base, instead } : base;
 }
 
 /** 供构建期翻译脚本读取英文源（generic 模板 + 自定义覆盖 + 工具列表） */

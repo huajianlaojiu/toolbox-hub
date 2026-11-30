@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { localePathIndexable } from "../src/lib/locale-index.ts";
+import { posts as postRecords } from "../src/lib/posts.ts";
 import { visibleTools } from "../src/lib/tools-data.ts";
 
 const ROOT = process.cwd();
@@ -39,17 +40,14 @@ const prefix = (code) => (code === "en" ? "" : `/${code}`);
 // redirect 旧地址是 noindex 中转页，visibleTools 已经排除，避免它们进 sitemap。
 const slugs = visibleTools.map((tool) => tool.slug);
 
-const postsData = readFileSync(join(ROOT, "src/lib/posts.ts"), "utf8");
-const postSlugs = [...postsData.matchAll(/^\s{4}slug: "([^"]+)"/gm)].map((m) => m[1]);
+const postSlugs = postRecords.map((post) => post.slug);
 
 // 译文完整度按「语言 × 文章」判断，而不是整语言一刀切。
-// 2026-11 起新增的原创英文指南刻意不做机翻，只发布英文版。若仍按整语言判断，
-// 这些新文章会在 15 种语言里全部进 sitemap，而页面本身却是英文壳 + noindex ——
-// 正是「noindex 却仍在 sitemap」的冲突信号。
-// 判定用 title：有译文的条目 title 不等于任一英文标题；缺该 slug 条目即视为无译文。
-const EN_POST_TITLES = new Set(
-  [...postsData.matchAll(/^ {4}title: "([^"]+)"/gm)].map((m) => m[1])
-);
+// 原创英文指南刻意不做机翻。没有译文的语言页是英文壳 + noindex，不能进 sitemap。
+// 另外：localePathIndexable 目前只放行英文。机器辅助译文即使 title 已翻译，
+// 也不再写进 sitemap。判定 title 仍保留，以便将来某一种语言重新允许收录时，
+// 缺译文的文章不会跟着进去。
+const EN_POST_TITLES = new Set(postRecords.map((post) => post.title));
 const postCache = new Map();
 function langPosts(code) {
   if (!postCache.has(code)) {
@@ -64,7 +62,8 @@ function hasPostTranslation(code, slug) {
   return !!(p && p.title && !EN_POST_TITLES.has(p.title));
 }
 function blogLangsFor(slug) {
-  return LANGS_PUB.filter((l) => hasPostTranslation(l.code, slug));
+  const loc = `/blog/${slug}/`;
+  return LANGS_PUB.filter((l) => localePathIndexable(l.code, loc) && hasPostTranslation(l.code, slug));
 }
 
 const STATIC_PAGES = [

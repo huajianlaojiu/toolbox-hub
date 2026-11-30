@@ -75,7 +75,47 @@ test("a stale or short translation is not treated as indexable", async () => {
   assert.equal(localePathIndexable("es", "/pdf/"), false);
   assert.equal(localePathIndexable("es", "/privacy/"), false);
   assert.equal(localePathIndexable("en", "/about/"), true);
-  assert.equal(localePathIndexable("de", "/tools/loan-calculator/"), true);
+  assert.equal(localePathIndexable("en", "/tools/loan-calculator/"), true);
+  // 译文可以很长，仍然不收录。机器译文不再当作另一套网站。
+  assert.equal(localePathIndexable("de", "/tools/loan-calculator/"), false);
+  assert.equal(localePathIndexable("zh", "/blog/shrink-a-pdf-for-email/"), false);
+  assert.equal(localePathIndexable("en", "/blog/shrink-a-pdf-for-email/"), true);
+});
+
+test("file decisions, guides, and tool alternatives point at real pages", async () => {
+  const { PDF_DECISIONS, IMAGE_DECISIONS, VIDEO_DECISIONS, FILE_GUIDES } = await import("../lib/file-catalog.ts");
+  const { toolAlternatives } = await import("../lib/tool-alternatives.ts");
+  const { visibleTools, categories } = await import("../lib/tools-data.ts");
+  const { posts } = await import("../lib/posts.ts");
+  const { PDF_MODE_IDS } = await import("../lib/pdf-modes.ts");
+  const slugs = new Set(visibleTools.map((tool) => tool.slug));
+  const postSlugs = new Set(posts.map((post) => post.slug));
+  const modes = new Set<string>(PDF_MODE_IDS);
+  for (const item of [...PDF_DECISIONS, ...IMAGE_DECISIONS, ...VIDEO_DECISIONS]) {
+    const match = /^\/tools\/([^/]+)\/$/.exec(item.href);
+    assert.ok(match && slugs.has(match[1]), item.href);
+    if (item.hash) assert.ok(modes.has(item.hash), item.hash);
+  }
+  assert.equal(new Set(FILE_GUIDES.map((guide) => guide.topic)).size, 3);
+  for (const guide of FILE_GUIDES) {
+    const match = /^\/blog\/([^/]+)\/$/.exec(guide.href);
+    assert.ok(match && postSlugs.has(match[1]), guide.href);
+  }
+  const front = ["Document", "Image", "Video", "Audio", "File"];
+  for (const category of front) assert.ok(categories.includes(category), category);
+  for (const [slug, alternatives] of Object.entries(toolAlternatives)) {
+    assert.ok(slugs.has(slug), slug);
+    assert.ok(alternatives.length >= 2, slug);
+    for (const alternative of alternatives) {
+      const match = /^\/tools\/([^/]+)\/$/.exec(alternative.href);
+      assert.ok(match && slugs.has(match[1]) && match[1] !== slug, `${slug} -> ${alternative.href}`);
+      if (alternative.hash) assert.ok(modes.has(alternative.hash), alternative.hash);
+    }
+  }
+  for (const slug of ["compress-pdf", "pdf-toolkit", "image-compressor", "video-trimmer", "add-subtitles"]) {
+    const content = getToolContent(slug);
+    assert.ok(content.instead && content.instead.length >= 2, slug);
+  }
 });
 
 test("purchase and license activation stay off until urls exist", () => {

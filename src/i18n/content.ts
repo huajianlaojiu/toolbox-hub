@@ -20,6 +20,15 @@ function interpolateContent(c: ToolContent, vars: Record<string, string>): ToolC
     faq: (c.faq || []).map((f) => ({ q: interpolate(f.q, vars), a: interpolate(f.a, vars) })),
     useCases: (c.useCases || []).map((u) => interpolate(u, vars)),
     tips: (c.tips || []).map((t) => interpolate(t, vars)),
+    ...(c.instead
+      ? {
+          instead: c.instead.map((item) => ({
+            ...item,
+            when: interpolate(item.when, vars),
+            label: interpolate(item.label, vars),
+          })),
+        }
+      : {}),
   };
 }
 
