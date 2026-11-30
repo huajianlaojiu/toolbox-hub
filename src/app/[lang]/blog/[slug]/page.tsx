@@ -1,10 +1,11 @@
 export { default } from "../../../(public)/blog/[slug]/page";
 import type { Metadata } from "next";
-import { LOCALES, isPublished } from "@/lib/locales";
+import { LOCALES } from "@/lib/locales";
 import { posts, getPost } from "@/lib/posts";
 import { languageAlternates } from "@/lib/alternates";
+import { localePathIndexable } from "@/lib/locale-index";
 import { st } from "@/lib/lang-meta";
-import { getPostI18n, isPostTranslated } from "@/i18n/posts";
+import { getPostI18n } from "@/i18n/posts";
 import { OG_IMAGE } from "@/lib/site-meta";
 
 export function generateStaticParams() {
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const post = getPost(slug);
   if (!post) return {};
   const path = `/blog/${post.slug}/`;
-  // 自指 canonical：翻译版指向自己，否则会被当成英文版的重复页
+  // 只有允许收录的语言自指 canonical。目前非英文一律指向英文，并 noindex。
   const selfPath = lang === "en" ? path : `/${lang}${path}`;
   // 文章译文在 src/i18n/posts/<lang>.json（按 slug），不在 messages 字典里。
   // 之前用 st(lang, post.metaTitle) 查 messages，必然查不到 → 90 个语言博客页
@@ -40,16 +41,11 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   // 待一次翻译会话重翻 posts/<lang>.json 并补齐字典后，把本行替换为
   // translated.description 即可恢复本地化描述。
   const description = st(lang, post.description);
-  // 8 种语言的 6 篇博文正文仍是英文源串（见 isPostTranslated 注释）：
-  // 这些页不该被收录，也不该被 hreflang 声明成该语言的官方版本。
-  const postReady = isPostTranslated(lang, slug);
+  // hreflang 只保留 localePathIndexable 放行的语言。目前只有英文。
+  // 机器译文即使正文已翻译，也不自指 canonical，避免和 noindex 冲突。
+  const indexable = localePathIndexable(lang, path);
   const blogAlts = languageAlternates(path);
-  for (const l of LOCALES) {
-    if (l.code !== "en" && !isPostTranslated(l.code, slug)) delete blogAlts[l.hreflang];
-  }
-  // 英文壳页的 canonical 指向英文原文，配合 noindex 让搜索引擎合并重复内容；
-  // 有真实译文的页仍自指 canonical，行为完全不变。
-  const canonical = postReady ? selfPath : path;
+  const canonical = indexable ? selfPath : path;
   const m: Metadata = {
     title,
     description,
@@ -65,7 +61,6 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       images: [OG_IMAGE],
     },
   };
-  // 未发布语言（译文仍是英文壳）或该文章未翻译，都不当作独立版本收录
-  if (!isPublished(lang) || !postReady) m.robots = { index: false, follow: true };
+  if (!indexable) m.robots = { index: false, follow: true };
   return m;
 }

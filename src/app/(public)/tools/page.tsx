@@ -24,11 +24,22 @@ export const metadata: Metadata = {
   },
 };
 
+/** 目录先排文件工具，其余类别保持原来的相对顺序。 */
+const FRONT_DOOR = ["Document", "Image", "Video", "Audio", "File"];
+
 function groupByCategory(): { category: string; items: ToolMeta[] }[] {
-  return categories.map((cat) => ({
+  const groups = categories.map((cat) => ({
     category: cat,
     items: visibleTools.filter((t) => t.category === cat),
   }));
+  return [...groups].sort((a, b) => {
+    const ai = FRONT_DOOR.indexOf(a.category);
+    const bi = FRONT_DOOR.indexOf(b.category);
+    const ar = ai === -1 ? FRONT_DOOR.length : ai;
+    const br = bi === -1 ? FRONT_DOOR.length : bi;
+    if (ar !== br) return ar - br;
+    return 0;
+  });
 }
 
 const anchor = (cat: string) => cat.toLowerCase();
@@ -43,7 +54,7 @@ const jsonLd = {
   mainEntity: {
     "@type": "ItemList",
     numberOfItems: visibleTools.length,
-    itemListElement: visibleTools.map((t, i) => ({
+    itemListElement: groupByCategory().flatMap((group) => group.items).map((t, i) => ({
       "@type": "ListItem",
       position: i + 1,
       url: `https://toolbox-hub.io/tools/${t.slug}/`,
@@ -73,7 +84,7 @@ export default function ToolsIndex() {
           <I18nText id="All {count} Tools" vars={{ count: String(visibleTools.length) }} />
         </h1>
         <p className="mt-4 max-w-3xl leading-7 text-muted-foreground">
-          <I18nText id="Every tool on Toolbox Hub, grouped by the kind of job it does. Most tools process your input on your own device: there is nothing to install and no account to create. A few need to download a processing engine from a CDN on first use. Pick a category below, or jump straight to the section you need." />
+          <I18nText id="PDF, image, and video tools are listed first. They are the front door. The rest of this directory is the other working tools: text, calculators, converters, design helpers, and developer utilities. Most tools run on this device. A few download a processing engine the first time you use them. A tool that is not on this page is not offered." />
         </p>
       </header>
 

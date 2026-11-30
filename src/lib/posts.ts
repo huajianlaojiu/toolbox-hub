@@ -1,3 +1,5 @@
+import { fileGuidePosts } from "./file-guides";
+
 export interface Block {
   /** 二级标题 */
   h?: string;
@@ -1846,6 +1848,7 @@ export const posts: Post[] = [
       },
     ],
   },
+  ...fileGuidePosts,
 ];
 
 export function getPost(slug: string): Post | undefined {

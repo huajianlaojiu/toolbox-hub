@@ -366,6 +366,199 @@ export const START_ITEMS: HomeLink[] = [
   },
 ];
 
+export interface FileDecision {
+  /** 你手里的文件是什么样。 */
+  when: string;
+  label: string;
+  href: string;
+  hash?: string;
+  /** 首页只放最常见的几条，分类页列出全部。 */
+  home?: boolean;
+}
+
+export const PDF_DECISIONS: FileDecision[] = [
+  {
+    when: "One PDF is too large to email, and the size comes from the pictures inside it.",
+    label: "Compress PDF",
+    href: "/tools/compress-pdf/",
+    home: true,
+  },
+  {
+    when: "Several PDFs should be one file, in the order you select them.",
+    label: "Merge PDF",
+    href: PDF_TOOL_PATH,
+    hash: "merge",
+    home: true,
+  },
+  {
+    when: "You only need a page range, or every page as its own file.",
+    label: "Split PDF",
+    href: PDF_TOOL_PATH,
+    hash: "split",
+    home: true,
+  },
+  {
+    when: "The file should not open for someone who does not have the password.",
+    label: "Protect PDF",
+    href: "/tools/protect-pdf/",
+    home: true,
+  },
+  {
+    when: "A whole page is sideways, or one landscape page sits inside a portrait document.",
+    label: "Rotate PDF",
+    href: "/tools/rotate-pdf/",
+  },
+  {
+    when: "Pages in one file are in the wrong order, or a blank page should be dropped.",
+    label: "Organize PDF",
+    href: "/tools/organize-pdf/",
+  },
+  {
+    when: "JPG or PNG files should become one PDF.",
+    label: "Images to PDF",
+    href: PDF_TOOL_PATH,
+    hash: "img2pdf",
+  },
+  {
+    when: "You need every page as a PNG.",
+    label: "PDF to Images",
+    href: PDF_TOOL_PATH,
+    hash: "pdf2img",
+  },
+  {
+    when: "You need the words, and the PDF already has a text layer. A scan will come back empty.",
+    label: "PDF to Text",
+    href: PDF_TOOL_PATH,
+    hash: "pdf2text",
+  },
+  {
+    when: "Every page should carry DRAFT, or a small PNG or JPG logo.",
+    label: "Watermark PDF",
+    href: "/tools/watermark-pdf/",
+  },
+  {
+    when: "A merged packet needs a number, Page 5, or 5 of 12.",
+    label: "Page Numbers",
+    href: "/tools/pdf-page-numbers/",
+  },
+];
+
+export const IMAGE_DECISIONS: FileDecision[] = [
+  {
+    when: "The picture is the right size in pixels and the file is still too heavy.",
+    label: "Compress Image",
+    href: "/tools/image-compressor/",
+    home: true,
+  },
+  {
+    when: "A 4000 pixel photo should be closer to 1200, or a set of pictures should share one width.",
+    label: "Resize Image",
+    href: "/tools/image-resizer/",
+    home: true,
+  },
+  {
+    when: "You need a square, 4:5, 16:9, 9:16, or one rectangle you drag.",
+    label: "Crop Image",
+    href: "/tools/image-cropper/",
+    home: true,
+  },
+  {
+    when: "The destination asked for JPG, PNG, WebP, BMP, or ICO.",
+    label: "Image Converter",
+    href: "/tools/image-format-converter/",
+    home: true,
+  },
+  {
+    when: "You need the words out of a screenshot, a slide, or a photo of a page.",
+    label: "Image to Text",
+    href: "/tools/image-to-text/",
+    home: true,
+  },
+  {
+    when: "The picture landed on its side, upside down, or mirrored.",
+    label: "Rotate Image",
+    href: "/tools/image-rotator/",
+  },
+  {
+    when: "A draft line or a logo should sit on the picture.",
+    label: "Watermark Image",
+    href: "/tools/image-watermark/",
+  },
+  {
+    when: "A small icon should become a data URI. The string is larger than the file.",
+    label: "Image to Base64",
+    href: "/tools/image-to-base64/",
+  },
+];
+
+export const VIDEO_DECISIONS: FileDecision[] = [
+  {
+    when: "You want to drop the silence at the start, or lift one span, and keep the original frames.",
+    label: "Video Trimmer",
+    href: "/tools/video-trimmer/",
+    home: true,
+  },
+  {
+    when: "The whole clip is too large for an email or a form.",
+    label: "Video Compressor",
+    href: "/tools/video-compressor/",
+    home: true,
+  },
+  {
+    when: "The frame should be 720p, or another even width and height.",
+    label: "Resize Video",
+    href: "/tools/video-resizer/",
+    home: true,
+  },
+  {
+    when: "Captions have to be in the picture, and the letters are in the bundled font.",
+    label: "Add Subtitles",
+    href: "/tools/add-subtitles/",
+    home: true,
+  },
+  {
+    when: "Two or more clips should play as one MP4. More than three clips uses the first three until purchase exists.",
+    label: "Video Merger",
+    href: "/tools/video-merger/",
+  },
+  {
+    when: "A player or an editor refused the container you have.",
+    label: "Video Converter",
+    href: "/tools/video-converter/",
+  },
+  {
+    when: "A landscape clip needs a 9:16, 1:1, or 4:5 frame.",
+    label: "Crop Video",
+    href: "/tools/video-cropper/",
+  },
+  {
+    when: "The words or the timing need an edit, and the video itself should stay untouched.",
+    label: "Subtitle Editor",
+    href: "/tools/subtitle-editor/",
+  },
+];
+
+export const FILE_GUIDES: { href: string; title: string; detail: string; topic: "pdf" | "images" | "video" }[] = [
+  {
+    href: "/blog/shrink-a-pdf-for-email/",
+    title: "Shrink a PDF before you email it",
+    detail: "When recompressing the pictures helps, and when a text-only file will not get smaller.",
+    topic: "pdf",
+  },
+  {
+    href: "/blog/which-image-file-to-send/",
+    title: "Which image file to send",
+    detail: "JPG, PNG, or WebP, and why changing the pixel size usually beats another compression pass.",
+    topic: "images",
+  },
+  {
+    href: "/blog/prepare-a-video-without-uploading/",
+    title: "Prepare a video without uploading it",
+    detail: "Trim, compress, resize, or burn in captions, and what a browser tab will not do.",
+    topic: "video",
+  },
+];
+
 /** 首页底部只留文件相关的常用工具，计算器和随机工具仍在完整目录里。 */
 export const MORE_LINKS: HomeLink[] = [
   "data-converter",

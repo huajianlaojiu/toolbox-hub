@@ -2,8 +2,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getTool, tools } from "@/lib/tools-data";
 import ToolRedirect from "@/components/tools/tool-redirect";
-import { toolTranslationIndexable } from "@/lib/locale-index";
-import { LOCALES, isPublished } from "@/lib/locales";
+import { localePathIndexable } from "@/lib/locale-index";
+import { LOCALES } from "@/lib/locales";
 import { languageAlternates } from "@/lib/alternates";
 import { getMeta, getContent } from "@/i18n/content";
 import { getToolSeoOverride } from "@/lib/tool-seo";
@@ -53,7 +53,7 @@ export function generateToolMetadata(lang: string, slug: string): Metadata {
   // 高曝光页（GSC 实证「有展示、零点击」）用定制的绝对 title / description：
   // 绕开根布局 template，去掉通用英文后缀，并把具体收益写进 SERP 摘要。
   // 未覆盖的 1700+ 页完全走原逻辑，不触发全站重爬。
-  const indexable = lang === "en" || (isPublished(lang) && toolTranslationIndexable(lang, slug));
+  const indexable = localePathIndexable(lang, `/tools/${slug}/`);
   const seoForPage = getToolSeoOverride(indexable ? lang : "en", slug);
   const descForPage = seoForPage?.description ?? content.intro.slice(0, 158);
   const url = indexable && lang !== "en" ? `/${lang}/tools/${slug}/` : `/tools/${slug}/`;

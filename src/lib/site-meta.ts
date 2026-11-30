@@ -118,6 +118,10 @@ export function siteFaqItems(): SiteFaqItem[] {
       q: "How do I report a bug or suggest a tool?",
       a: "Use the contact page. Bug reports with a browser and device description get fixed first, and tool requests are prioritised by how many people search for them.",
     },
+    {
+      q: "Which language version of the site is maintained?",
+      a: "English. The English pages are the ones checked against what the tools actually do. Other languages are machine-assisted translations so a visitor can find a control. They can lag, and a sentence on a translated page can disagree with the English page. When they disagree, the English page is the one that matches the tool.",
+    },
   ];
 }
 

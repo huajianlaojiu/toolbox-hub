@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import I18nLink from "@/components/i18n-link";
-import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { posts } from "@/lib/posts";
 import { visibleTools } from "@/lib/tools-data";
@@ -12,12 +11,12 @@ import { OG_IMAGE } from "@/lib/site-meta";
 export const metadata: Metadata = {
   title: "Blog — Guides for Using Free Browser Tools",
   description:
-    "Practical guides on using free browser-based tools for development, writing and everyday calculations. No installs, no accounts; most tools process input locally.",
+    "Guides for a PDF, a picture, or a video, plus articles on the browser APIs behind the other tools. English is the maintained version.",
   alternates: { canonical: "/blog/", languages: languageAlternates("/blog/") },
   openGraph: {
     title: "Blog — Toolbox Hub",
     description:
-      "Practical guides on using free browser-based tools for development, writing and everyday calculations.",
+      "Guides for a PDF, a picture, or a video, plus articles on the browser APIs behind the other tools.",
     url: "/blog/",
     type: "website",
     images: [OG_IMAGE],
@@ -29,8 +28,10 @@ const jsonLd = {
   "@type": "Blog",
   name: "Toolbox Hub Blog",
   description:
-    "Practical guides on using free browser-based tools for development, writing and everyday calculations.",
-  blogPost: posts.map((p) => ({
+    "Guides for a PDF, a picture, or a video, plus articles on the browser APIs behind the other tools. English is the maintained version.",
+  blogPost: [...posts]
+    .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
+    .map((p) => ({
     "@type": "BlogPosting",
     headline: p.title,
     description: p.description,
@@ -41,6 +42,7 @@ const jsonLd = {
 };
 
 export default function BlogIndex() {
+  const ordered = [...posts].sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
   return (
     <div className="mx-auto max-w-4xl px-4 py-8">
       <script
@@ -59,12 +61,12 @@ export default function BlogIndex() {
       <header className="mb-10">
         <h1 className="text-3xl font-bold tracking-tight"><I18nText id="Toolbox Hub Blog" /></h1>
         <p className="mt-3 text-muted-foreground leading-7">
-          <I18nText id="Practical guides on getting real work done with browser-based tools. Every guide below is written around tools that run locally — no software to install, no account to create, and nothing you type sent anywhere." />
+          <I18nText id="The newest articles follow one PDF, picture, or video through the pages that can change it. Older articles explain a browser API, a count, or a calculator. English is the version that is maintained." />
         </p>
       </header>
 
       <div className="space-y-6">
-        {posts.map((post) => (
+        {ordered.map((post) => (
           <PostCard key={post.slug} post={post} />
         ))}
       </div>

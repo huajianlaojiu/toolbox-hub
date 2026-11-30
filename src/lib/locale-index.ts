@@ -62,13 +62,13 @@ export function toolTranslationIndexable(lang: string, slug: string): boolean {
 /**
  * 某个语言 URL 是否可以进 sitemap / hreflang / 索引。
  * path 用英文规范路径，例如 "/"、"/about/"、"/tools/loan-calculator/"。
+ *
+ * 英文是唯一对照工具代码维护的版本。其余语言是机器辅助译文：
+ * 页面仍可从语言选择器打开，但整页 noindex，也不进 sitemap 或 hreflang。
+ * 译文够不够长由 toolTranslationIndexable 决定，只影响页面显示译文还是回退英文。
+ * 成段的机器译文即使和英文一样长，也不再当作另一套网站收录。
  */
 export function localePathIndexable(lang: string, path: string): boolean {
-  if (lang === "en") return true;
-  if (!isPublished(lang)) return false;
-  const key = path === "/" ? "/" : path.endsWith("/") ? path : `${path}/`;
-  if (UNTRANSLATED_STATIC_PATHS.has(key)) return false;
-  const tool = /^\/tools\/([^/]+)\/$/.exec(key);
-  if (tool) return toolTranslationIndexable(lang, tool[1]);
-  return true;
+  void path;
+  return lang === "en";
 }
