@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import FileCategoryPage from "@/components/file-category-page";
 import { languageAlternates } from "@/lib/alternates";
+import { IMAGE_PAGE_DESCRIPTION } from "@/lib/file-catalog";
 import { OG_IMAGE } from "@/lib/site-meta";
 
 const TITLE = "Image Tools: Compress, Resize, Crop, Rotate, and Watermark";
-const DESCRIPTION =
-  "Compress, resize, crop, rotate, watermark, or convert a picture, or read text from a photo. PNG compression is often modest. Files stay in your browser.";
+const DESCRIPTION = IMAGE_PAGE_DESCRIPTION;
 
 export const metadata: Metadata = {
   title: TITLE,

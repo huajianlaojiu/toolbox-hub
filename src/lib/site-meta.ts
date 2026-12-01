@@ -4,6 +4,12 @@ import { visibleTools } from "./tools-data";
 
 export const SITE_URL = "https://toolbox-hub.io";
 
+/** 关于页和联系页上的同一地址。结构化数据只引用这一处，不另造社交账号。 */
+export const CONTACT_EMAIL = "hello@toolbox-hub.io";
+
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+
 /**
  * 英文首页（x-default）。H1 / 介绍同时是 i18n key，其他语言有译文就用译文。
  * 标题不把 “Merge a PDF” 放在最前：合并是 /tools/pdf-toolkit/ 里的一个标签，没有单独的 merge-pdf 地址。
@@ -69,22 +75,42 @@ export const siteMetadata: Metadata = {
   },
 };
 
-/** WebSite 结构化数据。页头搜索只在浏览器里筛选工具，不会打开 `/?q=`，所以这里不写 SearchAction。 */
+/**
+ * 站点级结构化数据。页头搜索只在浏览器里筛选工具，不会打开 `/?q=`，所以不写 SearchAction。
+ * 不写评分、评价数量、sameAs 或 logo：没有可核实的评分，也没有已公布的社交主页。
+ * og.png 是分享图，不是组织标志。
+ */
 export function siteJsonLd(lang: string) {
-  return {
-    "@context": "https://schema.org",
+  const organization = {
+    "@type": "Organization",
+    "@id": ORGANIZATION_ID,
+    name: "Toolbox Hub",
+    url: `${SITE_URL}/`,
+    email: CONTACT_EMAIL,
+    description:
+      "Toolbox Hub publishes free browser tools for PDFs, images, and videos, plus other utilities. The public site is English only.",
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      email: CONTACT_EMAIL,
+      url: `${SITE_URL}/contact/`,
+      availableLanguage: "en",
+    },
+  };
+  const website = {
     "@type": "WebSite",
+    "@id": WEBSITE_ID,
     name: "Toolbox Hub",
     alternateName: "Toolbox Hub Free Online Tools",
     url: `${SITE_URL}/`,
     description:
-      "Free browser tools for PDFs, images, and videos, plus formatters, calculators, and everyday utilities. No sign-up; files and other input stay on your device.",
+      "Free browser tools for PDFs, images, and videos, plus formatters, calculators, and everyday utilities. The public site is English only. No sign-up; files and other input stay on your device.",
     inLanguage: lang,
-    publisher: {
-      "@type": "Organization",
-      name: "Toolbox Hub",
-      url: `${SITE_URL}/`,
-    },
+    publisher: { "@id": ORGANIZATION_ID },
+  };
+  return {
+    "@context": "https://schema.org",
+    "@graph": [organization, website],
   };
 }
 
@@ -120,9 +146,76 @@ export function siteFaqItems(): SiteFaqItem[] {
     },
     {
       q: "Which language version of the site is maintained?",
-      a: "English. The English pages are the ones checked against what the tools actually do. Other languages are machine-assisted translations so a visitor can find a control. They can lag, and a sentence on a translated page can disagree with the English page. When they disagree, the English page is the one that matches the tool.",
+      a: "English only. The public site is in English, and these pages are checked against what the tools actually do. There is no language switcher. Older addresses that begin with a former language prefix, such as /zh/ or /pl/, are static redirects to the English page with the same path. They are not translated editions.",
     },
   ];
+}
+
+/**
+ * 单个工具页的 JSON-LD。类型用 WebApplication：这些工具在浏览器里运行，
+ * 它是 SoftwareApplication 的子类型。不写评分、评价人数，也不写统一的耗时。
+ * 地址始终是英文规范 URL。免费报价只描述当前这一次使用，不把尚未开通的 Pro 写成可购买商品。
+ */
+export function toolPageJsonLd(input: {
+  slug: string;
+  title: string;
+  category: string;
+  intro: string;
+  howTo: { step: string; detail: string }[];
+  faq: { q: string; a: string }[];
+}) {
+  const pageUrl = `${SITE_URL}/tools/${input.slug}/`;
+  const graph: Record<string, unknown>[] = [
+    {
+      "@type": "WebApplication",
+      "@id": `${pageUrl}#app`,
+      name: input.title,
+      description: input.intro.slice(0, 300),
+      url: pageUrl,
+      applicationCategory: "UtilitiesApplication",
+      applicationSubCategory: input.category,
+      operatingSystem: "Any",
+      browserRequirements: "Requires JavaScript",
+      isAccessibleForFree: true,
+      inLanguage: "en",
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+        availability: "https://schema.org/InStock",
+        url: pageUrl,
+      },
+      publisher: { "@id": ORGANIZATION_ID },
+      isPartOf: { "@id": WEBSITE_ID },
+    },
+  ];
+  if (input.howTo.length > 0) {
+    graph.push({
+      "@type": "HowTo",
+      name: `How to use the ${input.title}`,
+      description: input.intro.slice(0, 200),
+      step: input.howTo.map((step, index) => ({
+        "@type": "HowToStep",
+        position: index + 1,
+        name: step.step,
+        text: step.detail,
+      })),
+    });
+  }
+  if (input.faq.length > 0) {
+    graph.push({
+      "@type": "FAQPage",
+      mainEntity: input.faq.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    });
+  }
+  return {
+    "@context": "https://schema.org",
+    "@graph": graph,
+  };
 }
 
 /** Schema.org FAQPage。只放在这些问答真正出现的页面上，避免和工具页自己的 FAQ 抢同一条富媒体结果。 */
