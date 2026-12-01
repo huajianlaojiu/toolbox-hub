@@ -3,7 +3,7 @@ import { visibleTools } from "@/lib/tools-data";
 import { I18nText } from "@/components/i18n-text";
 import I18nLink from "@/components/i18n-link";
 import { languageAlternates } from "@/lib/alternates";
-import { CONTACT_EMAIL, pageTitle } from "@/lib/site-meta";
+import { CONTACT_EMAIL, informationalPageJsonLd, pageTitle, siteFactRows } from "@/lib/site-meta";
 
 export const metadata: Metadata = {
   title: pageTitle("About Toolbox Hub"),
@@ -12,9 +12,40 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
+  const facts = siteFactRows();
+  const jsonLd = informationalPageJsonLd({
+    path: "/about/",
+    name: "About Toolbox Hub",
+    description: facts.map((row) => `${row.term}: ${row.detail}`).join(" "),
+    type: "AboutPage",
+  });
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <h1 className="text-3xl font-bold tracking-tight"><I18nText id="About Toolbox Hub" /></h1>
+      <dl className="mt-6 space-y-3 text-sm leading-6">
+        {facts.map((row) => (
+          <div key={row.term} className="grid gap-1 sm:grid-cols-[7rem_1fr] sm:gap-3">
+            <dt className="font-semibold text-foreground"><I18nText id={row.term} /></dt>
+            <dd className="text-muted-foreground">
+              {row.term === "Contact" ? (
+                <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-foreground underline underline-offset-4">
+                  {row.detail}
+                </a>
+              ) : row.term === "Site" ? (
+                <a href={row.detail} className="font-medium text-foreground underline underline-offset-4">
+                  {row.detail}
+                </a>
+              ) : (
+                <I18nText id={row.detail} />
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
 
       <div className="mt-6 space-y-5 text-sm leading-7 text-muted-foreground">
         <p>
@@ -26,7 +57,7 @@ export default function AboutPage() {
           <I18nText id="File tools run in your browser. You choose a PDF, a picture, or a video on this device, and the page builds the download there. The file is not uploaded to a server we operate. No account is required. Closing the tab drops the file from the tool." />
         </p>
         <p>
-          <I18nText id="Some jobs still need a network request, and it is not a copy of your file. The first video tool in a browser downloads an ffmpeg engine from a third-party CDN. Image to Text downloads an OCR language model the first time you use that language. A few embedded editors load their own code. The privacy policy names those requests." />
+          <I18nText id="Some jobs still need a network request, and it is not a copy of your file. The first video tool in a browser downloads an ffmpeg engine from a third-party CDN. Image to Text downloads an OCR language model the first time you use that language. The first MP3 conversion downloads the lamejs script from the unpkg CDN. A few embedded editors load their own code. The privacy policy names those requests." />
         </p>
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="What the file tools will not do" /></h2>

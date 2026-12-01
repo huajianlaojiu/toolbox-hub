@@ -5,7 +5,7 @@ import { PostArticle } from "@/components/post-article";
 import { languageAlternates } from "@/lib/alternates";
 import { LOCALES } from "@/lib/locales";
 import { isPostTranslated } from "@/i18n/posts";
-import { OG_IMAGE } from "@/lib/site-meta";
+import { OG_IMAGE, ORGANIZATION_ID } from "@/lib/site-meta";
 
 export const dynamicParams = false;
 
@@ -65,11 +65,12 @@ export default async function BlogPost({
         datePublished: post.date,
         dateModified: post.updated,
         articleSection: post.category,
+        inLanguage: "en",
         mainEntityOfPage: {
           "@type": "WebPage",
           "@id": `https://toolbox-hub.io/blog/${post.slug}/`,
         },
-        publisher: { "@type": "Organization", name: "Toolbox Hub" },
+        publisher: { "@id": ORGANIZATION_ID },
         url: `https://toolbox-hub.io/blog/${post.slug}/`,
       },
     ],

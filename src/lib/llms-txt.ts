@@ -67,8 +67,9 @@ function facts(): string[] {
     `Toolbox Hub is a free workshop of ${visibleTools.length} browser tools. The front door is PDF, images, and video. The rest of the directory includes text tools, converters, calculators, and other utilities.`,
     pricingProse(),
     "The public site is English only. There is no language switcher. Older URLs that begin with a former language prefix, such as /zh/ or /pl/, are static redirects to the English page with the same path. They are not translated editions. Cite the English URL.",
-    "Most tools process input in the browser and do not upload it to a server operated by Toolbox Hub. Some tools download a processing engine, or an OCR language model, from a third-party CDN the first time they are used. An AdSense account and ads.txt exist. Visible ad slots are empty, so pages do not currently show an ad unit. Google Analytics is not configured.",
+    "Most tools process input in the browser and do not upload it to a server operated by Toolbox Hub. Some tools download a processing engine, an OCR language model, or the lamejs MP3 encoder from a third-party CDN the first time they are used. An AdSense account and ads.txt exist. Visible ad slots are empty, so pages do not currently show an ad unit. Google Analytics is not configured.",
     "There is no PDF-to-Word conversion, no tool that removes a PDF password, and no editor that rewrites text already drawn on a PDF page. Merge PDF is a mode of the PDF toolkit, not its own address.",
+    "Cite the English HTML URL for a page. This site does not publish a markdown copy of each page.",
   ];
 }
 

@@ -6,7 +6,7 @@ import { useI18n } from "@/lib/i18n";
 /**
  * 提词器（自研，零依赖）
  * 功能：自动滚动 / 速度字号调节 / 镜像翻转（适配提词器硬件反射）/ 全屏 /
- *       导入 .txt / .srt（自动去时间码只留文本）/ localStorage 记忆
+ *       导入 .txt / .srt / .vtt（自动去时间码只留文本）/ localStorage 记忆
  */
 export default function Teleprompter() {
   const { L } = useI18n();
@@ -97,7 +97,7 @@ export default function Teleprompter() {
       <div className="space-y-4">
         <label className="flex flex-col items-center gap-4 rounded-xl border-2 border-dashed p-8 cursor-pointer hover:border-primary hover:bg-muted/30 transition-all">
           <Upload className="h-8 w-8 text-muted-foreground" />
-          <p className="text-sm text-muted-foreground">{L("Import a .txt or .srt script (optional)")}</p>
+          <p className="text-sm text-muted-foreground">{L("Import a .txt, .srt, or .vtt script (optional)")}</p>
           <input type="file" accept=".txt,.srt,.vtt,text/plain" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) importFile(f); }} />
         </label>
         <textarea

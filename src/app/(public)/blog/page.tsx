@@ -6,7 +6,7 @@ import { visibleTools } from "@/lib/tools-data";
 import { I18nText } from "@/components/i18n-text";
 import { PostCard } from "@/components/post-card";
 import { languageAlternates } from "@/lib/alternates";
-import { OG_IMAGE } from "@/lib/site-meta";
+import { OG_IMAGE, ORGANIZATION_ID, WEBSITE_ID } from "@/lib/site-meta";
 
 export const metadata: Metadata = {
   title: "Blog — Guides for Using Free Browser Tools",
@@ -29,6 +29,9 @@ const jsonLd = {
   name: "Toolbox Hub Blog",
   description:
     "Guides for a PDF, a picture, or a video, plus articles that say which other page to open. English is the maintained version.",
+  inLanguage: "en",
+  isPartOf: { "@id": WEBSITE_ID },
+  publisher: { "@id": ORGANIZATION_ID },
   blogPost: [...posts]
     .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
     .map((p) => ({

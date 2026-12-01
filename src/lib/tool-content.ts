@@ -197,6 +197,7 @@ const overrides: Record<string, ToolContent> = {
       { step: "Sanity-check pasted content", detail: "Hidden non-breaking spaces, zero-width characters and multiple blank lines change the counts. If a number looks wrong, strip formatting by pasting as plain text and compare again." },
     ],
     faq: [
+      { q: "How do I calculate the number of words?", a: "Paste or type the text. The word count is the trimmed text split on runs of whitespace, or zero when the box is empty or only whitespace. It updates on each keystroke. The text is not uploaded." },
       { q: "What exactly counts as a word here?", a: "The tool trims leading and trailing whitespace, then splits the remaining text on runs of whitespace. Runs collapse, so multiple spaces, tabs and line breaks between two words count as one separator. Hyphenated words, contractions and punctuation-attached words stay whole." },
       { q: "Why does my Chinese or Japanese text show almost no words?", a: "Because those scripts do not put spaces between words and this counter does not do morphological segmentation. 今天天气很好，我们去公园吧。 is 1 word and 14 characters. Use the character count, or insert spaces deliberately, when working with a CJK limit." },
       { q: "Does the character count include spaces?", a: "Yes. Characters is the raw string length. The separate Characters (no spaces) figure removes whitespace only — punctuation, emoji and other non-space characters are still counted." },
@@ -1333,6 +1334,7 @@ const overrides: Record<string, ToolContent> = {
       { step: "Roll again and compare", detail: "Recent rolls stay listed below, which is useful when you are checking how often a result comes up." },
     ],
     faq: [
+      { q: "Can I roll a single die?", a: "Yes. Set the number of dice from 1 to 20. The page opens on two six-sided dice. The sizes are d4, d6, d8, d10, d12, d20, and d100." },
       { q: "Are the rolls fair?", a: "Each die uses the browser random function, which gives an even spread across the possible values. It is fine for games and demonstrations, and not suitable for gambling or anything where money depends on unpredictability." },
       { q: "Can the same result come up twice?", a: "Yes. Every roll is independent, so repeats are expected rather than a sign of a problem." },
       { q: "What does 3d6 mean?", a: "Three six-sided dice, which is the standard tabletop notation. The first number is how many dice, the second is how many sides each die has." },
@@ -1780,6 +1782,8 @@ const overrides: Record<string, ToolContent> = {
       { step: "Try nearby values", detail: "Run a few numbers either side if you are hunting for the next prime." },
     ],
     faq: [
+      { q: "Is 2 a prime number?", a: "Yes. The checker accepts a whole number of 2 or more, and 2 is prime. 1 and anything smaller are turned away." },
+      { q: "What if I type a decimal?", a: "The checker keeps the whole-number part. 9.8 is checked as 9. Type an integer when you want that exact value." },
       { q: "Why does it stop at the square root?", a: "Because if a number has a factor larger than its square root, it must also have one smaller. Testing up to the square root is therefore enough, and much faster." },
       { q: "Is 1 prime?", a: "No. By definition a prime has exactly two distinct divisors, and 1 has only one. The tool asks for a number of 2 or more." },
       { q: "Are negative numbers handled?", a: "No. Primality is defined for positive integers above 1." },
@@ -2079,7 +2083,7 @@ const overrides: Record<string, ToolContent> = {
   },
   "area-converter": {
     intro:
-      "The Area Converter converts between square metres, square kilometres, square feet, square yards, acres, hectares and square inches, with the square metre as the reference unit. It is the tool for reading a floor plan in one system and a listing in another, or for checking whether a plot described in acres matches one described in hectares. All conversions run through a single reference unit, so any pair is one step rather than a chain of rounded guesses.",
+      "The Area Converter converts between square metres, square kilometres, square centimetres, square feet, square yards, acres, hectares and square inches, with the square metre as the reference unit. It is the tool for reading a floor plan in one system and a listing in another, or for checking whether a plot described in acres matches one described in hectares. All conversions run through a single reference unit, so any pair is one step rather than a chain of rounded guesses.",
     howTo: [
       { step: "Enter one number", detail: "Type the area you have. There is one value field." },
       { step: "Choose the units", detail: "Pick From and To. Square metres to square feet is the default." },
@@ -2087,6 +2091,7 @@ const overrides: Record<string, ToolContent> = {
       { step: "Convert the other way", detail: "Swap the units and click Convert again." },
     ],
     faq: [
+      { q: "Which units are in the menu?", a: "Square Meters, Square Kilometers, Square Centimeters, Square Feet, Square Yards, Acres, Hectares, and Square Inches. Square meters are the reference unit. Click Convert after you change a unit." },
       { q: "How many square feet are in a square metre?", a: "About 10.764. This page uses 0.092903 square metres per square foot, which is a rounded factor, and then shows at most six decimal places." },
       { q: "How big is an acre?", a: "Exactly 4,046.86 square metres, or 43,560 square feet. A hectare is 10,000 square metres, so an acre is roughly 0.405 of a hectare." },
       { q: "Why does my hectare figure differ from a land register?", a: "Because official records are often rounded to a few decimal places, and some use local units that differ slightly from the standard." },
@@ -2387,6 +2392,7 @@ const overrides: Record<string, ToolContent> = {
       { step: "Download the MP4", detail: "The merged file is ready for download as soon as encoding finishes." },
     ],
     faq: [
+      { q: "Are the clips uploaded?", a: "No. ffmpeg runs in this browser. The first run downloads the ffmpeg engine from a third-party CDN. The clips are not sent to a Toolbox Hub server." },
       { q: "Why did my merge fail?", a: "The concat filter needs matching streams. Different resolutions, codecs or missing audio tracks are the usual causes. Convert clips to MP4/H.264 first with the Video Converter." },
       { q: "Is there a limit on how many clips?", a: "The list accepts up to ten. Without Pro, the run uses the first three. Purchase of a larger batch is not available yet. Ten is also a practical limit for memory and encoding time." },
       { q: "How long does it take?", a: "Roughly the combined duration of all clips at encoding speed, plus a few seconds of setup. Ten short clips merge in well under a minute." },
@@ -2462,6 +2468,7 @@ const overrides: Record<string, ToolContent> = {
       { step: "Download", detail: "Preview and download the trimmed MP4. No watermark, no upload." },
     ],
     faq: [
+      { q: "How short can the trimmed clip be?", a: "A tenth of a second. A shorter span does not run. The download is an MP4, and the streams are copied rather than re-encoded." },
       { q: "Why is trimming so fast?", a: "The streams are copied. The picture is not re-encoded. Only the container around the kept span is rewritten." },
       { q: "The cut point is off the time I set. Why?", a: "A stream copy can only begin on a keyframe. Trim a little wide, or run the result through Video Converter when the cut has to land on a specific frame." },
       { q: "Does it work with any format?", a: "Anything ffmpeg can read: MP4, MOV, MKV, WebM and more. The output is always MP4." },
@@ -2604,7 +2611,7 @@ const overrides: Record<string, ToolContent> = {
   },
   "audio-converter": {
     intro:
-      "The Audio Converter changes audio files between WAV, MP3, M4A and OGG entirely in your browser, using the Web Audio API for decoding and encoding. No file is uploaded, which matters when the audio is unreleased music or a private recording.\n\nWAV and MP3 cover almost every need: WAV is the lossless intermediate editors expect, MP3 is the universal share format. M4A and OGG are rendered through MediaRecorder for browsers that support them. Sample rate conversion (44.1 kHz, 48 kHz, 22.05 kHz, 16 kHz) is built in, so you can prepare audio for video work, voice notes or telephony-grade files.\n\nPaste a track, pick a format, download. That is the whole tool.",
+      "The Audio Converter changes audio files between WAV, MP3, M4A and OGG in your browser. The browser decodes the file. WAV is written in the page. The first MP3 conversion downloads the lamejs script from the unpkg CDN and runs that JavaScript encoder in the page. M4A and OGG use MediaRecorder when the browser supports them. The audio file is not uploaded, which matters when the audio is unreleased music or a private recording.\n\nWAV and MP3 cover almost every need: WAV is the lossless intermediate editors expect, MP3 is the universal share format. M4A and OGG are rendered through MediaRecorder for browsers that support them. Sample rate conversion (44.1 kHz, 48 kHz, 22.05 kHz, 16 kHz) is built in, so you can prepare audio for video work, voice notes or telephony-grade files.\n\nDrop a file, pick a format, download. That is the whole tool.",
     howTo: [
       { step: "Add an audio file", detail: "Drop in MP3, WAV, OGG, M4A, FLAC or anything the browser can decode." },
       { step: "Pick the output", detail: "Choose WAV, MP3, M4A or OGG, plus sample rate and (for MP3) bitrate." },
@@ -2613,7 +2620,7 @@ const overrides: Record<string, ToolContent> = {
     ],
     faq: [
       { q: "Which formats can I convert from?", a: "Anything your browser can decode, which in practice means MP3, WAV, OGG, M4A/AAC, FLAC and Opus." },
-      { q: "Is MP3 encoding really local?", a: "Yes. The MP3 encoder (lamejs) runs as WebAssembly inside the page. The only download is the encoder library itself on first use." },
+      { q: "Is MP3 encoding really local?", a: "The audio file stays in this browser. The first MP3 conversion downloads the lamejs script from the unpkg CDN and runs that JavaScript encoder in the page. WAV is encoded in the page without that download." },
       { q: "Why is M4A or OGG sometimes unavailable?", a: "Those formats depend on MediaRecorder support, which varies by browser. WAV and MP3 always work." },
       { q: "Does sample rate conversion lose quality?", a: "Converting to a lower rate discards data by definition; converting upward does not add detail. Match the rate to the destination platform." },
     ],
@@ -2629,7 +2636,7 @@ const overrides: Record<string, ToolContent> = {
   },
   "audio-trimmer": {
     intro:
-      "The Audio Trimmer cuts any audio file down to the segment you need, in your browser, with a waveform so you can see what you are cutting. Drag the start and end markers, preview the selection, and export as MP3 or lossless WAV.\n\nEditing happens on the decoded audio buffer, so cuts are sample-accurate rather than snapped to keyframes like video trims. Decoding and encoding run through the Web Audio API and a local MP3 encoder; no file is uploaded.\n\nIt is the fastest way to make a ringtone, strip silence from a recording, or pull one track section out of a long file for a edit.",
+      "The Audio Trimmer cuts any audio file down to the segment you need, in your browser, with a waveform so you can see what you are cutting. Drag the start and end markers, preview the selection, and export as MP3 or lossless WAV.\n\nEditing happens on the decoded audio buffer, so cuts are sample-accurate rather than snapped to keyframes like video trims. Decoding uses the Web Audio API. MP3 export downloads the lamejs script from the unpkg CDN on first use. The audio file is not uploaded.\n\nIt is the fastest way to make a ringtone, strip silence from a recording, or pull one track section out of a long file for a edit.",
     howTo: [
       { step: "Add an audio file", detail: "Drop in a track; the waveform renders as soon as it decodes." },
       { step: "Set the cut", detail: "Drag start and end on the timeline sliders; the selected length updates live." },
@@ -2640,7 +2647,7 @@ const overrides: Record<string, ToolContent> = {
       { q: "How accurate are the cuts?", a: "Sample-accurate. The trim operates on decoded PCM, so the boundaries land exactly where you drop them, unlike keyframe-snapped video cuts." },
       { q: "Does trimming re-encode?", a: "The selection is re-encoded on export: MP3 at 192 kbps, or WAV if you need lossless. Quality loss is minimal." },
       { q: "Can I fade in or out?", a: "Not in this tool. Export the trim and apply fades in your editor, or keep the cut tight." },
-      { q: "Is the audio uploaded?", a: "No. Decoding, trimming and encoding all happen locally in your browser." },
+      { q: "Is the audio uploaded?", a: "No. The file stays in this browser. Decoding and the trim run here. MP3 export downloads the lamejs script from the unpkg CDN the first time you use it." },
     ],
     useCases: [
       "Cutting a 30-second ringtone from a full track.",
@@ -2704,9 +2711,9 @@ const overrides: Record<string, ToolContent> = {
   },
   "teleprompter": {
     intro:
-      "The teleprompter is a scrolling script for a recording, not a video editor. Paste the words, or import a .txt or .srt file. Subtitle timecodes are stripped, leaving the narration. The text then scrolls at a speed you set. Font size and line height are there for the distance between you and the screen. Mirror flips the line for a beam-splitter rig. Fullscreen fills the display while you record.\n\nSpace plays or pauses, the arrow keys change speed, and R restarts. The script is stored in this browser, so reopening the page brings it back. It is not uploaded, and no account is required. After the page has loaded, scrolling works without another network request.",
+      "The teleprompter is a scrolling script for a recording, not a video editor. Paste the words, or import a .txt, .srt, or .vtt file. Subtitle timecodes are stripped, leaving the narration. The text then scrolls at a speed you set. Font size and line height are there for the distance between you and the screen. Mirror flips the line for a beam-splitter rig. Fullscreen fills the display while you record.\n\nSpace plays or pauses, the arrow keys change speed, and R restarts. The script is stored in this browser, so reopening the page brings it back. It is not uploaded, and no account is required. After the page has loaded, scrolling works without another network request.",
     howTo: [
-      { step: "Add your script", detail: "Paste text or import a .txt / .srt file. Subtitle files are stripped to plain text automatically." },
+      { step: "Add your script", detail: "Paste text or import a .txt, .srt, or .vtt file. Subtitle files are stripped to plain text automatically." },
       { step: "Set your comfort", detail: "Adjust speed, font size and line height. The reading line marks your focal point." },
       { step: "Present", detail: "Press Space or Play. Mirror if your rig needs it, fullscreen for a clean screen." },
       { step: "Reuse", detail: "Your script stays in this browser; reopen the page to continue." },

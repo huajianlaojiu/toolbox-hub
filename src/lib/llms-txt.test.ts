@@ -23,6 +23,12 @@ test("llms.txt leads with the file front door and lists real English tools", () 
   assert.match(llms, /static redirects/);
   assert.match(llms, /no PDF-to-Word conversion/);
   assert.match(llms, /not its own address/);
+  assert.match(llms, /does not publish a markdown copy/);
+  assert.match(llms, /lamejs MP3 encoder/);
+  assert.match(llms, /free run uses the first three/);
+  assert.match(llms, /centimeters/);
+  assert.doesNotMatch(llms, /\.well-known/);
+  assert.doesNotMatch(llms, /WebAssembly/);
   assert.doesNotMatch(llms, /machine-assisted/);
   assert.doesNotMatch(llms, /other languages/i);
   if (purchaseAvailable()) {
@@ -115,4 +121,5 @@ test("robots.txt keeps crawlers allowed and points at llms.txt", () => {
   assert.match(robots, /https:\/\/toolbox-hub\.io\/llms\.txt/);
   assert.equal(robots.includes("Disallow"), false);
   assert.doesNotMatch(robots, /GPTBot|ClaudeBot|PerplexityBot|Google-Extended/);
+  assert.match(robots, /assistant crawlers/);
 });

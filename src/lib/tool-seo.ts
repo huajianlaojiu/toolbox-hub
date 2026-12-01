@@ -481,7 +481,7 @@ const OVERRIDES: Record<string, Record<string, ToolSeoOverride>> = {
     en: {
       title: "Area Converter — Acres, Hectares & Square Feet | Toolbox Hub",
       description:
-        "Convert square meters, square kilometers, square feet, square yards, acres, hectares, and square inches from one area.",
+        "Convert square meters, square kilometers, square centimeters, square feet, square yards, acres, hectares, and square inches. One value, then Convert.",
     },
   },
   "volume-converter": {
@@ -761,7 +761,7 @@ const OVERRIDES: Record<string, Record<string, ToolSeoOverride>> = {
     en: {
       title: "Merge Videos Online — Join Clips into MP4 | Toolbox Hub",
       description:
-        "Join two to ten video clips into a single MP4. The clips are combined in your browser, in the order you add them.",
+        "Join clips into one MP4 in your browser. The list holds up to ten. Without Pro, the run uses the first three. Purchase is not available yet.",
     },
   },
   "video-speed-changer": {
@@ -824,7 +824,7 @@ const OVERRIDES: Record<string, Record<string, ToolSeoOverride>> = {
     en: {
       title: "Audio Converter — MP3, WAV, M4A & OGG | Toolbox Hub",
       description:
-        "Convert an audio file between WAV, MP3, M4A, and OGG. Decoding and encoding use the Web Audio API in your browser.",
+        "Convert an audio file between WAV, MP3, M4A, and OGG. The file stays in the browser. The first MP3 conversion downloads the lamejs script.",
     },
   },
   "audio-trimmer": {
@@ -852,7 +852,7 @@ const OVERRIDES: Record<string, Record<string, ToolSeoOverride>> = {
     en: {
       title: "Online Teleprompter — Auto-Scroll a Script | Toolbox Hub",
       description:
-        "Paste a script or import a text or subtitle file and let it scroll at a speed you set. Mirror mode and fullscreen are built in.",
+        "Paste a script or import a .txt, .srt, or .vtt file and let it scroll at a speed you set. Mirror mode and fullscreen are built in. The script stays in this browser.",
     },
   },
   "subtitle-editor": {

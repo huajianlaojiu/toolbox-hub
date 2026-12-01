@@ -67,7 +67,7 @@ export function generateToolMetadata(lang: string, slug: string): Metadata {
       title: seoForPage?.title ?? `${meta.title} - Free Online Tool | Toolbox Hub`,
       description: descForPage,
       url,
-      type: "article",
+      type: "website",
       images: [OG_IMAGE],
     },
   };

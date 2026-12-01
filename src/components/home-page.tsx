@@ -15,7 +15,7 @@ import {
   tileLabel,
   videoTools,
 } from "@/lib/file-catalog";
-import { HOME_H1, HOME_INTRO } from "@/lib/site-meta";
+import { HOME_H1, HOME_INTRO, SITE_URL, homeEntityFacts, informationalPageJsonLd } from "@/lib/site-meta";
 
 function Arrow() {
   return (
@@ -60,9 +60,21 @@ export default function HomePage() {
   const images = featuredImageLinks();
   const videos = featuredVideoLinks();
   const videoCount = videoTools().length;
+  const entityFacts = homeEntityFacts();
+  const jsonLd = informationalPageJsonLd({
+    path: "/",
+    name: "Toolbox Hub",
+    description: HOME_INTRO,
+    type: "WebPage",
+    significantLink: [`${SITE_URL}/pdf/`, `${SITE_URL}/images/`, `${SITE_URL}/video/`, `${SITE_URL}/tools/`],
+  });
 
   return (
     <div className={pageWrap}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <div className="pb-4 pt-9 text-center min-[900px]:pb-7 min-[900px]:pt-[72px]">
         <h1 className="mx-auto max-w-[18ch] text-[32px] font-extrabold leading-[1.05] tracking-[-0.045em] text-foreground min-[900px]:text-[56px]">
           <HeroTitle text={HOME_H1} />
@@ -168,6 +180,14 @@ export default function HomePage() {
       </section>
 
       <WorkshopGuide />
+      <section className="mt-12 max-w-3xl">
+        <h2 className="text-[22px] font-bold tracking-[-0.03em] text-foreground">
+          <I18nText id="What Toolbox Hub is" />
+        </h2>
+        <p className="mt-2 text-sm leading-7 text-muted-foreground">
+          <I18nText id={entityFacts} />
+        </p>
+      </section>
       <SiteFaq />
     </div>
   );

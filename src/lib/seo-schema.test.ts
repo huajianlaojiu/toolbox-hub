@@ -1,8 +1,24 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { visibleTools } from "./tools-data.ts";
-import { CONTACT_EMAIL, breadcrumbJsonLd, faqPageJsonLd, siteFaqItems, siteJsonLd, toolPageJsonLd } from "./site-meta.ts";
+import { purchaseAvailable } from "./billing.ts";
+import { categoryListingItems } from "./category-listings.ts";
+import { localePathIndexable } from "./locale-index.ts";
+import { posts } from "./posts.ts";
+import { getToolContent } from "./tool-content.ts";
+import { tools, visibleTools } from "./tools-data.ts";
+import {
+  CONTACT_EMAIL,
+  breadcrumbJsonLd,
+  collectionPageJsonLd,
+  faqPageJsonLd,
+  homeEntityFacts,
+  informationalPageJsonLd,
+  siteFactRows,
+  siteFaqItems,
+  siteJsonLd,
+  toolPageJsonLd,
+} from "./site-meta.ts";
 
 test("website schema does not advertise a search URL", () => {
   const schema = siteJsonLd("en");
@@ -52,6 +68,12 @@ test("tool schema is a free English web app without ratings", () => {
   assert.equal(app.offers.availability, "https://schema.org/InStock");
   assert.equal(app.publisher["@id"], "https://toolbox-hub.io/#organization");
   assert.equal("totalTime" in howto, false);
+  assert.equal(howto.url, "https://toolbox-hub.io/tools/prime-checker/");
+  assert.equal(howto.inLanguage, "en");
+  const faq = page["@graph"].find((node) => node["@type"] === "FAQPage");
+  assert.ok(faq);
+  assert.equal(faq.url, howto.url);
+  assert.equal(faq.inLanguage, "en");
   const marked = JSON.stringify(page);
   assert.equal(marked.includes("aggregateRating"), false);
   assert.equal(marked.includes("reviewCount"), false);
@@ -109,6 +131,136 @@ test("breadcrumb items all have a name and a URL", () => {
     assert.equal(item.item.url, item.item["@id"]);
     assert.match(item.item.url, /^https:\/\/toolbox-hub\.io\/.*/);
   }
+});
+
+test("entity pages name Toolbox Hub without ratings or a search action", () => {
+  const facts = homeEntityFacts();
+  assert.match(facts, /English only/);
+  assert.match(facts, /front door/);
+  assert.match(facts, /lamejs/);
+  assert.match(facts, new RegExp(CONTACT_EMAIL.replace(/\./g, "\\.")));
+  if (purchaseAvailable()) {
+    assert.doesNotMatch(facts, /Purchase is not available yet/);
+  } else {
+    assert.match(facts, /Purchase is not available yet/);
+  }
+  assert.doesNotMatch(facts, /aggregateRating|sameAs|SearchAction/);
+  const rows = siteFactRows();
+  assert.equal(rows.find((row) => row.term === "Contact")?.detail, CONTACT_EMAIL);
+  assert.equal(rows.find((row) => row.term === "Site")?.detail, "https://toolbox-hub.io/");
+
+  const about = informationalPageJsonLd({
+    path: "/about/",
+    name: "About Toolbox Hub",
+    description: facts,
+    type: "AboutPage",
+  });
+  assert.equal(about["@type"], "AboutPage");
+  assert.equal(about.url, "https://toolbox-hub.io/about/");
+  assert.equal(about.inLanguage, "en");
+  assert.equal(about.mainEntity["@id"], "https://toolbox-hub.io/#organization");
+  assert.equal("sameAs" in about, false);
+
+  const contact = informationalPageJsonLd({
+    path: "/contact/",
+    name: "Contact Toolbox Hub",
+    description: `Write to ${CONTACT_EMAIL}.`,
+    type: "ContactPage",
+  });
+  assert.equal(contact["@type"], "ContactPage");
+  assert.equal(contact.mainEntity.email, CONTACT_EMAIL);
+  assert.equal(contact.mainEntity.availableLanguage, "en");
+
+  const home = informationalPageJsonLd({
+    path: "/",
+    name: "Toolbox Hub",
+    description: "Toolbox Hub is a free English-language workshop.",
+    type: "WebPage",
+    significantLink: ["https://toolbox-hub.io/pdf/", "https://toolbox-hub.io/images/", "https://toolbox-hub.io/video/"],
+  });
+  assert.equal(home.url, "https://toolbox-hub.io/");
+  assert.deepEqual(home.significantLink, [
+    "https://toolbox-hub.io/pdf/",
+    "https://toolbox-hub.io/images/",
+    "https://toolbox-hub.io/video/",
+  ]);
+  assert.equal("potentialAction" in home, false);
+});
+
+test("front-door lists cite real pages and keep merge on the toolkit", () => {
+  const pdf = categoryListingItems("pdf");
+  assert.ok(pdf.some((item) => item.url === "https://toolbox-hub.io/tools/pdf-toolkit/#merge"));
+  assert.equal(pdf.some((item) => item.url.includes("/tools/merge-pdf")), false);
+  const page = collectionPageJsonLd({
+    path: "/pdf/",
+    name: "PDF tools",
+    description: "Toolbox Hub's PDF tools are this English page.",
+    items: pdf,
+  });
+  assert.equal(page.mainEntity.numberOfItems, pdf.length);
+  assert.equal(page.inLanguage, "en");
+  assert.equal(page.isPartOf["@id"], "https://toolbox-hub.io/#website");
+  assert.equal(page.mainEntity.itemListElement[0].name, pdf[0].name);
+  assert.equal(page.mainEntity.itemListElement[0].item.url, pdf[0].url);
+  assert.equal(page.mainEntity.itemListElement[0].item.name, pdf[0].name);
+  for (const category of ["images", "video"] as const) {
+    for (const item of categoryListingItems(category)) {
+      assert.match(item.url, /^https:\/\/toolbox-hub\.io\/tools\/[^/]+\/$/);
+      const slug = item.url.split("/").filter(Boolean).at(-1);
+      assert.ok(visibleTools.some((tool) => tool.slug === slug), item.url);
+    }
+  }
+});
+
+test("high-interest answers match the tools", () => {
+  const answer = (slug: string, question: RegExp) => {
+    const item = getToolContent(slug).faq.find((entry) => question.test(entry.q));
+    assert.ok(item, `${slug} ${question}`);
+    return item.a;
+  };
+  assert.match(answer("prime-checker", /Is 2 a prime number/), /2 is prime/);
+  assert.match(answer("prime-checker", /decimal/), /9\.8 is checked as 9/);
+  assert.match(answer("word-counter", /calculate the number of words/), /split on runs of whitespace/);
+  assert.match(answer("dice-roller", /single die/), /1 to 20/);
+  assert.match(answer("dice-roller", /single die/), /d20/);
+  assert.match(answer("video-merger", /uploaded/), /not sent to a Toolbox Hub server/);
+  assert.match(answer("video-trimmer", /How short/), /tenth of a second/);
+  assert.match(answer("area-converter", /Which units/), /Square Centimeters/);
+  assert.match(getToolContent("area-converter").intro, /square centimetres/);
+  const audio = JSON.stringify(getToolContent("audio-converter"));
+  assert.equal(audio.includes("WebAssembly"), false);
+  assert.match(audio, /lamejs/);
+  assert.match(audio, /unpkg/);
+  assert.match(getToolContent("teleprompter").intro, /\.txt, \.srt, or \.vtt/);
+  assert.ok(getToolContent("prime-checker").howTo.length > 0);
+});
+
+test("English pages stay indexable and the sitemap lists them", () => {
+  assert.equal(localePathIndexable("en", "/"), true);
+  assert.equal(localePathIndexable("en", "/tools/prime-checker/"), true);
+  assert.equal(localePathIndexable("zh", "/tools/prime-checker/"), false);
+  assert.equal(localePathIndexable("pl", "/pdf/"), false);
+  const xml = readFileSync(new URL("../../public/sitemap.xml", import.meta.url), "utf8");
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  for (const path of ["/", "/about/", "/contact/", "/tools/", "/pdf/", "/images/", "/video/", "/blog/", "/pricing/", "/privacy/", "/terms/", "/disclaimer/"]) {
+    assert.ok(locs.includes(`https://toolbox-hub.io${path}`), path);
+  }
+  for (const tool of visibleTools) {
+    assert.ok(locs.includes(`https://toolbox-hub.io/tools/${tool.slug}/`), tool.slug);
+  }
+  for (const tool of tools.filter((entry) => entry.redirect)) {
+    assert.equal(locs.includes(`https://toolbox-hub.io/tools/${tool.slug}/`), false, tool.slug);
+  }
+  for (const post of posts) {
+    assert.ok(locs.includes(`https://toolbox-hub.io/blog/${post.slug}/`), post.slug);
+  }
+  assert.equal(xml.includes("/zh/"), false);
+  assert.equal(xml.includes('hreflang="zh"'), false);
+  assert.equal(xml.includes("/tools/merge-pdf/"), false);
+  const head = readFileSync(new URL("../components/document.tsx", import.meta.url), "utf8");
+  assert.match(head, /rel="describedby" href=\{`\$\{SITE_URL\}\/llms\.txt`\}/);
+  const footer = readFileSync(new URL("../components/footer.tsx", import.meta.url), "utf8");
+  assert.match(footer, /href="\/llms\.txt"/);
 });
 
 test("every public English tool can be listed, and merge is not its own URL", () => {
