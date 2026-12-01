@@ -115,8 +115,8 @@ export const tools: ToolMeta[] = [
   { slug: "audio-converter", title: "Audio Converter", description: "Convert WAV, MP3, M4A, and OGG in the browser", category: "Audio", icon: "audio", keywords: ["audio converter", "convert audio", "mp3 to wav", "audio format converter"], isPureFrontend: true },
   { slug: "audio-trimmer", title: "Audio Trimmer", description: "Cut audio on a waveform to the segment you need", category: "Audio", icon: "scissors", keywords: ["audio trimmer", "trim audio", "cut audio", "audio cutter"], isPureFrontend: true },
   { slug: "pilko-frame-studio", title: "Video Frame Studio", description: "Scene stills, contact sheets, and SRT-timed frames", category: "Video", icon: "camera", keywords: ["video frame capture studio", "scene detection screenshot", "video contact sheet", "extract frames video"], isPureFrontend: true },
-  { slug: "viral-video-studio", title: "Short Video Script Workshop", description: "Hook, storyboard, and caption templates for a short video. The 9:16 frame is a reading preview, not a rendered video", category: "Utility", icon: "film", keywords: ["short video script", "video hook template", "storyboard generator", "caption template"], isPureFrontend: true },
-  { slug: "teleprompter", title: "Teleprompter", description: "Auto-scrolling script with mirror and fullscreen. It does not record or export a video", category: "Utility", icon: "gauge", keywords: ["teleprompter", "online teleprompter", "prompter", "speech prompter"], isPureFrontend: true },
+  { slug: "viral-video-studio", title: "Short Video Script Workshop", description: "Hook, storyboard, and caption templates for a short video. The 9:16 frame is a reading preview, not a rendered video", category: "Video", icon: "film", keywords: ["short video script", "video hook template", "storyboard generator", "caption template"], isPureFrontend: true },
+  { slug: "teleprompter", title: "Teleprompter", description: "Auto-scrolling script with mirror and fullscreen", category: "Video", icon: "gauge", keywords: ["teleprompter", "online teleprompter", "prompter", "speech prompter"], isPureFrontend: true },
   { slug: "subtitle-editor", title: "Subtitle Editor", description: "Edit SRT, VTT, and ASS cues, then export another format", category: "Video", icon: "scissors", keywords: ["subtitle editor", "srt editor", "vtt editor", "ass editor", "subtitle converter"], isPureFrontend: true },
   { slug: "add-subtitles", title: "Add Subtitles", description: "Burn SRT, VTT, or ASS captions into a video and download an MP4", category: "Video", icon: "captions", keywords: ["add subtitles", "burn subtitles", "hardcode subtitles", "srt to video", "burn captions into video"], isPureFrontend: true },
   { slug: "openreel-video-editor", title: "OpenReel Video Editor", description: "Multi-track timeline editor that runs in the browser", category: "Video", icon: "video", keywords: ["online video editor", "browser video editor", "timeline video editor", "webcodecs video editor"], isPureFrontend: true },
@@ -130,7 +130,7 @@ export const CATEGORY_BLURBS: Record<string, string> = {
   Developer:
     "Formatters, validators, encoders and generators for the data you move between services: JSON, XML, Base64, hashes, UUIDs, timestamps and regular expressions.",
   Utility:
-    "Everyday helpers that do one job and get out of the way: QR codes, passwords, a stopwatch, a world clock, timers and simple ciphers. A short-video script workshop and a teleprompter are here too. The script page fills a hook from templates. It does not call a model, and it does not export a video.",
+    "Everyday helpers that do one job and get out of the way: QR codes, passwords, a stopwatch, a world clock, timers and simple ciphers.",
   Text: "Cleaning, counting, sorting and reshaping text: case conversion, duplicate removal, slugs, trimming, sorting and letter frequency.",
   Design:
     "Colour and CSS work: palettes, gradients, shadows, contrast checks against WCAG, border radius and an emoji picker.",
@@ -143,7 +143,7 @@ export const CATEGORY_BLURBS: Record<string, string> = {
   Web: "Page-level helpers: meta tags, Open Graph tags, favicons, URL parsing, email syntax checks and YouTube thumbnails.",
   Math: "Number work: primes, factorials, scientific notation, fractions, greatest common factor and least common multiple, and Roman numerals.",
   Video:
-    "Short-video work that runs locally: compress, convert, resize, crop, merge, trim, speed up, flip and rotate clips, burn in subtitles, pull frames or GIFs, and rip audio. All of it stays in the browser. A script template and a teleprompter are listed with the other utilities, not on this video page.",
+    "Short-video work that runs locally: compress, convert, resize, crop, merge, trim, speed up, flip and rotate clips, burn in subtitles, pull frames or GIFs, rip audio, and assemble covers and scripts — all processed in your browser with nothing uploaded.",
   Audio:
     "Convert between audio formats and trim tracks with a waveform, entirely on your device.",
   Document:
