@@ -367,9 +367,9 @@ const OVERRIDES: Record<string, Record<string, ToolSeoOverride>> = {
   },
   "color-converter": {
     en: {
-      title: "HEX to RGB Converter — HSL and HSV | Toolbox Hub",
+      title: "HEX to RGB and HSL | Toolbox Hub",
       description:
-        "Convert one color between HEX, RGB, HSL, and HSV, including an alpha channel, and check its contrast against black and white.",
+        "Convert one #RRGGBB color to RGB and rounded HSL. No HSV, alpha, or contrast check. Three-digit hex is rejected.",
     },
   },
   "gradient-generator": {
@@ -444,9 +444,9 @@ const OVERRIDES: Record<string, Record<string, ToolSeoOverride>> = {
   },
   "file-size-converter": {
     en: {
-      title: "File Size Converter — Bytes, KB, MB, GB | Toolbox Hub",
+      title: "File Size Converter — 1024-based KB, MB, GB | Toolbox Hub",
       description:
-        "Convert bytes through terabytes in both binary units (1024) and decimal units (1000), so a disk label and an OS report can be compared.",
+        "Convert Bytes, KB, MB, GB, TB, and PB by powers of 1024. There is no 1000-based column.",
     },
   },
   "length-converter": {
@@ -500,9 +500,9 @@ const OVERRIDES: Record<string, Record<string, ToolSeoOverride>> = {
   },
   "age-calculator": {
     en: {
-      title: "Age Calculator — Years, Months & Days | Toolbox Hub",
+      title: "Age Calculator — Completed Years and Total Days | Toolbox Hub",
       description:
-        "Enter a birth date and get age in years, months, and days, the total days lived, and how long until the next birthday.",
+        "One birth date gives completed years, total elapsed days, and a 365-day birthday estimate. It does not report months.",
     },
   },
   "date-difference": {
@@ -516,7 +516,7 @@ const OVERRIDES: Record<string, Record<string, ToolSeoOverride>> = {
     en: {
       title: "Days Until a Date — Countdown Calculator | Toolbox Hub",
       description:
-        "Count the days from today until a future date, or back to a date that has already passed. One field covers both.",
+        "Countdown from now to one YYYY-MM-DD, parsed as UTC midnight. Not a weekday count and not two calendar dates.",
     },
   },
   "bmi-calculator": {
@@ -719,7 +719,7 @@ const OVERRIDES: Record<string, Record<string, ToolSeoOverride>> = {
     en: {
       title: "Factorial Calculator — Compute n! in Full | Toolbox Hub",
       description:
-        "Calculate n factorial, the product of every whole number from 1 to n, with full precision instead of a rounded estimate.",
+        "Calculate n! from 1 through 170 as an exact integer. Zero is rejected. Larger inputs are refused.",
     },
   },
   "scientific-notation": {

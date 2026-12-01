@@ -11,12 +11,12 @@ import { OG_IMAGE } from "@/lib/site-meta";
 export const metadata: Metadata = {
   title: "Blog — Guides for Using Free Browser Tools",
   description:
-    "Guides for a PDF, a picture, or a video, plus articles on the browser APIs behind the other tools. English is the maintained version.",
+    "Guides for a PDF, a picture, or a video, plus articles that say which other page to open. English is the maintained version.",
   alternates: { canonical: "/blog/", languages: languageAlternates("/blog/") },
   openGraph: {
     title: "Blog — Toolbox Hub",
     description:
-      "Guides for a PDF, a picture, or a video, plus articles on the browser APIs behind the other tools.",
+      "Guides for a PDF, a picture, or a video, plus articles that say which other page to open.",
     url: "/blog/",
     type: "website",
     images: [OG_IMAGE],
@@ -28,7 +28,7 @@ const jsonLd = {
   "@type": "Blog",
   name: "Toolbox Hub Blog",
   description:
-    "Guides for a PDF, a picture, or a video, plus articles on the browser APIs behind the other tools. English is the maintained version.",
+    "Guides for a PDF, a picture, or a video, plus articles that say which other page to open. English is the maintained version.",
   blogPost: [...posts]
     .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
     .map((p) => ({
@@ -61,7 +61,7 @@ export default function BlogIndex() {
       <header className="mb-10">
         <h1 className="text-3xl font-bold tracking-tight"><I18nText id="Toolbox Hub Blog" /></h1>
         <p className="mt-3 text-muted-foreground leading-7">
-          <I18nText id="The newest articles follow one PDF, picture, or video through the pages that can change it. Older articles explain a browser API, a count, or a calculator. English is the version that is maintained." />
+          <I18nText id="The newest articles follow one PDF, picture, or video through the pages that can change it. Other articles say which page matches the text, number, or value you have, or explain a browser API. English is the version that is maintained." />
         </p>
       </header>
 

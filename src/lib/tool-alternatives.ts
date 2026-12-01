@@ -388,4 +388,124 @@ export const toolAlternatives: Record<string, ToolAlternative[]> = {
       label: "Audio Trimmer",
     },
   ],
+  "color-converter": [
+    {
+      when: "You need the contrast ratio of text on a background. This page does not measure contrast.",
+      href: "/tools/contrast-checker/",
+      label: "Contrast Checker",
+    },
+    {
+      when: "You need a set of related colors from one hex value, not a single conversion.",
+      href: "/tools/color-palette/",
+      label: "Color Palette",
+    },
+  ],
+  "age-calculator": [
+    {
+      when: "You need years, months, and days between two dates, or a weekday count.",
+      href: "/tools/date-difference/",
+      label: "Date Difference",
+    },
+    {
+      when: "You need a countdown to one date, not completed years.",
+      href: "/tools/days-until/",
+      label: "Days Until",
+    },
+  ],
+  "days-until": [
+    {
+      when: "You need the calendar gap between two dates, weekdays, or an inclusive count.",
+      href: "/tools/date-difference/",
+      label: "Date Difference",
+    },
+    {
+      when: "You need completed years from a birth date. This page does not compute an age.",
+      href: "/tools/age-calculator/",
+      label: "Age Calculator",
+    },
+  ],
+  "list-sorter": [
+    {
+      when: "You need each line once, not a new order.",
+      href: "/tools/duplicate-line-remover/",
+      label: "Duplicate Line Remover",
+    },
+    {
+      when: "Mixed case is why A to Z looks wrong. Make the case consistent first.",
+      href: "/tools/text-case-converter/",
+      label: "Text Case Converter",
+    },
+  ],
+  "factorial-calculator": [
+    {
+      when: "You need to know whether a number is prime, not the product from 1 through n.",
+      href: "/tools/prime-checker/",
+      label: "Prime Checker",
+    },
+    {
+      when: "You need the greatest common factor or the least common multiple.",
+      href: "/tools/gcf-calculator/",
+      label: "GCF and LCM",
+    },
+  ],
+  "length-converter": [
+    {
+      when: "The figure is an area. Squaring a length conversion is not what this page does.",
+      href: "/tools/area-converter/",
+      label: "Area Converter",
+    },
+    {
+      when: "The figure is a volume or a capacity.",
+      href: "/tools/volume-converter/",
+      label: "Volume Converter",
+    },
+  ],
+  "area-converter": [
+    {
+      when: "The figure is a length, not a square measure.",
+      href: "/tools/length-converter/",
+      label: "Length Converter",
+    },
+    {
+      when: "The figure is a volume.",
+      href: "/tools/volume-converter/",
+      label: "Volume Converter",
+    },
+  ],
+  "volume-converter": [
+    {
+      when: "The ounce is a weight, not a fluid ounce.",
+      href: "/tools/weight-converter/",
+      label: "Weight Converter",
+    },
+    {
+      when: "The figure is an area, such as a floor plan.",
+      href: "/tools/area-converter/",
+      label: "Area Converter",
+    },
+  ],
+  "weight-converter": [
+    {
+      when: "The ounce is a fluid ounce in a recipe, not a mass.",
+      href: "/tools/volume-converter/",
+      label: "Volume Converter",
+    },
+    {
+      when: "You want a BMI category from a height and a weight, not a unit conversion.",
+      href: "/tools/bmi-calculator/",
+      label: "BMI Calculator",
+    },
+  ],
+  "time-converter": [
+    {
+      when: "You need the calendar gap between two dates. A month here is 30 days.",
+      href: "/tools/date-difference/",
+      label: "Date Difference",
+    },
+    {
+      when: "You have a Unix timestamp, not a duration.",
+      href: "/tools/timestamp-converter/",
+      label: "Timestamp Converter",
+    },
+  ],
 };
