@@ -1,0 +1,209 @@
+# Toolbox Hub
+
+> Longer companion to https://toolbox-hub.io/llms.txt. Free in-browser workshop for PDFs, images, and videos, plus other utilities. Files and other input stay on the visitor's device. No sign-up is required. The public site is English only.
+
+Toolbox Hub is a free workshop of 111 browser tools. The front door is PDF, images, and video. The rest of the directory includes text tools, converters, calculators, and other utilities.
+
+An optional Pro plan is described on the pricing page. Planned prices are $6 per month or $48 per year, for larger batches, a download of the job list saved in this browser, and no ads. Purchase is not available yet. A typical single job stays free, and no account is required.
+
+The public site is English only. There is no language switcher. Older URLs that begin with a former language prefix, such as /zh/ or /pl/, are static redirects to the English page with the same path. They are not translated editions. Cite the English URL.
+
+Most tools process input in the browser and do not upload it to a server operated by Toolbox Hub. Some tools download a processing engine, or an OCR language model, from a third-party CDN the first time they are used. An AdSense account and ads.txt exist. Visible ad slots are empty, so pages do not currently show an ad unit. Google Analytics is not configured.
+
+There is no PDF-to-Word conversion, no tool that removes a PDF password, and no editor that rewrites text already drawn on a PDF page. Merge PDF is a mode of the PDF toolkit, not its own address.
+
+## Front door
+
+- [Home](https://toolbox-hub.io/): PDF, image, and video tools that run in your browser. Files are not uploaded, and no account is required.
+- [PDF tools](https://toolbox-hub.io/pdf/): Merge, split, compress, rotate, reorder, watermark, number, or password-protect a PDF in your browser. No Word conversion and no unlock. The file is not uploaded.
+- [Image tools](https://toolbox-hub.io/images/): Compress, resize, crop, rotate, watermark, or convert a picture, or read text from a photo. PNG compression is often modest. Files stay in your browser.
+- [Video tools](https://toolbox-hub.io/video/): Merge, trim, resize, crop, convert, compress, or burn subtitles into a video in the browser. Files stay on your device. Large videos can be slow or run out of memory.
+- [All tools](https://toolbox-hub.io/tools/): The full directory of 111 current tools.
+
+## Specific tools
+
+Each link is a current English page.
+
+- [Prime Number Checker](https://toolbox-hub.io/tools/prime-checker/): Prime or not, with a divisor when it is not
+- [Word Counter](https://toolbox-hub.io/tools/word-counter/): Words, characters, sentences, and reading time
+- [Dice Roller](https://toolbox-hub.io/tools/dice-roller/): Roll d4 through d100 and see each die
+- [Video Merger](https://toolbox-hub.io/tools/video-merger/): Join two to ten clips into one MP4
+- [Video Trimmer](https://toolbox-hub.io/tools/video-trimmer/): Cut a clip to a start and end time
+- [Area Converter](https://toolbox-hub.io/tools/area-converter/): Square meters, acres, hectares, and square feet
+- [Audio Converter](https://toolbox-hub.io/tools/audio-converter/): Convert WAV, MP3, M4A, and OGG in the browser
+- [Teleprompter](https://toolbox-hub.io/tools/teleprompter/): Auto-scrolling script with mirror and fullscreen
+
+## PDF
+
+- [Merge, Split, and Convert PDF](https://toolbox-hub.io/tools/pdf-toolkit/): Merge PDFs, extract pages, build a PDF from JPG or PNG files, or export pages as PNG images and text. Merge, split, images to PDF, PDF to images, and PDF to text are modes on this page, not separate addresses.
+- [Merge PDF](https://toolbox-hub.io/tools/pdf-toolkit/#merge): Combine PDFs in the order you add them, in your browser. This is a mode of the PDF toolkit, not a separate page.
+- [Split PDF](https://toolbox-hub.io/tools/pdf-toolkit/#split): Pull out a page range and download it as a new file. This is a mode of the PDF toolkit, not a separate page.
+- [Images to PDF](https://toolbox-hub.io/tools/pdf-toolkit/#img2pdf): Turn JPG or PNG files into one PDF, in the order you add them. This is a mode of the PDF toolkit, not a separate page.
+- [PDF to Images](https://toolbox-hub.io/tools/pdf-toolkit/#pdf2img): Save every page as a PNG, packed in a ZIP. This is a mode of the PDF toolkit, not a separate page.
+- [PDF to Text](https://toolbox-hub.io/tools/pdf-toolkit/#pdf2text): Extract the text from a PDF and download a .txt file. This is a mode of the PDF toolkit, not a separate page.
+- [Compress PDF](https://toolbox-hub.io/tools/compress-pdf/): Recompress embedded images and see the original size, new size, and savings
+- [Rotate PDF](https://toolbox-hub.io/tools/rotate-pdf/): Rotate every page, or only the pages you pick, by 90, 180, or 270 degrees
+- [Organize PDF](https://toolbox-hub.io/tools/organize-pdf/): Reorder pages, delete the ones you do not need, and download the new PDF
+- [Watermark PDF](https://toolbox-hub.io/tools/watermark-pdf/): Stamp text or an image on each page, with position, opacity, and rotation
+- [Add Page Numbers to a PDF](https://toolbox-hub.io/tools/pdf-page-numbers/): Number PDF pages with a position, font size, and starting number
+- [Protect PDF](https://toolbox-hub.io/tools/protect-pdf/): Require a password to open a PDF. Standard protection, not a promise it cannot be broken
+
+## Images
+
+- [Compress Image](https://toolbox-hub.io/tools/image-compressor/): Shrink a JPEG, PNG, or WebP in the browser and compare the file size. PNG savings are often modest
+- [Resize Image](https://toolbox-hub.io/tools/image-resizer/): Change width and height. Upscaling does not add real detail
+- [Crop Image](https://toolbox-hub.io/tools/image-cropper/): Crop a picture to 1:1, 4:5, 16:9, 9:16, or a freeform box
+- [Rotate Image](https://toolbox-hub.io/tools/image-rotator/): Rotate a picture in 90° steps or flip it, and download the same format when possible
+- [Image Converter](https://toolbox-hub.io/tools/image-format-converter/): Convert JPG, PNG, WebP, BMP, and ICO, and optionally resize, rotate, or make the picture grayscale
+- [Watermark Image](https://toolbox-hub.io/tools/image-watermark/): Stamp text or a picture on an image, with size, opacity, and position
+- [Image to Text OCR](https://toolbox-hub.io/tools/image-to-text/): Read text out of a photo with in-browser OCR
+- [Image to Base64](https://toolbox-hub.io/tools/image-to-base64/): Turn an image file into a Base64 data URI
+
+## Video
+
+- [Video Merger](https://toolbox-hub.io/tools/video-merger/): Join two to ten clips into one MP4
+- [Video Trimmer](https://toolbox-hub.io/tools/video-trimmer/): Cut a clip to a start and end time
+- [Video Compressor](https://toolbox-hub.io/tools/video-compressor/): Shrink a video locally, then download an MP4
+- [Resize Video](https://toolbox-hub.io/tools/video-resizer/): Change a video's resolution and download an MP4
+- [Crop Video](https://toolbox-hub.io/tools/video-cropper/): Crop a region of a video and download an MP4
+- [Add Subtitles](https://toolbox-hub.io/tools/add-subtitles/): Burn SRT, VTT, or ASS captions into a video and download an MP4
+- [Video Converter](https://toolbox-hub.io/tools/video-converter/): Convert between MP4, WebM, MOV, MKV, and AVI
+- [Video Speed Changer](https://toolbox-hub.io/tools/video-speed-changer/): Play a video from 0.25× to 4× speed
+- [Flip, Rotate and Reverse Video](https://toolbox-hub.io/tools/video-transformer/): Flip, rotate, or play a video backwards
+- [Video to GIF](https://toolbox-hub.io/tools/video-to-gif/): Turn a video segment into a GIF
+- [Video to Audio](https://toolbox-hub.io/tools/video-to-audio/): Save a video's soundtrack as MP3, WAV, or FLAC
+- [Video Frame Capture](https://toolbox-hub.io/tools/video-frame-capture/): Save still frames from a video as images
+- [Video Frame Studio](https://toolbox-hub.io/tools/pilko-frame-studio/): Scene stills, contact sheets, and SRT-timed frames
+- [Short Video Script Workshop](https://toolbox-hub.io/tools/viral-video-studio/): Hook, storyboard, and caption templates for a short video. The 9:16 frame is a reading preview, not a rendered video
+- [Teleprompter](https://toolbox-hub.io/tools/teleprompter/): Auto-scrolling script with mirror and fullscreen
+- [Subtitle Editor](https://toolbox-hub.io/tools/subtitle-editor/): Edit SRT, VTT, and ASS cues, then export another format
+- [OpenReel Video Editor](https://toolbox-hub.io/tools/openreel-video-editor/): Multi-track timeline editor that runs in the browser
+
+## Audio
+
+- [Audio Converter](https://toolbox-hub.io/tools/audio-converter/): Convert WAV, MP3, M4A, and OGG in the browser
+- [Audio Trimmer](https://toolbox-hub.io/tools/audio-trimmer/): Cut audio on a waveform to the segment you need
+
+## Archives
+
+- [ZIP and TAR Archive Tool](https://toolbox-hub.io/tools/archive-tool/): Create a ZIP or TAR, or extract the files inside
+
+## Developer
+
+- [Base64 Encoder and Decoder](https://toolbox-hub.io/tools/base64-encoder/): Encode or decode Base64 online, including Unicode text
+- [URL Encoder and Decoder](https://toolbox-hub.io/tools/url-encoder/): URL-encode or decode text and query strings
+- [UUID Generator](https://toolbox-hub.io/tools/uuid-generator/): Generate random UUID v4 identifiers
+- [Unix Timestamp Converter](https://toolbox-hub.io/tools/timestamp-converter/): Convert epoch timestamps to dates and back
+- [MD5 Hash Generator](https://toolbox-hub.io/tools/md5-generator/): Generate MD5, SHA-1, SHA-256, and SHA-512 hashes
+- [HTML Entity Encoder and Decoder](https://toolbox-hub.io/tools/html-entity-encoder/): Encode < > & and quotes, or decode entities
+- [Number Base Converter](https://toolbox-hub.io/tools/number-base-converter/): Binary, octal, decimal, and hexadecimal together
+- [Regex Tester](https://toolbox-hub.io/tools/regex-tester/): Test a JavaScript regular expression against your text
+- [HTML Preview](https://toolbox-hub.io/tools/html-preview/): Render an HTML fragment without saving a file
+- [JSON Formatter](https://toolbox-hub.io/tools/data-converter/): Pretty-print JSON, or convert JSON, YAML, XML, and CSV
+- [Gitignore Generator](https://toolbox-hub.io/tools/gitignore-generator/): Build a .gitignore from language and OS templates
+- [Mermaid Diagram Editor](https://toolbox-hub.io/tools/mermaid-diagram/): Flowcharts, sequence diagrams, and ER diagrams from text
+- [Excel Converter](https://toolbox-hub.io/tools/excel-converter/): Convert XLSX, XLS, and CSV to JSON or back
+- [Unicode Converter](https://toolbox-hub.io/tools/unicode-converter/): Text to \u escapes, or escapes back to text
+
+## Utility
+
+- [QR Code Generator](https://toolbox-hub.io/tools/qr-code-generator/): Create a QR code from a URL or text and download a PNG
+- [Password Generator](https://toolbox-hub.io/tools/password-generator/): Generate a strong random password in your browser
+- [File Size Converter](https://toolbox-hub.io/tools/file-size-converter/): Bytes, KB, MB, GB, TB, and PB in steps of 1024
+- [Stopwatch](https://toolbox-hub.io/tools/stopwatch/): Start, pause, laps, and reset to a hundredth of a second
+- [World Clock](https://toolbox-hub.io/tools/world-clock/): Local time beside UTC, New York, London, and Tokyo
+- [Caesar Cipher](https://toolbox-hub.io/tools/caesar-cipher/): Shift letters by a number you choose, then shift back
+- [ROT13 Encoder and Decoder](https://toolbox-hub.io/tools/rot13-encoder/): Shift letters by 13; encoding and decoding are the same
+- [Binary to Text Converter](https://toolbox-hub.io/tools/binary-text/): Text to binary, or ones and zeros back to text
+- [Hex to Text Converter](https://toolbox-hub.io/tools/hex-text/): Hex bytes to characters, and characters back to hex
+- [Pomodoro Timer](https://toolbox-hub.io/tools/pomodoro-timer/): 25-minute focus blocks with a 5-minute break
+- [Password Strength Checker](https://toolbox-hub.io/tools/password-strength/): A score out of seven, with the rules you met
+- [Phone Number Formatter](https://toolbox-hub.io/tools/phone-formatter/): Format 7-, 10-, and 11-digit North American numbers
+
+## Text
+
+- [Word Counter](https://toolbox-hub.io/tools/word-counter/): Words, characters, sentences, and reading time
+- [URL Slug Generator](https://toolbox-hub.io/tools/text-to-slug/): Lowercase hyphenated slugs from any heading
+- [Markdown Preview](https://toolbox-hub.io/tools/markdown-preview/): Side-by-side CommonMark preview, including tables
+- [Text Case Converter](https://toolbox-hub.io/tools/text-case-converter/): UPPERCASE, lowercase, and Title Case in one pass
+- [Duplicate Line Remover](https://toolbox-hub.io/tools/duplicate-line-remover/): Keep the first copy of each line, in original order
+- [Line Number Adder](https://toolbox-hub.io/tools/line-number-adder/): Prefix every line with its line number
+- [Random String Generator](https://toolbox-hub.io/tools/random-string/): Letters and digits, up to 1,000 characters
+- [List Randomizer](https://toolbox-hub.io/tools/list-randomizer/): Shuffle a list so every row is equally likely
+- [Text Trimmer](https://toolbox-hub.io/tools/text-trimmer/): Strip edge spaces and repeated blank lines
+- [Letter Counter](https://toolbox-hub.io/tools/letter-counter/): How often each letter appears in the text
+- [Morse Code Translator](https://toolbox-hub.io/tools/morse-code/): Text to Morse, or dots and dashes back to text
+- [Text Repeater](https://toolbox-hub.io/tools/text-repeater/): Repeat a string as many times as you set
+- [List Sorter](https://toolbox-hub.io/tools/list-sorter/): Alphabetical order, A to Z and Z to A
+
+## Design
+
+- [Color Converter](https://toolbox-hub.io/tools/color-converter/): HEX, RGB, and rounded HSL from a six-digit hex color
+- [CSS Gradient Generator](https://toolbox-hub.io/tools/gradient-generator/): Linear or radial CSS from two colors and an angle
+- [Box Shadow Generator](https://toolbox-hub.io/tools/box-shadow-generator/): Offset, blur, spread, and the box-shadow CSS
+- [Border Radius Generator](https://toolbox-hub.io/tools/border-radius-generator/): Set each corner, preview it, copy the CSS
+- [Color Palette Generator](https://toolbox-hub.io/tools/color-palette/): Harmonies and shade ramps from one base color
+- [Emoji Picker](https://toolbox-hub.io/tools/emoji-picker/): Search emoji by keyword and copy the character
+- [Text Shadow Generator](https://toolbox-hub.io/tools/text-shadow-generator/): Offset, blur, and color for CSS text-shadow
+- [Contrast Checker](https://toolbox-hub.io/tools/contrast-checker/): WCAG contrast ratio for text on a background
+- [Favicon Generator](https://toolbox-hub.io/tools/favicon-generator/): Square-crop an image into a 64×64 favicon
+
+## Converter
+
+- [Length Converter](https://toolbox-hub.io/tools/length-converter/): Meters, feet, inches, miles, and nautical miles
+- [Weight Converter](https://toolbox-hub.io/tools/weight-converter/): Kilograms, pounds, ounces, grams, and stone
+- [Temperature Converter](https://toolbox-hub.io/tools/temperature-converter/): Celsius, Fahrenheit, and Kelvin
+- [Speed Converter](https://toolbox-hub.io/tools/speed-converter/): km/h, mph, m/s, knots, and Mach
+- [Area Converter](https://toolbox-hub.io/tools/area-converter/): Square meters, acres, hectares, and square feet
+- [Volume Converter](https://toolbox-hub.io/tools/volume-converter/): Liters, gallons, cups, pints, and fluid ounces
+- [Time Converter](https://toolbox-hub.io/tools/time-converter/): Seconds, minutes, hours, days, weeks, and years
+
+## Calculator
+
+- [Discount Calculator](https://toolbox-hub.io/tools/discount-calculator/): Sale price and the amount you save
+- [Tip Calculator](https://toolbox-hub.io/tools/tip-calculator/): Tip amount, bill total, and each person's share
+- [Age Calculator](https://toolbox-hub.io/tools/age-calculator/): Completed years, total days, and a 365-day birthday estimate
+- [Date Difference Calculator](https://toolbox-hub.io/tools/date-difference/): Days, weeks, and weekdays between two dates
+- [Days Until Calculator](https://toolbox-hub.io/tools/days-until/): Countdown from now to one UTC date, not a calendar span
+- [BMI Calculator](https://toolbox-hub.io/tools/bmi-calculator/): BMI from metric or imperial height and weight
+- [Random Number Generator](https://toolbox-hub.io/tools/random-number/): One whole number inside a range you set
+- [Dice Roller](https://toolbox-hub.io/tools/dice-roller/): Roll d4 through d100 and see each die
+- [Loan Calculator](https://toolbox-hub.io/tools/loan-calculator/): Fixed monthly payment, total repaid, and total interest
+
+## Web
+
+- [Email Validator](https://toolbox-hub.io/tools/email-validator/): Check a list of addresses for valid email syntax
+- [URL Parser](https://toolbox-hub.io/tools/url-parser/): Protocol, host, path, query, and fragment
+- [Meta Tag Generator](https://toolbox-hub.io/tools/meta-tag-generator/): Title, description, and matching Open Graph tags
+- [YouTube Thumbnail URLs](https://toolbox-hub.io/tools/youtube-thumbnail/): Direct image URLs for a video's thumbnails. This does not download the video
+- [Open Graph Generator](https://toolbox-hub.io/tools/open-graph-generator/): og:url, og:title, and og:description from one line
+- [URL Extractor](https://toolbox-hub.io/tools/url-extractor/): Pull every http and https link out of a paste
+
+## Math
+
+- [Roman Numeral Converter](https://toolbox-hub.io/tools/roman-numerals/): Arabic numbers to Roman numerals, and back
+- [Prime Number Checker](https://toolbox-hub.io/tools/prime-checker/): Prime or not, with a divisor when it is not
+- [Factorial Calculator](https://toolbox-hub.io/tools/factorial-calculator/): n factorial in full, without rounding
+- [Scientific Notation Converter](https://toolbox-hub.io/tools/scientific-notation/): Mantissa and power of ten, next to the decimal
+- [Decimal to Fraction Calculator](https://toolbox-hub.io/tools/decimal-fraction/): A lowest-terms fraction from the decimals you typed
+- [GCF and LCM Calculator](https://toolbox-hub.io/tools/gcf-calculator/): Greatest common factor and least common multiple
+
+## Older addresses
+
+These URLs are not separate tools. Each one forwards to the current page.
+
+- `/tools/json-formatter/` forwards to [JSON Formatter](https://toolbox-hub.io/tools/data-converter/).
+- `/tools/json-to-yaml/` forwards to [JSON Formatter](https://toolbox-hub.io/tools/data-converter/).
+- `/tools/json-to-csv/` forwards to [JSON Formatter](https://toolbox-hub.io/tools/data-converter/).
+- `/tools/xml-formatter/` forwards to [JSON Formatter](https://toolbox-hub.io/tools/data-converter/).
+- `/tools/json-validator/` forwards to [JSON Formatter](https://toolbox-hub.io/tools/data-converter/).
+
+## Site
+
+- [About](https://toolbox-hub.io/about/): What the site is, where files are processed, and how to write in.
+- [Contact](https://toolbox-hub.io/contact/): Email hello@toolbox-hub.io to report a bug, request a tool, or send a correction.
+- [Pricing](https://toolbox-hub.io/pricing/): Free and Pro plans. A typical single job stays free. Buying Pro is not available yet. When purchase opens, the planned prices are $6 a month or $48 a year.
+- [Privacy](https://toolbox-hub.io/privacy/): How Toolbox Hub handles data: browser-based processing, advertising cookies, third-party vendors, and your rights.
+- [Terms](https://toolbox-hub.io/terms/): Terms of use for the site and its tools.
+- [Disclaimer](https://toolbox-hub.io/disclaimer/): Limits on the results these tools produce.
+- [Blog](https://toolbox-hub.io/blog/): Guides for a PDF, a picture, or a video, and which other page to open. The public site is English only.

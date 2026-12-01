@@ -10,7 +10,7 @@ import { getToolSeoOverride } from "@/lib/tool-seo";
 import { getRelatedGuides } from "@/lib/related-guides";
 import ToolPageContent from "@/components/tool-page-content";
 import ToolWidget from "@/components/tools/tool-widget";
-import { OG_IMAGE } from "@/lib/site-meta";
+import { OG_IMAGE, toolPageJsonLd } from "@/lib/site-meta";
 
 import AdUnit from "@/components/shared/ad-unit";
 import Breadcrumb from "@/components/breadcrumb";
@@ -99,32 +99,14 @@ export default async function ToolPageBody({ lang, slug }: { lang: string; slug:
   const content = getContent(lang, slug);
   const url = lang === "en" ? `/tools/${slug}/` : `/${lang}/tools/${slug}/`;
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        name: meta.title,
-        description: content.intro.slice(0, 300),
-        url: `https://toolbox-hub.io${url}`,
-        applicationCategory: "UtilitiesApplication",
-        operatingSystem: "Any",
-        browserRequirements: "Requires JavaScript",
-        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      },
-      {
-        "@type": "HowTo",
-        name: `How to use the ${meta.title}`,
-        description: content.intro.slice(0, 200),
-        totalTime: "PT1M",
-        step: content.howTo.map((h, i) => ({ "@type": "HowToStep", position: i + 1, name: h.step, text: h.detail })),
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: content.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-      },
-    ],
-  };
+  const jsonLd = toolPageJsonLd({
+    slug,
+    title: meta.title,
+    category: tool.category,
+    intro: content.intro,
+    howTo: content.howTo,
+    faq: content.faq,
+  });
 
   return (
     <div className={`${pageWrap} py-4 sm:py-8`}>

@@ -3,12 +3,11 @@ import { visibleTools } from "@/lib/tools-data";
 import { I18nText } from "@/components/i18n-text";
 import I18nLink from "@/components/i18n-link";
 import { languageAlternates } from "@/lib/alternates";
-import { pageTitle } from "@/lib/site-meta";
+import { CONTACT_EMAIL, pageTitle } from "@/lib/site-meta";
 
 export const metadata: Metadata = {
   title: pageTitle("About Toolbox Hub"),
-  description:
-    "Toolbox Hub is a browser workshop for PDFs, images, and videos, plus other utilities. Files are processed on your device. Write to hello@toolbox-hub.io.",
+  description: `Toolbox Hub is a browser workshop for PDFs, images, and videos, plus other utilities. Files are processed on your device. Write to ${CONTACT_EMAIL}.`,
   alternates: { canonical: "/about/", languages: languageAlternates("/about/") },
 };
 
@@ -47,7 +46,7 @@ export default function AboutPage() {
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="Which version is maintained" /></h2>
         <p>
-          <I18nText id="English is the version checked against the tools. A limit on an English page is a limit in the code. Other languages are machine-assisted translations of earlier copy. They are there so a visitor can find a control, and they can lag or mix with English. They are not a second site. If a translated sentence and the English page disagree, use the English page." />
+          <I18nText id="The public site is English only. A limit on these pages is a limit in the code. There is no language switcher. Older addresses that begin with a former language prefix, such as /zh/ or /pl/, are static redirects to the English page with the same path. They are not translated editions." />
         </p>
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="How the directory is organized" /></h2>
@@ -58,8 +57,8 @@ export default function AboutPage() {
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="Contact" /></h2>
         <p>
           <I18nText id="Toolbox Hub is an independent project. For a bug, a correction, or a tool request, email" />{" "}
-          <a href="mailto:hello@toolbox-hub.io" className="font-medium text-foreground underline underline-offset-4">
-            hello@toolbox-hub.io
+          <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-foreground underline underline-offset-4">
+            {CONTACT_EMAIL}
           </a>
           .{" "}
           <I18nText id="The contact page lists what to include: the tool name, your browser, and what you expected to happen." />{" "}

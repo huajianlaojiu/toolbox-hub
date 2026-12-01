@@ -124,6 +124,8 @@ jobs:
           test -f out/index.html || (echo "out/index.html missing" && exit 1)
           test -f out/CNAME || (echo "out/CNAME missing" && exit 1)
           test -f out/ads.txt || (echo "out/ads.txt missing" && exit 1)
+          test -f out/llms.txt || (echo "out/llms.txt missing" && exit 1)
+          test -f out/llms-full.txt || (echo "out/llms-full.txt missing" && exit 1)
           echo "pages: $(find out -name index.html | wc -l) | tools: $(ls -1 out/tools | wc -l)"
 
       # GitHub Pages（含自定义域名 toolbox-hub.io 前面的 Fastly）对所有响应强制

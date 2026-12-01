@@ -108,6 +108,12 @@ export const IMAGE_BLURB =
 export const VIDEO_BLURB =
   "Merge, trim, resize, crop, convert, compress, or burn subtitles into a video. The file stays on your device.";
 
+/** 与 /images/、/video/ 的 meta description 是同一句，llms.txt 直接引用。 */
+export const IMAGE_PAGE_DESCRIPTION =
+  "Compress, resize, crop, rotate, watermark, or convert a picture, or read text from a photo. PNG compression is often modest. Files stay in your browser.";
+export const VIDEO_PAGE_DESCRIPTION =
+  "Merge, trim, resize, crop, convert, compress, or burn subtitles into a video in the browser. Files stay on your device. Large videos can be slow or run out of memory.";
+
 /** 首页图片区与图片分类页是同一份清单。前 7 个保持原来的日常工具顺序，Image to Base64 放在最后。 */
 export const IMAGE_FEATURED_SLUGS = [
   "image-compressor",

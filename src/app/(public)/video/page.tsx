@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import FileCategoryPage from "@/components/file-category-page";
 import { languageAlternates } from "@/lib/alternates";
+import { VIDEO_PAGE_DESCRIPTION } from "@/lib/file-catalog";
 import { OG_IMAGE } from "@/lib/site-meta";
 
 const TITLE = "Video Tools: Merge, Trim, Resize, Crop, Compress, and Subtitles";
-const DESCRIPTION =
-  "Merge, trim, resize, crop, convert, compress, or burn subtitles into a video in the browser. Files stay on your device. Large videos can be slow or run out of memory.";
+const DESCRIPTION = VIDEO_PAGE_DESCRIPTION;
 
 export const metadata: Metadata = {
   title: TITLE,
