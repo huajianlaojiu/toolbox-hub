@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { getTool, tools } from "@/lib/tools-data";
 import ToolRedirect from "@/components/tools/tool-redirect";
 import { localePathIndexable } from "@/lib/locale-index";
-import { LOCALES } from "@/lib/locales";
+import { BUILD_LOCALE_PAGES, LOCALES } from "@/lib/locales";
 import { languageAlternates } from "@/lib/alternates";
 import { getMeta, getContent } from "@/i18n/content";
 import { getToolSeoOverride } from "@/lib/tool-seo";
@@ -28,6 +28,7 @@ export function generateToolStaticParams() {
 }
 
 export function generateLangToolStaticParams() {
+  if (!BUILD_LOCALE_PAGES) return [];
   const out: { lang: string; slug: string }[] = [];
   for (const l of LOCALES) {
     if (l.code === "en") continue;

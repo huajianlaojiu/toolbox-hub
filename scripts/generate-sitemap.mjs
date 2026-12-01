@@ -26,9 +26,9 @@ const LANGS = [
   { code: "pl", hreflang: "pl" },
   { code: "vi", hreflang: "vi" },
 ];
-// 已发布（有真实译文、允许收录）的语言白名单，与 src/lib/locales.ts PUBLISHED_LANGS 同步。
-// 未发布语言仍会构建静态页（语言选择器可直达），但不写进 sitemap、也不作为 hreflang 目标，
-// 避免 9 份英文壳页被 Google 当作独立语言版本而稀释整站 SEO。
+// 与 src/lib/locales.ts PUBLISHED_LANGS 同步，只用于「如果某语言重新允许收录」时过滤。
+// 线上不生成这些语言页。localePathIndexable 目前只放行英文，
+// 所以 sitemap 和 hreflang 里不会出现 /zh/ 等地址。
 const PUBLISHED = new Set([
   "en", "zh", "zh-TW", "es", "fr", "de", "it",   "nl",
   // 2026-10-26 第二批：与 src/lib/locales.ts PUBLISHED_LANGS 同步（批次1-3 已发；批次4：pl,vi 收尾）

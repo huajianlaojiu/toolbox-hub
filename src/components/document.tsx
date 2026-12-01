@@ -68,8 +68,7 @@ sync();w.addEventListener("tb-consent-change",sync);})();`;
 
 /**
  * 文档外壳：<html>/<head>/<body>。
- * 由两个根布局共用——(public) 传 lang="en"，[lang] 传实际语言码，
- * 这样每个语言版本 prerender 出的 HTML 自带正确的 lang / dir（阿拉伯语 rtl）。
+ * 英文根布局传 lang="en"。以后如果重新接上某种语言页，把该语言的 lang / dir 传进来。
  */
 export default function Document({
   lang,

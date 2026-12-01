@@ -34,13 +34,28 @@ export const LOCALES: Locale[] = [
   { code: "pl", mymemory: "pl", google: "pl", en: "Polish", native: "Polski", hreflang: "pl" },
   { code: "vi", mymemory: "vi", google: "vi", en: "Vietnamese", native: "Tiếng Việt", hreflang: "vi" },
 ];
-/** 需要生成静态页的语言（英文是根路径，不走前缀） */
+/**
+ * 非英文语言代码。线上不再为它们生成站点页面。
+ * 仍用于旧 URL 的静态跳转桩，以及仓库里保留的译文。
+ */
 export const TARGET_LOCALES = LOCALES.filter((l) => l.code !== "en");
 
 /**
- * 语言选择器可以打开、并且译文够长时可以显示译文的语言。
- * 这不是收录白名单。sitemap、hreflang 和 robots 以 localePathIndexable 为准，
- * 目前只有英文。机器辅助译文留在页面上方便找按钮，不作为另一套网站被索引。
+ * 访客站点只构建英文。`output: "export"` 不允许动态段一条页面都不生成，
+ * 所以非英文路由不能留在 `src/app` 里。译文 JSON 和这份语言名单还在。
+ * 要重新做某一种语言，把该语言的页面路由加回来，并让
+ * scripts/emit-locale-redirects.mjs 不要覆盖那一门语言，否则跳转桩会盖掉语言页。
+ */
+export const BUILD_LOCALE_PAGES = false;
+
+export function localeStaticParams(): { lang: string }[] {
+  if (!BUILD_LOCALE_PAGES) return [];
+  return TARGET_LOCALES.map((locale) => ({ lang: locale.code }));
+}
+
+/**
+ * 译文已经写进字典、将来可以重新发布的语言。
+ * 不是线上页面名单。sitemap、hreflang 和 robots 以 localePathIndexable 为准，目前只有英文。
  */
 export const PUBLISHED_LANGS = new Set([
   "en",

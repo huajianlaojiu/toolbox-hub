@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "prebuild": "node --experimental-strip-types --import ./scripts/register-test-hooks.mjs scripts/generate-sitemap.mjs",
-    "build": "next build",
+    "build": "next build && node --experimental-strip-types --import ./scripts/register-test-hooks.mjs scripts/emit-locale-redirects.mjs",
     "start": "next start",
     "lint": "eslint"
   },
