@@ -21,7 +21,7 @@ export interface RelatedGuide {
   date: string;
 }
 
-const LINK_PATTERN = /\[\[([a-z0-9-]+)\|/g;
+const LINK_PATTERN = /\[\[(?!blog:)([a-z0-9-]+)\|/g;
 
 function linksInBlock(block: {
   h?: string;

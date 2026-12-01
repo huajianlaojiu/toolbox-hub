@@ -233,22 +233,26 @@ const overrides: Record<string, ToolContent> = {
   },
   "file-size-converter": {
     intro:
-      "The File Size Converter translates between binary units such as bytes, kilobytes, megabytes, gigabytes and terabytes, and decimal units such as KB, MB, GB and TB. The difference is small but it matters: a file shown as 1 MB by an operating system is 1,048,576 bytes, while a vendor that advertises 1 GB of storage means 1,000,000,000 bytes. This tool shows both so you always know which one you are looking at.",
+      "File Size Converter multiplies by powers of 1024. The menu is Bytes, KB, MB, GB, TB, and PB. KB means 1,024 bytes, MB means 1,024 KB, and the same step continues through PB. Type one number, pick one source unit and one target unit, then click Convert.\n\nThe labels say KB and MB, not KiB and MiB, but the arithmetic is 1024. There is no 1,000-based column, and the page does not print every unit at once. A drive maker's \"1 GB\" is often 1,000,000,000 bytes. If you choose GB and type 1 here, the result treats that 1 as 1,024 cubed. This page will not put the decimal figure beside the binary one.",
     howTo: [
-      { step: "Enter the value", detail: "Type a number such as 512, 2.5 or 1024." },
-      { step: "Choose the source unit", detail: "Select the unit your number is expressed in, binary or decimal." },
-      { step: "Read the full table", detail: "All conversions are shown at once, from bytes up to terabytes." },
+      { step: "Enter one number", detail: "Type the value you have, such as 512 or 2.5." },
+      { step: "Pick two units", detail: "Choose From and To. The list is Bytes, KB, MB, GB, TB, and PB, all in steps of 1024." },
+      { step: "Click Convert", detail: "One result appears for that pair. Change the units and click Convert again for a different pair." },
     ],
     faq: [
-      { q: "Is 1 MB 1000 KB or 1024 KB?", a: "Both exist. Operating systems use 1024 (binary), while manufacturers use 1000 (decimal). That is why a 1 GB disk shows as 931 GB in Windows." },
-      { q: "How many bytes are in a megabyte?", a: "1 megabyte is 1,048,576 bytes in binary units, and 1,000,000 bytes in decimal units." },
-      { q: "Why does my file look smaller than the label?", a: "Because drive manufacturers use decimal units while the operating system reports binary units. The discrepancy is about 7 percent for a terabyte drive." },
+      { q: "Does this page show 1000 and 1024 side by side?", a: "No. Every step is 1024. A vendor label that uses 1000 bytes per kilobyte is a different convention, and you have to apply it yourself." },
+      { q: "Is 1 MB on this page 1,000,000 bytes?", a: "No. 1 MB here is 1,048,576 bytes, because MB is 1024 KB and KB is 1024 bytes." },
+      { q: "Why do the labels say KB if the math is 1024?", a: "The menu uses the short names KB, MB, GB, TB, and PB. The conversion still multiplies by 1024. It does not switch to the decimal names when the number is a drive size." },
+      { q: "Will it tell me why a drive looks smaller in the operating system?", a: "Not by itself. It converts one 1024-based unit into another. It does not compare a decimal label with a binary report." },
     ],
     useCases: [
-      "Checking whether a file fits an upload limit.",
-      "Converting a vendor storage spec into the units your OS reports.",
-      "Working out how much data a download or a backup will use.",
-      "Explaining a storage discrepancy to someone else.",
+      "Turning a byte count from a log into MB, using 1024.",
+      "Checking a 1024-based quota against a file size reported the same way.",
+      "Converting between GB and MB before you compare two binary figures.",
+    ],
+    tips: [
+      "If the other number used 1000, do not type it in as if this page agreed.",
+      "Click Convert after you change either unit. The result does not update as you type.",
     ],
   },
   "regex-tester": {
@@ -390,31 +394,28 @@ const overrides: Record<string, ToolContent> = {
   },
   "color-converter": {
     intro:
-      "The Color Converter translates a single colour between HEX, RGB, HSL and HSV, and shows the WCAG contrast ratio against black and white so you can see immediately whether text in that colour is readable. HEX and RGB are the formats you copy between tools, but HSL is the one that is actually useful for design work: it separates hue from lightness, so you can produce a tint or a shade that keeps the same hue instead of drifting towards grey the way naive RGB maths does. Eight-digit hex and rgba values carry an alpha channel, and the converter handles those as well.",
+      "Color Converter turns one six-digit hex color into RGB and HSL. Type #RRGGBB, or use the picker, which writes that same form. The page shows the hex you entered, rgb(r, g, b), and hsl() with hue, saturation, and lightness rounded to whole numbers.\n\nIt does not read a three-digit shorthand such as #f0a, an rgb() string, or an eight-digit hex. It does not show HSV, an alpha channel, or a contrast ratio. Contrast Checker measures text against a background. Color Palette builds related colors from one hex value. HSL here is rounded, so converting it back will not in general rebuild the original hex.",
     howTo: [
-      { step: "Enter the colour in any format", detail: "Paste a hex value such as 2f6fed, or an rgb or hsl function, or use the picker. The other formats update as you type." },
-      { step: "Read all the representations at once", detail: "Hex, RGB, HSL and HSV are shown together with the alpha channel separated out." },
-      { step: "Check the contrast ratios", detail: "Ratios against black and white tell you whether the colour is usable as a text colour or a background. Body text needs 4.5 to 1, large text and interface borders need 3 to 1." },
-      { step: "Copy the form your code needs", detail: "Each field has its own copy button, so you get exactly the syntax your stylesheet expects rather than reformatting by hand." },
+      { step: "Enter #RRGGBB", detail: "Use the picker or type six hex digits. A leading # is optional. Anything else is reported as an invalid color." },
+      { step: "Read the three values", detail: "HEX is what you typed. RGB is three integers from 0 to 255. HSL rounds hue to degrees and saturation and lightness to whole percentages." },
+      { step: "Copy the form you need", detail: "Each of the three blocks has its own copy button." },
     ],
     faq: [
-      { q: "How is a hex colour converted to RGB?", a: "Each pair of hex digits is one channel, read as base 16. In 2f6fed, 2f is 47 red, 6f is 111 green and ed is 237 blue. Three-digit shorthand like f0a doubles each digit, so it becomes ff00aa." },
-      { q: "Why is HSL lightness not the same as perceived brightness?", a: "Because the eye is far more sensitive to green than to blue. Pure blue and pure yellow can share a lightness value while yellow appears much brighter. That is why contrast has to be measured with a luminance formula rather than judged from the HSL number." },
-      { q: "What does the fourth pair of digits in a hex colour mean?", a: "Alpha, from 00 fully transparent to ff fully opaque. Eight-digit hex is supported in all current browsers and is the hex equivalent of rgba." },
-      { q: "Is the CMYK conversion accurate for print?", a: "No, and no browser tool can be. CMYK depends on the ink, the paper and the printer profile. Use this value as a starting point and convert through your print supplier's ICC profile for anything that matters." },
-      { q: "How do I pick readable text for a coloured background?", a: "Compare the contrast ratio between the text colour and the background. If neither black nor white reaches 4.5 to 1, the background is too saturated for body text and needs to be darkened or lightened before it is used behind copy." },
-      { q: "Why does the same hex look different on two screens?", a: "Because displays differ in gamut, calibration and brightness. A wide-gamut screen shows saturated colours that a standard sRGB panel cannot reproduce. Work in sRGB unless you have a specific reason not to." },
+      { q: "Will #f0a or rgb(47, 111, 237) work?", a: "No. The parser accepts exactly three pairs of hex digits. Expand a shorthand to six digits before you paste it. An rgb() or hsl() string is not read." },
+      { q: "Where is HSV, alpha, or CMYK?", a: "Not on this page. There is no alpha channel, no HSV, and no CMYK conversion." },
+      { q: "Does this check contrast?", a: "No. Open Contrast Checker with the text color and the background color. A hue that looks bright can still fail." },
+      { q: "Why does HSL look coarser than the hex?", a: "Hue, saturation, and lightness are rounded to integers. That rounding throws information away, so the HSL line is not a lossless copy of the hex." },
+      { q: "Can I build a palette here?", a: "No. This page converts one color. Color Palette is the page that rotates the hue and builds tint and shade ramps." },
     ],
     useCases: [
-      "Turning a brand hex value into the rgb syntax a design tool expects.",
-      "Producing a consistent set of shades from one brand hue using HSL.",
-      "Checking whether a link colour is readable on a dark background.",
-      "Matching a colour picked from a screenshot to the nearest hex value.",
+      "Turning a six-digit brand hex into the rgb() syntax a stylesheet expects.",
+      "Reading the rounded HSL of a color you already have as hex.",
+      "Checking that a pasted value is six hex digits before it goes into another tool.",
     ],
     tips: [
-      "Adjust lightness in HSL rather than adding white or black in RGB; the hue stays intact.",
-      "Test contrast at the smallest size the text will actually be used at, not at heading size.",
-      "Keep a documented palette of five or six values instead of inventing a new one per component.",
+      "Expand three-digit hex to six digits before you paste it.",
+      "Keep the hex as the source of truth if you need the same color back later.",
+      "Measure contrast on Contrast Checker, not by looking at the HSL lightness.",
     ],
   },
   "markdown-preview": {
@@ -448,31 +449,28 @@ const overrides: Record<string, ToolContent> = {
   },
   "age-calculator": {
     intro:
-      "The Age Calculator gives your exact age in years, months and days, plus the total number of days lived and a countdown to the next birthday. The reason it is not simply a subtraction of two years is that months have different lengths and birthdays fall on different days, so a naive calculation is wrong by a day or a month for most of the year. It also answers the question that forms and legal documents actually ask: your age on a specific date, which is not the same as your age today and cannot be produced by subtracting years alone.",
+      "Age Calculator takes one birth date and reports three lines: completed years, total elapsed days, and a next-birthday estimate. Years compare the local month and day of the parsed date with today, and subtract one if the birthday has not occurred yet this year. Total days is the millisecond gap divided by 86,400,000, rounded down.\n\nThe next-birthday line is not the next calendar anniversary. It is a remainder against a fixed 365-day span, so 29 February is not a special case. The page does not report months, and there is no second date. A date-only value such as 1990-04-02 is parsed as UTC midnight, so west of UTC that instant can fall on the previous local day. For years, months, and days between two dates, use Date Difference.",
     howTo: [
-      { step: "Enter the date of birth", detail: "Use the calendar field rather than typing, which avoids ambiguity between day-first and month-first formats." },
-      { step: "Optionally set a reference date", detail: "Leaving it empty uses today. Setting it answers questions such as age at a future exam date or on a historical date." },
-      { step: "Read the breakdown", detail: "Years, months and days are shown separately, with the total days and weeks below. The year and month figures are what most forms want." },
-      { step: "Check the next birthday", detail: "The countdown is useful for planning, and it also reveals the leap-day case: a 29 February birthday falls on 1 March in non-leap years in most jurisdictions." },
+      { step: "Enter one birth date", detail: "Use YYYY-MM-DD. There is no field for a second date. Today is always the other end." },
+      { step: "Run it", detail: "You get completed years, total days, and a next-birthday number of days." },
+      { step: "Read years separately from days", detail: "Years use the local calendar fields of the parsed instant. Days use the raw millisecond gap. They answer different questions." },
     ],
     faq: [
-      { q: "Why is my age not just this year minus my birth year?", a: "Because that only counts completed years if your birthday has already passed this year. If it has not, you are one year younger than the subtraction suggests. The calculator compares month and day as well as year." },
-      { q: "How are leap days handled?", a: "For someone born on 29 February, the birthday exists only every fourth year. Most legal systems treat 1 March as the anniversary in common years, some use 28 February. The countdown here uses 1 March, and the year count is unaffected either way." },
-      { q: "What is the difference between chronological and corrected age?", a: "For a premature baby, chronological age counts from birth while corrected age counts from the expected due date. Paediatric growth charts use corrected age until about two years. This tool reports chronological age." },
-      { q: "Does the first day count as day one?", a: "This calculator counts elapsed time, so the day of birth is day zero. Some East Asian traditions count the birth day as day one, which makes everyone a year older by that convention. Both are self-consistent; just be clear which one a form expects." },
-      { q: "Why does the total day count differ from what I calculated?", a: "Because of leap years. Every four years adds a day, with century years skipped unless divisible by 400. The total here counts actual calendar days between the two dates rather than multiplying years by 365." },
-      { q: "Can I use this for legal or medical purposes?", a: "As a cross-check, yes. For anything with a deadline attached, calculate from the statutes that apply, which sometimes define age differently for specific purposes, and confirm the result on the official form." },
+      { q: "Does it show months?", a: "No. The result is years, total days, and a 365-day birthday estimate. Date Difference is the page that reports years, months, and days between two dates." },
+      { q: "Can I ask for age on a past or future date?", a: "No. The other date is the clock in this browser. Date Difference takes the two dates you pick." },
+      { q: "How is the next birthday calculated?", a: "From a remainder against 365 days of milliseconds. It is not a lookup of the next anniversary, and a 29 February birth date is not moved to 28 February or 1 March." },
+      { q: "Why can the year be a day off?", a: "YYYY-MM-DD is UTC midnight. The year count then uses your local month and day for that instant. In a time zone behind UTC, the local date can be the day before the date you typed." },
+      { q: "Is this a legal or medical age?", a: "No. It is the arithmetic above. A form that wants months, or an age on a specific date, needs Date Difference or the rule that form actually uses." },
     ],
     useCases: [
-      "Filling in an age field on a form that wants years and months.",
-      "Checking whether someone meets an age requirement on a given date.",
-      "Working out how many days until a birthday for planning.",
-      "Converting a date of birth into total days for a data migration.",
+      "Checking completed years from a birth date against today's date.",
+      "Getting a total day count from a birth date to now.",
+      "Seeing the page's 365-day estimate of days until a birthday.",
     ],
     tips: [
-      "For a form, use the years figure only; adding months invites disagreement with the reviewer.",
-      "When an age requirement applies on a specific date, set that date as the reference rather than using today.",
-      "If two sources disagree by exactly one day, check whether one of them counts elapsed time and the other counts inclusive days.",
+      "Use Date Difference when the form wants months or a date that is not today.",
+      "Do not treat the next-birthday line as a calendar anniversary.",
+      "If the year looks a day early, check the UTC midnight parse against your time zone.",
     ],
   },
   "loan-calculator": {
@@ -1055,7 +1053,7 @@ const overrides: Record<string, ToolContent> = {
     howTo: [
       { step: "Enter a value", detail: "Type any temperature, including decimals and negative numbers." },
       { step: "Choose the unit you are converting from", detail: "Celsius, Fahrenheit or Kelvin." },
-      { step: "Choose the unit you want", detail: "The result updates immediately, so you can flip the direction without retyping." },
+      { step: "Click Convert", detail: "One result appears for the pair you picked. Change the units and click Convert again to go the other way. Nothing updates as you type." },
       { step: "Sanity check the result", detail: "Water freezes at 0 Celsius, 32 Fahrenheit and 273.15 Kelvin, and boils at 100 Celsius and 212 Fahrenheit. Those anchors catch a swapped unit instantly." },
     ],
     faq: [
@@ -1112,7 +1110,7 @@ const overrides: Record<string, ToolContent> = {
     howTo: [
       { step: "Enter a value", detail: "Type any number, including decimals." },
       { step: "Choose the unit you have", detail: "Pick from the nine available units." },
-      { step: "Choose the unit you want", detail: "The result appears immediately and you can swap the direction without retyping." },
+      { step: "Click Convert", detail: "One result appears for the pair you picked, with up to six decimal places and trailing zeros removed. Change the units and click Convert again to go the other way." },
       { step: "Check the order of magnitude", detail: "Converting metres to feet should roughly triple the number, and feet to metres should roughly divide it by three. A result that is out by a factor of ten means the wrong unit was selected." },
     ],
     faq: [
@@ -1136,15 +1134,15 @@ const overrides: Record<string, ToolContent> = {
   },
   "weight-converter": {
     intro:
-      "The Weight Converter translates between kilograms, grams, milligrams, metric tons, pounds, ounces and stone. The metric side is decimal, so those four are simple powers of a thousand, while the imperial side uses a pound defined as exactly 0.45359237 kilograms and an ounce as one sixteenth of a pound. Stone is the one that surprises people outside the UK and Ireland: it is 14 pounds, about 6.35 kilograms, and it is still how body weight is usually stated there.",
+      "Weight Converter converts kilograms, grams, milligrams, metric tons, pounds, ounces, and stone. Type one number, pick From and To, and click Convert. A pound on this page is 0.453592 kilograms, which is a rounding of the exact 0.45359237 definition. An ounce is 0.0283495 kilograms. Stone is 6.35029 kilograms, not a computed 14 times the pound factor. The ton in the menu is the metric ton.",
     howTo: [
       { step: "Enter a value", detail: "Type any number, including decimals." },
       { step: "Choose the unit you have", detail: "Pick from kilograms, grams, milligrams, metric tons, pounds, ounces or stone." },
-      { step: "Choose the unit you want", detail: "The result updates immediately and the direction can be swapped without retyping." },
+      { step: "Click Convert", detail: "One result appears for the pair you picked. Change the units and click Convert again to go the other way." },
       { step: "Sanity check the result", detail: "Kilograms to pounds is roughly times 2.2, and pounds to kilograms is roughly divide by 2.2. A result in the wrong ballpark means the wrong unit was chosen." },
     ],
     faq: [
-      { q: "How many pounds are in a kilogram?", a: "About 2.2046. Exactly, one pound is 0.45359237 kilograms, so one kilogram is 1 divided by 0.45359237 pounds." },
+      { q: "How many pounds are in a kilogram?", a: "About 2.2046, using the page's factor of 0.453592 kilograms per pound. The international definition is 0.45359237, which this page does not use." },
       { q: "Is a metric ton the same as a US ton?", a: "No. A metric ton, or tonne, is 1000 kilograms. A US short ton is 2000 pounds, about 907 kilograms, and a British long ton is 2240 pounds, about 1016 kilograms. This tool uses the metric ton." },
       { q: "What is a stone?", a: "Fourteen pounds, about 6.35 kilograms. It is still the conventional unit for body weight in the UK and Ireland, where someone might say eleven stone four rather than 72 kilograms." },
       { q: "Are ounces here the same as fluid ounces?", a: "No. This converts mass ounces, one sixteenth of a pound. A fluid ounce measures volume and its mass depends on what liquid you are measuring." },
@@ -1276,30 +1274,25 @@ const overrides: Record<string, ToolContent> = {
   },
   "days-until": {
     intro:
-      "The Days Until Calculator counts how many days separate today from a date you care about, and it also counts backwards, so the same field tells you how long since a past date. It uses your device clock as the reference, which means the answer is correct for wherever you are rather than for a server in another time zone. Use it for deadlines, launches, trips, renewals and anything else you need to see as a countdown.",
+      "Days Until counts from the clock in this browser to one date. Type YYYY-MM-DD. A date-only string is parsed as UTC midnight, not as midnight in your time zone. The page then takes Math.ceil of that millisecond gap divided by 86,400,000.\n\nA positive result is days until, with a weeks figure beside it. Zero is reported as today. A negative result is days since, using the absolute value. It does not count weekdays, and it does not take two dates. Date Difference is the calendar page.",
     howTo: [
-      { step: "Enter the target date", detail: "Use the YYYY-MM-DD format, for example 2027-01-01." },
-      { step: "Run it", detail: "The tool compares the target against the current moment on your device." },
-      { step: "Read the result", detail: "A future date gives days until plus the equivalent in weeks. A past date gives days since. Today gives a same-day message." },
-      { step: "Change the date and run again", detail: "There is no state between runs, so you can check several dates in a row." },
+      { step: "Type one date", detail: "Use YYYY-MM-DD. That value is UTC midnight." },
+      { step: "Run it", detail: "The other end is the current time on this device, including the time of day." },
+      { step: "Read days, not weekdays", detail: "A future instant shows days until and weeks. A past instant shows days since when the ceil is not zero." },
     ],
     faq: [
-      { q: "Does it count today?", a: "No. It reports whole days remaining, so a date tomorrow gives 1 and today gives 0. If you need to include today, add one to the result." },
-      { q: "Why is the count off by one from my calendar?", a: "Almost always because of the count-today question, or because your device clock is set to a different time zone. The tool reads your local date, not UTC." },
-      { q: "What about the time of day?", a: "The difference is rounded up to the next whole day, so a date later today still counts as one day rather than zero." },
-      { q: "Can I use it for a date in the past?", a: "Yes. A past date is reported as days since that date, with the same week equivalent." },
-      { q: "Does it account for leap years?", a: "Yes. The calculation works on real timestamps, so February in a leap year is handled correctly." },
+      { q: "Why is this a day off from my calendar?", a: "The date is UTC midnight, and the count is rounded up from the current clock. It is not the number of local midnights between two calendar dates. Use Date Difference for that." },
+      { q: "Does it count weekdays?", a: "No. Date Difference counts Monday to Friday, and it still does not remove public holidays." },
+      { q: "What does a result of zero mean?", a: "Math.ceil of the gap was zero. That can be the UTC midnight you typed, or a past instant less than a day away that still ceils to zero." },
+      { q: "Does a leap day change the formula?", a: "The gap is real milliseconds, so a leap day that falls inside the span is included. The page does not have a separate leap-year rule." },
     ],
     useCases: [
-      "Counting down to a deadline, a launch or an event.",
-      "Checking how many days are left on a subscription or a trial.",
-      "Working out how long ago something happened.",
-      "Seeing how many weeks remain before a trip so you know what to prepare.",
+      "A rough countdown from now to a single YYYY-MM-DD.",
+      "A rough count of days since a single past date.",
     ],
     tips: [
-      "Add one to the result if you want to count today as well.",
-      "Check your device date if the number looks a day off.",
-      "The week figure is more useful than the day figure for planning anything more than a month out.",
+      "Use Date Difference when both dates are calendar dates, or when you need weekdays.",
+      "Do not treat the result as a local-midnight count.",
     ],
   },
   "youtube-thumbnail": {
@@ -1388,18 +1381,18 @@ const overrides: Record<string, ToolContent> = {
   },
   "speed-converter": {
     intro:
-      "The Speed Converter converts between metres per second, kilometres per hour, miles per hour, knots and Mach. All five are converted through metres per second, so any pair is one step rather than a chain of approximations, and the value updates as you type in either field. It is the quickest way to read a foreign speed limit, compare a boat's speed to a car's, or sanity-check a figure in a spec sheet.",
+      "Speed Converter converts between metres per second, kilometres per hour, miles per hour, knots, and Mach. All five go through metres per second, so a pair is one step. Type one number, pick From and To, and click Convert. Mach is fixed at 343 metres per second. It is not adjusted for altitude or temperature.",
     howTo: [
-      { step: "Enter a value", detail: "Type into either field. Both directions are live, so you can type in the unit you have and read the one you want." },
-      { step: "Choose the units", detail: "Pick a from unit and a to unit. Kilometres per hour to miles per hour is the default because it is the most common pair." },
-      { step: "Read the result", detail: "The converted value appears in the other field, at full precision rather than rounded to a whole number." },
-      { step: "Swap if needed", detail: "Switch the two units to convert back the other way without retyping." },
+      { step: "Enter one number", detail: "Type the speed you have. There is only one value field." },
+      { step: "Choose the units", detail: "Pick From and To. Kilometres per hour to miles per hour is the default." },
+      { step: "Click Convert", detail: "The result keeps up to six decimal places, then strips trailing zeros. It is not an unrounded full-precision value." },
+      { step: "Convert the other way", detail: "Swap the two units and click Convert again. The page does not update a second field as you type." },
     ],
     faq: [
       { q: "What is a knot?", a: "One nautical mile per hour, which is 1.852 km/h. It is the standard unit at sea and in aviation, which is why boat and aircraft speeds are quoted in knots while road speeds are not." },
       { q: "What is Mach 1?", a: "The speed of sound, roughly 343 metres per second in dry air at sea level and 20 degrees Celsius. The real value changes with temperature and altitude, so Mach is a ratio rather than a fixed speed." },
       { q: "Why is my mph to kmh figure slightly different from a road sign?", a: "Because signs are rounded. 60 mph is 96.56 km/h exactly, and a sign will usually say 100 or 95." },
-      { q: "How precise is the result?", a: "The conversion factors are exact definitions except for Mach, which uses the standard sea-level speed of sound. Rounding happens only for display." },
+      { q: "How precise is the result?", a: "Miles per hour use 0.44704 metres per second. A knot uses 0.514444. Mach is fixed at 343 metres per second and does not change with temperature or altitude. The display then keeps at most six decimal places." },
     ],
     useCases: [
       "Reading a speed limit posted in a unit you do not use.",
@@ -1409,8 +1402,8 @@ const overrides: Record<string, ToolContent> = {
     ],
     tips: [
       "Remember knots are nautical miles per hour, not statute miles.",
-      "Mach depends on air temperature; treat it as an approximation unless you know the conditions.",
-      "Type into either field; both directions convert live.",
+      "Mach on this page is always 343 metres per second. It does not change with temperature.",
+      "Click Convert after you change the units. There is only one value field.",
     ],
   },
   "json-validator": {
@@ -1779,9 +1772,9 @@ const overrides: Record<string, ToolContent> = {
   },
   "prime-checker": {
     intro:
-      "The Prime Number Checker tells you whether a whole number is prime, and when it is not, it names a divisor as proof. That second part is the useful bit: a claim that a number is composite is easy to verify when you are shown the factor. The check tests divisors up to the square root of the number, which is why it returns an answer immediately even for large values.",
+      "Prime Checker tells you whether a whole number is prime and, when it is not, names one divisor. It tests divisors up to the square root. The value is a JavaScript number, so integers past 2^53 − 1 are not exact. A long trial division runs on this tab and can stall it. The page does not switch to a faster test.",
     howTo: [
-      { step: "Enter a whole number", detail: "Type any integer of 2 or more. Decimals are not accepted." },
+      { step: "Enter a whole number", detail: "Type an integer of 2 or more. A decimal is truncated, so 9.8 is checked as 9." },
       { step: "Run the check", detail: "The result says whether the number is prime, or names a divisor that proves it is not." },
       { step: "Use the divisor as proof", detail: "If a divisor is reported, dividing the number by it confirms the answer immediately." },
       { step: "Try nearby values", detail: "Run a few numbers either side if you are hunting for the next prime." },
@@ -1790,7 +1783,7 @@ const overrides: Record<string, ToolContent> = {
       { q: "Why does it stop at the square root?", a: "Because if a number has a factor larger than its square root, it must also have one smaller. Testing up to the square root is therefore enough, and much faster." },
       { q: "Is 1 prime?", a: "No. By definition a prime has exactly two distinct divisors, and 1 has only one. The tool asks for a number of 2 or more." },
       { q: "Are negative numbers handled?", a: "No. Primality is defined for positive integers above 1." },
-      { q: "What about very large numbers?", a: "Testing up to the square root is fast for numbers up to around fifteen digits. Beyond that the trial division gets slow, and a probabilistic test is the usual answer." },
+      { q: "What about very large numbers?", a: "Past 2^53 − 1 the input is no longer an exact integer. Below that, trial division still walks every candidate up to the square root on this tab. A number with a large square root can stall the page. There is no probabilistic test here." },
       { q: "What is the largest known prime?", a: "It changes as records are set. This tool checks a number you give it rather than searching for primes." },
     ],
     useCases: [
@@ -1801,7 +1794,7 @@ const overrides: Record<string, ToolContent> = {
     ],
     tips: [
       "The reported divisor is your proof; divide by it to confirm the result.",
-      "Keep to numbers up to about fifteen digits for an instant answer.",
+      "Stay inside exact JavaScript integers, and do not expect a huge composite to return instantly.",
       "Remember 1 is not prime, and neither is any negative number.",
     ],
   },
@@ -2061,10 +2054,10 @@ const overrides: Record<string, ToolContent> = {
     intro:
       "The Time Converter converts between seconds, minutes, hours, days, weeks, months, years and the sub-second units, using the second as the reference so any pair converts in one step. It is the tool for turning a duration in a log or a spec into units you can reason about: how long a 90000 millisecond timeout actually is, or how many hours a 600 minute job runs. Months and years use fixed 30 and 365 day conventions, which is what most planning needs.",
     howTo: [
-      { step: "Enter a value", detail: "Type into either field. Conversion is live in both directions." },
-      { step: "Choose the units", detail: "Pick a from unit and a to unit. Hours to minutes is the default." },
-      { step: "Read the result", detail: "The converted value appears in the other field at full precision." },
-      { step: "Swap to go back", detail: "Switch the two units to convert in the other direction without retyping." },
+      { step: "Enter one number", detail: "Type the duration you have. There is one value field." },
+      { step: "Choose the units", detail: "Pick From and To. Hours to minutes is the default. A month is 30 days and a year is 365 days." },
+      { step: "Click Convert", detail: "The result keeps up to six decimal places and strips trailing zeros." },
+      { step: "Convert the other way", detail: "Swap the units and click Convert again. The page does not update as you type." },
     ],
     faq: [
       { q: "How are months and years counted?", a: "As fixed values: one month is thirty days and one year is three hundred and sixty-five days. That is a planning convention, not a calendar calculation, so use the Date Difference tool when real calendar accuracy matters." },
@@ -2081,20 +2074,20 @@ const overrides: Record<string, ToolContent> = {
     tips: [
       "Use fixed 30-day months for planning, and the Date Difference tool for real dates.",
       "This converts durations, not clock times, so time zones do not apply.",
-      "Type into either field; both directions convert live.",
+      "Click Convert after you change the units. There is only one value field.",
     ],
   },
   "area-converter": {
     intro:
       "The Area Converter converts between square metres, square kilometres, square feet, square yards, acres, hectares and square inches, with the square metre as the reference unit. It is the tool for reading a floor plan in one system and a listing in another, or for checking whether a plot described in acres matches one described in hectares. All conversions run through a single reference unit, so any pair is one step rather than a chain of rounded guesses.",
     howTo: [
-      { step: "Enter a value", detail: "Type into either field. Both directions convert as you type." },
-      { step: "Choose the units", detail: "Pick a from unit and a to unit. Square metres to square feet is the default." },
-      { step: "Read the result", detail: "The converted figure appears in the other field, at full precision." },
-      { step: "Swap to go back", detail: "Reverse the two units to convert the other way without retyping." },
+      { step: "Enter one number", detail: "Type the area you have. There is one value field." },
+      { step: "Choose the units", detail: "Pick From and To. Square metres to square feet is the default." },
+      { step: "Click Convert", detail: "The result keeps up to six decimal places and strips trailing zeros. The square-foot factor on this page is 0.092903." },
+      { step: "Convert the other way", detail: "Swap the units and click Convert again." },
     ],
     faq: [
-      { q: "How many square feet are in a square metre?", a: "About 10.764. The exact factor is used here, so no rounding creeps in until the figure is displayed." },
+      { q: "How many square feet are in a square metre?", a: "About 10.764. This page uses 0.092903 square metres per square foot, which is a rounded factor, and then shows at most six decimal places." },
       { q: "How big is an acre?", a: "Exactly 4,046.86 square metres, or 43,560 square feet. A hectare is 10,000 square metres, so an acre is roughly 0.405 of a hectare." },
       { q: "Why does my hectare figure differ from a land register?", a: "Because official records are often rounded to a few decimal places, and some use local units that differ slightly from the standard." },
       { q: "Can it convert to cubic units?", a: "No. This is an area tool. Use the Volume Converter for cubic or capacity units." },
@@ -2108,17 +2101,17 @@ const overrides: Record<string, ToolContent> = {
     tips: [
       "An acre is about 0.405 hectares; a hectare is ten thousand square metres.",
       "Check whether a listing uses gross or net floor area before converting.",
-      "Type into either field; both directions convert live.",
+      "Click Convert after you change the units. There is only one value field.",
     ],
   },
   "volume-converter": {
     intro:
       "The Volume Converter converts between litres, millilitres, cubic metres, gallons, quarts, pints, cups, fluid ounces and tablespoons, with the litre as the reference unit. Both the US and the UK gallon are included, because they differ by about twenty percent and mixing them up is the most common error in any recipe or fuel calculation. Use it when a recipe, a tank capacity or a shipping figure arrives in a unit you do not use.",
     howTo: [
-      { step: "Enter a value", detail: "Type into either field. Conversion is live in both directions." },
-      { step: "Choose the units", detail: "Pick a from unit and a to unit. Litres to US gallons is the default." },
+      { step: "Enter one number", detail: "Type the volume you have. There is one value field." },
+      { step: "Choose the units", detail: "Pick From and To. Litres to US gallons is the default. Click Convert." },
       { step: "Watch which gallon you pick", detail: "Gallons (US) and Gallons (UK) are separate entries. Check which one the source means." },
-      { step: "Swap to go back", detail: "Reverse the two units to convert the other way without retyping." },
+      { step: "Convert the other way", detail: "Swap the units and click Convert again. Nothing updates as you type." },
     ],
     faq: [
       { q: "What is the difference between a US and a UK gallon?", a: "A US gallon is 3.785 litres and a UK gallon is 4.546 litres. The UK gallon is about twenty percent larger, so picking the wrong one is a noticeable error." },
@@ -2135,7 +2128,7 @@ const overrides: Record<string, ToolContent> = {
     tips: [
       "Always check whether a gallon is US or UK; they differ by twenty percent.",
       "A cubic metre is exactly a thousand litres.",
-      "Type into either field; both directions convert live.",
+      "Click Convert after you change the units. There is only one value field.",
     ],
   },
   "text-trimmer": {
@@ -2196,19 +2189,17 @@ const overrides: Record<string, ToolContent> = {
   },
   "list-sorter": {
     intro:
-      "The List Sorter alphabetises a list and gives you both directions at once, ascending and descending, so you can take whichever you need without running it twice. Sorting uses standard string ordering, which is case-sensitive, meaning capital letters sort before lowercase ones. That is the behaviour to know about when a list mixes cases and the result looks unexpected.",
+      "List Sorter takes one item per line, drops blank lines, and prints two lists. A to Z uses JavaScript's default sort, which orders by UTF-16 code units. Uppercase letters come before lowercase letters, and an accented letter is not grouped with its base letter. Z to A uses localeCompare, so it is not a perfect reverse of the A to Z list.\n\nNumbers are text. 10 comes before 2. Duplicates are kept.",
     howTo: [
-      { step: "Enter the list", detail: "One item per line. Blank lines are dropped before sorting." },
-      { step: "Run it", detail: "Two blocks are produced: an ascending list and a descending list." },
-      { step: "Take the one you need", detail: "Copy either block. Both contain every item you entered." },
-      { step: "Normalise case if the order looks wrong", detail: "If your list mixes cases, convert it to one case first, since capitals sort before lowercase letters." },
+      { step: "Paste one item per line", detail: "Empty lines are dropped. A line that is only spaces is kept, because it is not an empty string." },
+      { step: "Run it", detail: "You get an A to Z block and a Z to A block." },
+      { step: "Do not assume the two blocks mirror each other", detail: "A to Z is code-unit order. Z to A is localeCompare. Mixed case and accents can land in different relative positions." },
     ],
     faq: [
-      { q: "Why do capital letters come first?", a: "Because sorting compares character codes, and uppercase letters have lower codes than lowercase ones. Normalise the case first if you want a plain alphabetical order." },
-      { q: "Does it sort numbers numerically?", a: "No. Items are sorted as text, so 10 comes before 2. Pad numbers to a fixed width if you need numeric order." },
-      { q: "Does it remove duplicates?", a: "No. Every line is kept. Run the list through the Duplicate Line Remover first if you want the unique set." },
-      { q: "Does it handle accented characters?", a: "Yes, following the browser's locale rules, which usually place accented letters near their base letter." },
-      { q: "Can I sort by line length instead?", a: "No. The sort is alphabetical only." },
+      { q: "Why do capital letters come first in A to Z?", a: "That block uses the default sort. Uppercase code units come before lowercase ones. Make the case consistent first if you want dictionary order." },
+      { q: "Is Z to A the reverse of A to Z?", a: "Not always. Z to A uses localeCompare, which can order accents and case differently from the default sort." },
+      { q: "Does it sort numbers numerically?", a: "No. 10 comes before 2. Pad numbers to a fixed width if you need numeric order." },
+      { q: "Does it remove duplicates?", a: "No. Duplicate Line Remover does that, and it keeps the first exact copy. Trim first if trailing spaces should not count as different lines." },
     ],
     useCases: [
       "Alphabetising a list of names or keywords before publishing it.",
@@ -2308,19 +2299,17 @@ const overrides: Record<string, ToolContent> = {
   },
   "factorial-calculator": {
     intro:
-      "The Factorial Calculator computes n factorial, the product of every whole number from one up to n, and it does so with arbitrary-precision arithmetic so large results come out in full rather than rounding. Factorials grow extremely fast, which is why twenty factorial is already nineteen digits long and the tool stops at 170, the point where the value exceeds what a standard floating point number can represent.",
+      "Factorial Calculator multiplies 1 × 2 × … × n with an arbitrary-precision integer and prints every digit. It accepts whole numbers from 1 through 170. Above 170 the page says the value is too large. That cap is a limit in the page. The integer math itself is not running out of digits at 170.\n\nZero is rejected, even though 0! is defined as 1 in mathematics. A decimal is not rejected as a decimal: parseInt keeps the whole part, so 2.9 is computed as 2!. Negatives and values that are not numbers are rejected.",
     howTo: [
-      { step: "Enter a whole number", detail: "Type any non-negative integer. Zero factorial is defined as one." },
-      { step: "Run it", detail: "The full product is shown, with every digit rather than an approximation." },
-      { step: "Watch the size", detail: "Results grow quickly: 10 factorial is about 3.6 million, and 20 factorial is about 2.4 quintillion." },
-      { step: "Stay within the limit", detail: "Values above 170 are rejected, because the result is too large to represent." },
+      { step: "Enter a whole number from 1 to 170", detail: "Zero is rejected. A decimal is truncated to the digits before the point." },
+      { step: "Run it", detail: "The product is printed in full, not in scientific notation." },
+      { step: "Stop at 170", detail: "A larger input returns \"Too large (max 170)\" and no digits." },
     ],
     faq: [
-      { q: "Why is there a limit of 170?", a: "Because that is roughly where the value exceeds the largest number a standard double-precision floating point can hold. Larger values need a big-number library, which is what this tool uses to give exact digits up to that point." },
-      { q: "What is zero factorial?", a: "One, by definition. It is the convention that makes the combinatorial formulas work." },
-      { q: "Are decimals accepted?", a: "No. Factorials are defined on non-negative integers. A decimal input is rejected." },
-      { q: "Why is the result so long?", a: "Because factorials grow faster than exponentially. That is also why they show up in complexity analysis and in counting permutations." },
-      { q: "Can it compute a factorial above 170?", a: "No. The tool rejects anything larger, since the value cannot be represented." },
+      { q: "Why does 0 come back as an error?", a: "The page treats 0 as empty input and asks for a positive integer. It does not return 1, even though 0! is 1 by definition." },
+      { q: "Why stop at 170?", a: "The page refuses anything larger. The product up to 170 is an exact integer. The cutoff is not the point where this integer math overflows." },
+      { q: "What happens if I type 2.9?", a: "It is read as 2. The page does not tell you it dropped the fraction." },
+      { q: "Can I get a rounded or scientific-notation result for a larger n?", a: "No. Above 170 there is no result, only the too-large message." },
     ],
     useCases: [
       "Working out the number of orderings for a set of items.",
@@ -2329,9 +2318,9 @@ const overrides: Record<string, ToolContent> = {
       "Seeing how fast factorial growth becomes unmanageable.",
     ],
     tips: [
-      "Zero factorial is one, not zero.",
+      "Do not type 0 and expect 1. This page rejects it.",
       "Results past about twenty are enormous; check you meant that input.",
-      "Above 170 the value cannot be represented at all.",
+      "Above 170 the page refuses the input. It does not switch to scientific notation.",
     ],
   },
   "video-compressor": {

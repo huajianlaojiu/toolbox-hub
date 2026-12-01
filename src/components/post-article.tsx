@@ -84,12 +84,12 @@ function RichTextInline({ text }: { text: string }) {
 /** [[slug|Title]] 渲染前拆分 */
 function parseLinks(text: string): { text: string; href?: string }[] {
   const out: { text: string; href?: string }[] = [];
-  const re = /\[\[([a-z0-9-]+)\|([^\]]+)\]\]/g;
+  const re = /\[\[(blog:)?([a-z0-9-]+)\|([^\]]+)\]\]/g;
   let last = 0;
   let m: RegExpExecArray | null;
   while ((m = re.exec(text))) {
     if (m.index > last) out.push({ text: text.slice(last, m.index) });
-    out.push({ text: m[2], href: `/tools/${m[1]}/` });
+    out.push({ text: m[3], href: m[1] ? `/blog/${m[2]}/` : `/tools/${m[2]}/` });
     last = m.index + m[0].length;
   }
   if (last < text.length) out.push({ text: text.slice(last) });
