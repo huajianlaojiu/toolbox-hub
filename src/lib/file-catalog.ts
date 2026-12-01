@@ -567,6 +567,8 @@ export const MORE_LINKS: HomeLink[] = [
   "archive-tool",
   "excel-converter",
   "audio-converter",
+  "viral-video-studio",
+  "teleprompter",
 ].map((slug) => {
   const tool = toolOrThrow(slug);
   return { label: homeLabel(slug, tool.title), href: `/tools/${slug}/` };
