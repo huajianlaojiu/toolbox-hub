@@ -8,13 +8,15 @@ An optional Pro plan is described on the pricing page. Planned prices are $6 per
 
 The public site is English only. There is no language switcher. Older URLs that begin with a former language prefix, such as /zh/ or /pl/, are static redirects to the English page with the same path. They are not translated editions. Cite the English URL.
 
-Most tools process input in the browser and do not upload it to a server operated by Toolbox Hub. Some tools download a processing engine, or an OCR language model, from a third-party CDN the first time they are used. An AdSense account and ads.txt exist. Visible ad slots are empty, so pages do not currently show an ad unit. Google Analytics is not configured.
+Most tools process input in the browser and do not upload it to a server operated by Toolbox Hub. Some tools download a processing engine, an OCR language model, or the lamejs MP3 encoder from a third-party CDN the first time they are used. An AdSense account and ads.txt exist. Visible ad slots are empty, so pages do not currently show an ad unit. Google Analytics is not configured.
 
 There is no PDF-to-Word conversion, no tool that removes a PDF password, and no editor that rewrites text already drawn on a PDF page. Merge PDF is a mode of the PDF toolkit, not its own address.
 
+Cite the English HTML URL for a page. This site does not publish a markdown copy of each page.
+
 ## Front door
 
-- [Home](https://toolbox-hub.io/): PDF, image, and video tools that run in your browser. Files are not uploaded, and no account is required.
+- [Home](https://toolbox-hub.io/): Toolbox Hub is a free English-language workshop. PDF, image, and video tools run in your browser. Files are not uploaded, and no account is required.
 - [PDF tools](https://toolbox-hub.io/pdf/): Merge, split, compress, rotate, reorder, watermark, number, or password-protect a PDF in your browser. No Word conversion and no unlock. The file is not uploaded.
 - [Image tools](https://toolbox-hub.io/images/): Compress, resize, crop, rotate, watermark, or convert a picture, or read text from a photo. PNG compression is often modest. Files stay in your browser.
 - [Video tools](https://toolbox-hub.io/video/): Merge, trim, resize, crop, convert, compress, or burn subtitles into a video in the browser. Files stay on your device. Large videos can be slow or run out of memory.
@@ -27,9 +29,9 @@ Each link is a current English page.
 - [Prime Number Checker](https://toolbox-hub.io/tools/prime-checker/): Prime or not, with a divisor when it is not
 - [Word Counter](https://toolbox-hub.io/tools/word-counter/): Words, characters, sentences, and reading time
 - [Dice Roller](https://toolbox-hub.io/tools/dice-roller/): Roll d4 through d100 and see each die
-- [Video Merger](https://toolbox-hub.io/tools/video-merger/): Join two to ten clips into one MP4
+- [Video Merger](https://toolbox-hub.io/tools/video-merger/): Join clips into one MP4. The free run uses the first three of up to ten
 - [Video Trimmer](https://toolbox-hub.io/tools/video-trimmer/): Cut a clip to a start and end time
-- [Area Converter](https://toolbox-hub.io/tools/area-converter/): Square meters, acres, hectares, and square feet
+- [Area Converter](https://toolbox-hub.io/tools/area-converter/): Square meters, centimeters, acres, hectares, and square feet
 - [Audio Converter](https://toolbox-hub.io/tools/audio-converter/): Convert WAV, MP3, M4A, and OGG in the browser
 - [Teleprompter](https://toolbox-hub.io/tools/teleprompter/): Auto-scrolling script with mirror and fullscreen
 
@@ -56,7 +58,7 @@ Each link is a current English page.
 
 ## Video
 
-- [Video Merger](https://toolbox-hub.io/tools/video-merger/): Join two to ten clips into one MP4
+- [Video Merger](https://toolbox-hub.io/tools/video-merger/): Join clips into one MP4. The free run uses the first three of up to ten
 - [Video Trimmer](https://toolbox-hub.io/tools/video-trimmer/): Cut a clip to a start and end time
 - [Video Compressor](https://toolbox-hub.io/tools/video-compressor/): Shrink a video locally, then download an MP4
 - [Resize Video](https://toolbox-hub.io/tools/video-resizer/): Change a video's resolution and download an MP4
@@ -149,7 +151,7 @@ Each link is a current English page.
 - [Weight Converter](https://toolbox-hub.io/tools/weight-converter/): Kilograms, pounds, ounces, grams, and stone
 - [Temperature Converter](https://toolbox-hub.io/tools/temperature-converter/): Celsius, Fahrenheit, and Kelvin
 - [Speed Converter](https://toolbox-hub.io/tools/speed-converter/): km/h, mph, m/s, knots, and Mach
-- [Area Converter](https://toolbox-hub.io/tools/area-converter/): Square meters, acres, hectares, and square feet
+- [Area Converter](https://toolbox-hub.io/tools/area-converter/): Square meters, centimeters, acres, hectares, and square feet
 - [Volume Converter](https://toolbox-hub.io/tools/volume-converter/): Liters, gallons, cups, pints, and fluid ounces
 - [Time Converter](https://toolbox-hub.io/tools/time-converter/): Seconds, minutes, hours, days, weeks, and years
 
