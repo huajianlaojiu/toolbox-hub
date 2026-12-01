@@ -1326,33 +1326,35 @@ const overrides: Record<string, ToolContent> = {
   },
   "dice-roller": {
     intro:
-      "The Dice Roller throws virtual dice of any common size, from a four-sided die up to a hundred-sided one, and shows the individual results alongside the total. Pick the die type and how many to roll, then roll as many times as you like, with the last few rolls kept on screen. It is meant for tabletop games, classroom probability exercises and any situation where you need a fair number and no dice to hand.",
+      "The Dice Roller rolls one die size at a time and shows every face beside the sum. It opens on two six-sided dice, and the button reads Roll 2d6. Set the count to 1 for a single die. The count is a whole number from 1 to 20. A blank or a 0 becomes 1, a decimal count is cut to its whole-number part, and anything above 20 becomes 20. The sizes are d4, d6, d8, d10, d12, d20, and d100. A d6 is drawn with pips. Every other size shows the numeral.\n\nEach face is an integer from 1 through the number of sides, chosen with Math.floor(Math.random() * sides) + 1. Two d6 can total anywhere from 2 to 12. One d20 is one number from 1 to 20. Three d6, which the button labels 3d6, is three faces each from 1 to 6, and the total is their sum, from 3 to 18. There is no box for a formula such as 2d6+3, and two sizes cannot be rolled in one click. Add a modifier, or the second size, yourself.\n\nRecent rolls lists earlier results from this visit, newest of those first. The page keeps ten rolls in memory, including the one on screen. Changing the die type clears the faces. Clear removes the faces and the list. A reload removes both. Copy writes the notation, the faces separated by commas, and a Total line. The draws suit a game or a classroom count. They are not a cryptographic source, and the page does not chart the odds.",
     howTo: [
-      { step: "Choose the die type", detail: "Pick d4, d6, d8, d10, d12, d20 or d100. Six-sided dice are drawn with pips like a real die." },
-      { step: "Set how many dice", detail: "Enter any number from 1 to 20. The button label updates to match, so 3d6 means three six-sided dice." },
-      { step: "Roll", detail: "Each die is rolled independently and the results appear as separate faces, with the total shown underneath." },
-      { step: "Roll again and compare", detail: "Recent rolls stay listed below, which is useful when you are checking how often a result comes up." },
+      { step: "Choose the die type", detail: "Pick d4, d6, d8, d10, d12, d20, or d100. Six-sided dice are drawn with pips. Picking a different size clears the faces from the last roll." },
+      { step: "Set how many dice", detail: "Enter a whole number from 1 to 20. The button label is the tabletop notation, so 1 and d20 reads Roll 1d20. The page opens on Roll 2d6." },
+      { step: "Roll", detail: "Each face is rolled on its own, from 1 through the number of sides. The total underneath is the sum of those faces." },
+      { step: "Read the earlier rolls or copy the line", detail: "Recent rolls shows earlier results from this visit. Copy writes the notation, the faces, and the total. Clear, or a reload, drops them." },
     ],
     faq: [
-      { q: "Can I roll a single die?", a: "Yes. Set the number of dice from 1 to 20. The page opens on two six-sided dice. The sizes are d4, d6, d8, d10, d12, d20, and d100." },
-      { q: "Are the rolls fair?", a: "Each die uses the browser random function, which gives an even spread across the possible values. It is fine for games and demonstrations, and not suitable for gambling or anything where money depends on unpredictability." },
-      { q: "Can the same result come up twice?", a: "Yes. Every roll is independent, so repeats are expected rather than a sign of a problem." },
-      { q: "What does 3d6 mean?", a: "Three six-sided dice, which is the standard tabletop notation. The first number is how many dice, the second is how many sides each die has." },
-      { q: "Why is there a maximum of 20 dice?", a: "To keep the results readable on one screen. If you need a larger pool, roll in batches and add the totals." },
-      { q: "Can I roll different dice sizes at once?", a: "No. Roll each size separately and add the totals yourself, which is how mixed pools are usually handled at the table anyway." },
+      { q: "Can I roll a single die?", a: "Yes. Set the number of dice from 1 to 20. The page opens on two six-sided dice. The sizes are d4, d6, d8, d10, d12, d20, and d100. With the count at 1 and d20 selected, the button reads Roll 1d20, and the result is one integer from 1 to 20." },
+      { q: "Are the rolls fair?", a: "Each face is Math.floor(Math.random() * sides) + 1, so every integer from 1 through the number of sides can appear. That is the browser's Math.random. It is fine for games and classroom counts, and not suitable for gambling or anything where money depends on unpredictability." },
+      { q: "Can the same result come up twice?", a: "Yes. Every roll is independent, so repeats are expected rather than a sign of a problem. Two d6 can also share a face, and their total still runs from 2 to 12." },
+      { q: "What does 3d6 mean?", a: "Three six-sided dice, which is the standard tabletop notation. The first number is how many dice, the second is how many sides each die has. The button uses that notation. The total is the sum of the three faces, from 3 to 18." },
+      { q: "Why is there a maximum of 20 dice?", a: "The count field will not go past 20, so the faces stay on one screen. A blank or a 0 is treated as 1. If you need a larger pool, roll in batches and add the totals." },
+      { q: "Can I roll different dice sizes at once?", a: "No. There is no box for a formula such as 2d6+3, and the page cannot roll a d20 and a d6 in one click. Roll each size separately and add the totals yourself." },
+      { q: "Do the rolls stay after a reload?", a: "No. Recent rolls keeps earlier results from this visit only, up to ten rolls in memory including the one on screen. Clear removes the faces and the list. A reload removes both. Nothing is uploaded." },
     ],
     useCases: [
-      "Rolling for a tabletop game when the dice are in another room.",
-      "Demonstrating probability in a classroom by rolling many times and comparing.",
-      "Generating a fair number quickly for a decision.",
-      "Checking whether a die you own is balanced by comparing its spread to this one.",
+      "Rolling 2d6 or 1d20 for a tabletop game when the dice are in another room.",
+      "Showing a class that a single d6 lands on 1 through 6 and that two d6 total 2 through 12.",
+      "Generating a small whole number when a coin or a die is not to hand.",
+      "Copying one result, faces and total, into notes from the session.",
     ],
     tips: [
-      "Leave the history on screen to compare several rolls instead of one.",
-      "Roll each die size separately when your pool mixes sizes.",
-      "Remember repeats are normal; independence means they happen.",
+      "Leave the recent-roll list up if you want to compare several rolls from this visit.",
+      "Roll each die size separately when the pool mixes sizes, then add any modifier yourself.",
+      "Repeats are normal. Each roll is independent.",
     ],
   },
+
   "date-difference": {
     intro:
       "The Date Difference Calculator measures the gap between two dates and reports it as days, weeks, weekdays, hours and a calendar breakdown in years, months and days. The distinction matters: 60 days is two months in day terms, but the calendar breakdown counts real months of differing length, so it can say one month and twenty-nine days instead. It is the tool to reach for when you need to know how long a contract runs, how much leave you have accrued, or how many working days are left before a deadline.",
@@ -1774,34 +1776,38 @@ const overrides: Record<string, ToolContent> = {
   },
   "prime-checker": {
     intro:
-      "Prime Checker tells you whether a whole number is prime and, when it is not, names one divisor. It tests divisors up to the square root. The value is a JavaScript number, so integers past 2^53 − 1 are not exact. A long trial division runs on this tab and can stall it. The page does not switch to a faster test.",
+      "Prime Number Checker reads one whole number and prints one line. A prime ends with \"IS prime!\". A composite names the smallest divisor from 2 upward, then stops. Type 97, the placeholder in the box, and click Process. The line is \"97 IS prime!\". Type 9 and the line is \"9 is NOT prime (divisible by 3)\". Type 4 and the divisor is 2. Type 91 and the divisor is 7. Type 2 and the line is \"2 IS prime!\".\n\nThe check is trial division on this tab. It tries every integer from 2 through the square root, including even divisors after 2 has already failed. That is enough to name one divisor. It is not a full factor list. A decimal is cut at the point, so 9.8 is checked as 9 and 2.9 is checked as 2. The read also stops at the first character that is not a digit, and leading spaces are ignored. 97abc is checked as 97. 1e6 and 1,000 are both read as 1. 1, 0, and any negative produce the line \"Enter a number >= 2\". Type 1000000 if you mean one million: that value is not prime, and the divisor is 2.\n\nThe value is a JavaScript number, so integers past 2^53 − 1 are not exact. A long trial division runs on this tab and can stall it. The page does not switch to a faster test, does not search for the next prime, and does not generate a list of primes. Nothing you type is uploaded.",
     howTo: [
-      { step: "Enter a whole number", detail: "Type an integer of 2 or more. A decimal is truncated, so 9.8 is checked as 9." },
-      { step: "Run the check", detail: "The result says whether the number is prime, or names a divisor that proves it is not." },
-      { step: "Use the divisor as proof", detail: "If a divisor is reported, dividing the number by it confirms the answer immediately." },
-      { step: "Try nearby values", detail: "Run a few numbers either side if you are hunting for the next prime." },
+      { step: "Enter a whole number", detail: "Type an integer of 2 or more. The placeholder is 97. A decimal is truncated, so 9.8 is checked as 9. A comma or an e stops the reading, so 1,000 and 1e6 are both read as 1." },
+      { step: "Click Process", detail: "The button is labeled Process. The check runs in this tab. The result is one line, and Copy copies that line." },
+      { step: "Read the line", detail: "A prime ends with IS prime!. A composite names the smallest divisor from 2 upward. 15 is NOT prime (divisible by 3). 25 is NOT prime (divisible by 5). 49 is NOT prime (divisible by 7)." },
+      { step: "Divide by the reported divisor", detail: "That division should come out whole. The page does not print the other factors, and it does not step forward to the next prime." },
     ],
     faq: [
-      { q: "Is 2 a prime number?", a: "Yes. The checker accepts a whole number of 2 or more, and 2 is prime. 1 and anything smaller are turned away." },
-      { q: "What if I type a decimal?", a: "The checker keeps the whole-number part. 9.8 is checked as 9. Type an integer when you want that exact value." },
-      { q: "Why does it stop at the square root?", a: "Because if a number has a factor larger than its square root, it must also have one smaller. Testing up to the square root is therefore enough, and much faster." },
-      { q: "Is 1 prime?", a: "No. By definition a prime has exactly two distinct divisors, and 1 has only one. The tool asks for a number of 2 or more." },
-      { q: "Are negative numbers handled?", a: "No. Primality is defined for positive integers above 1." },
+      { q: "Is 2 a prime number?", a: "Yes. The checker accepts a whole number of 2 or more, and 2 is prime. The line is \"2 IS prime!\". 1 and anything smaller are turned away with \"Enter a number >= 2\"." },
+      { q: "What if I type a decimal?", a: "The checker keeps the whole-number part. 9.8 is checked as 9, which is not prime, and the divisor is 3. 2.9 is checked as 2, which is prime. The page does not round to the nearest integer. Type an integer when you want that exact value." },
+      { q: "Why does 1,000 or 1e6 get turned away?", a: "The field is read as a base-10 whole number and stops at the first character that is not a digit. The comma in 1,000 and the e in 1e6 both stop the read at 1, and 1 is rejected. Type 1000 or 1000000. One million is not prime, and the divisor is 2. Trailing letters are ignored the same way: 97abc is checked as 97." },
+      { q: "Why does it stop at the square root?", a: "Because if a number has a factor larger than its square root, it must also have one smaller. Testing up to the square root is therefore enough, and much faster. The loop still tries every integer in that range, including even divisors after 2." },
+      { q: "Is 1 prime?", a: "No. By definition a prime has exactly two distinct divisors, and 1 has only one. The tool asks for a number of 2 or more and prints \"Enter a number >= 2\"." },
+      { q: "Are negative numbers handled?", a: "No. Primality is defined for positive integers above 1. A negative, zero, or an empty box produces \"Enter a number >= 2\"." },
+      { q: "Does it list every factor?", a: "No. A composite is reported with the smallest divisor of 2 or more, then the check stops. 91 names 7 and does not also name 13. 25 names 5. 49 names 7. 15 names 3." },
       { q: "What about very large numbers?", a: "Past 2^53 − 1 the input is no longer an exact integer. Below that, trial division still walks every candidate up to the square root on this tab. A number with a large square root can stall the page. There is no probabilistic test here." },
-      { q: "What is the largest known prime?", a: "It changes as records are set. This tool checks a number you give it rather than searching for primes." },
+      { q: "What is the largest known prime?", a: "It changes as records are set. This tool checks a number you give it rather than searching for primes. It will not step forward to the next prime for you." },
     ],
     useCases: [
-      "Checking a number during a maths exercise or a homework problem.",
-      "Choosing a prime for a hash table size or a modulo operation.",
-      "Verifying a factor you suspect divides a number.",
-      "Exploring which numbers near a given value are prime.",
+      "Checking a homework number such as 97, 91, or 9.",
+      "Confirming a suspected divisor by dividing by the one the page names.",
+      "Seeing why 1, a negative, or a number written as 1e6 is rejected.",
+      "Checking a candidate before using it as a table size or a modulo.",
     ],
     tips: [
-      "The reported divisor is your proof; divide by it to confirm the result.",
-      "Stay inside exact JavaScript integers, and do not expect a huge composite to return instantly.",
+      "Divide the number by the reported divisor. That is the proof the page is offering.",
+      "Type digits only. 9.8, 1,000, and 1e6 are not read as the numbers they look like.",
+      "Stay inside exact JavaScript integers. A huge composite can stall this tab.",
       "Remember 1 is not prime, and neither is any negative number.",
     ],
   },
+
   "gcf-calculator": {
     intro:
       "The GCF and LCM Calculator finds the greatest common factor and the least common multiple of two or more whole numbers in one step. The greatest common factor is what you want when you are simplifying a ratio or a fraction; the least common multiple is what you want when you are adding fractions with different denominators or finding when two cycles line up. Both are reported together because they answer different halves of the same question.",
@@ -2083,32 +2089,34 @@ const overrides: Record<string, ToolContent> = {
   },
   "area-converter": {
     intro:
-      "The Area Converter converts between square metres, square kilometres, square centimetres, square feet, square yards, acres, hectares and square inches, with the square metre as the reference unit. It is the tool for reading a floor plan in one system and a listing in another, or for checking whether a plot described in acres matches one described in hectares. All conversions run through a single reference unit, so any pair is one step rather than a chain of rounded guesses.",
+      "The Area Converter turns one area into another through square metres. The menu has eight units. The labels are Square Meters, Square Kilometers, Square Centimeters, Square Feet, Square Yards, Acres, Hectares, and Square Inches: square metres, square kilometres, square centimetres, square feet, square yards, acres, hectares, and square inches. The box starts at 1, From is Square Meters, and To is Square Feet. Nothing is calculated until you click Convert. The result keeps at most six decimal places and drops trailing zeros. Changing a unit does not refresh the result until you click Convert again.\n\n1 square metre converts to 10.763915 square feet. 1 square foot converts to 0.092903 square metres, which is the factor stored for Square Feet. A square kilometre is 1000000 square metres, a hectare is 10000 square metres, and a square metre is 10000 square centimetres. Those three are exact in the code. An acre is stored as 4046.86 square metres, so 1 acre converts to 4046.86 square metres and to 0.404686 hectares. That same acre converts to 43560.057264 square feet. The page does not store a separate identity of 43560 square feet. 1 square foot converts to 143.999938 square inches, not 144, because the foot factor is the rounded 0.092903 and the inch factor is 0.00064516 square metres.\n\nThe page converts one pair at a time. It does not print the other six units beside the answer, and it does not convert length or volume. A comma is not a thousands separator, so 1,000 is read as 1. 1e6 is read as 1000000, and 1e6 square metres converts to 1 square kilometre.",
     howTo: [
-      { step: "Enter one number", detail: "Type the area you have. There is one value field." },
-      { step: "Choose the units", detail: "Pick From and To. Square metres to square feet is the default." },
-      { step: "Click Convert", detail: "The result keeps up to six decimal places and strips trailing zeros. The square-foot factor on this page is 0.092903." },
-      { step: "Convert the other way", detail: "Swap the units and click Convert again." },
+      { step: "Enter one number", detail: "Type the area you have. The box starts at 1. A comma does not mark thousands: 1,000 is read as 1. 1e6 is read as 1000000." },
+      { step: "Choose the units", detail: "Pick From and To. Square metres to square feet is the default. The menu is the eight units listed above, with square metres as the reference." },
+      { step: "Click Convert", detail: "1 square metre becomes 10.763915 square feet. The result keeps up to six decimal places and strips trailing zeros. The square-foot factor on this page is 0.092903." },
+      { step: "Convert the other way", detail: "Swap the units and click Convert again. The result does not update when you only change a menu." },
     ],
     faq: [
       { q: "Which units are in the menu?", a: "Square Meters, Square Kilometers, Square Centimeters, Square Feet, Square Yards, Acres, Hectares, and Square Inches. Square meters are the reference unit. Click Convert after you change a unit." },
-      { q: "How many square feet are in a square metre?", a: "About 10.764. This page uses 0.092903 square metres per square foot, which is a rounded factor, and then shows at most six decimal places." },
-      { q: "How big is an acre?", a: "Exactly 4,046.86 square metres, or 43,560 square feet. A hectare is 10,000 square metres, so an acre is roughly 0.405 of a hectare." },
-      { q: "Why does my hectare figure differ from a land register?", a: "Because official records are often rounded to a few decimal places, and some use local units that differ slightly from the standard." },
-      { q: "Can it convert to cubic units?", a: "No. This is an area tool. Use the Volume Converter for cubic or capacity units." },
+      { q: "How many square feet are in a square metre?", a: "1 square metre converts to 10.763915 square feet. This page uses 0.092903 square metres per square foot, which is a rounded factor, and then shows at most six decimal places. 1 square foot converts back to 0.092903 square metres." },
+      { q: "How big is an acre?", a: "On this page an acre is 4,046.86 square metres. 1 acre converts to 0.404686 hectares and to 43560.057264 square feet. A record that defines an acre as 43,560 square feet is using that survey identity. This page does not store it separately. A hectare is 10,000 square metres." },
+      { q: "Why is 1 square foot not 144 square inches here?", a: "Each unit converts through square metres with its own factor. 1 square foot becomes 143.999938 square inches. The inch factor is 0.00064516 square metres. The foot factor is the rounded 0.092903." },
+      { q: "Why does my hectare figure differ from a land register?", a: "Because official records are often rounded to a few decimal places, and some use local units that differ slightly from the factors on this page. 1 hectare here is exactly 10,000 square metres, and 1 acre is 4,046.86 square metres." },
+      { q: "Can it convert to cubic units?", a: "No. This is an area tool. Use the Volume Converter for cubic or capacity units. This page also does not convert length." },
     ],
     useCases: [
-      "Comparing a floor area quoted in square feet with one in square metres.",
-      "Converting a plot size between acres and hectares.",
-      "Checking a material quantity against the area it has to cover.",
-      "Reading a property listing in a unit you do not normally use.",
+      "Turning 1 square metre into 10.763915 square feet before comparing two floor areas.",
+      "Checking 1 acre as 0.404686 hectares, using the factor this page actually stores.",
+      "Converting a plot between hectares and square metres, where 1 hectare is 10,000 square metres.",
+      "Reading a listing in square feet when the plan you have is in square metres.",
     ],
     tips: [
-      "An acre is about 0.405 hectares; a hectare is ten thousand square metres.",
-      "Check whether a listing uses gross or net floor area before converting.",
-      "Click Convert after you change the units. There is only one value field.",
+      "Click Convert after you change either unit. The result does not update as you type.",
+      "Quote the number this page prints. 1 acre here is 43560.057264 square feet, not a hard-coded 43,560.",
+      "Do not type a thousands comma. 1,000 is read as 1.",
     ],
   },
+
   "volume-converter": {
     intro:
       "The Volume Converter converts between litres, millilitres, cubic metres, gallons, quarts, pints, cups, fluid ounces and tablespoons, with the litre as the reference unit. Both the US and the UK gallon are included, because they differ by about twenty percent and mixing them up is the most common error in any recipe or fuel calculation. Use it when a recipe, a tank capacity or a shipping figure arrives in a unit you do not use.",
@@ -2384,30 +2392,32 @@ const overrides: Record<string, ToolContent> = {
   },
   "video-merger": {
     intro:
-      "Video Merger is for two or more clips that should play as one file: an intro in front of a talk, or several takes from the same camera. It joins them in the order you set, re-encodes once to H.264, and downloads an MP4. You can add up to ten clips. If you add more than three, the free run uses the first three. A higher batch is described on the pricing page, and purchase is not available yet.\n\nRe-encoding can absorb small differences, but mixed resolutions, codecs, or a clip with no audio track are the usual reasons a merge fails. Same camera, same frame size, and same frame rate is the reliable case. Reorder with the arrows before you run it. The clips stay on this device. No account is required. The first run downloads the ffmpeg engine. Keep the tab open, because the encode lasts about as long as the combined clips take to compress.",
+      "Video Merger joins two or more clips into one MP4, in the order you set with the up and down arrows. A file is added only when the browser reports it as video, and the list stops at ten. The button stays disabled until there are two clips. With two or three, it reads Merge 2 videos or Merge 3 videos. With four files it reads Merge the first 3 of 4, and with more files the 3 stays while the second number is how many are in the list. A note on the page says the free run uses the first three. A higher batch is described on the pricing page, and purchase is not available yet.\n\nThe join is one re-encode: H.264 video with the veryfast preset, and AAC audio. The download is named merged.mp4. The page does not play that file back. Every clip must have a video stream and an audio stream, because the filter asks for both. A silent clip fails the run. The page does not insert silence, scale a frame, or add a crossfade. Same camera, same frame size, and same frame rate is the reliable case. Different resolutions are a usual reason the alert starts with \"Merge failed.\"\n\nThe clips stay on this device. They are not sent to a Toolbox Hub server. No account is required. The first run downloads the ffmpeg engine from the unpkg CDN, and later runs in the same tab reuse it. Keep the tab open while the encode runs.",
     howTo: [
-      { step: "Add clips in order", detail: "Select multiple videos. They appear in a numbered list; use the arrows to reorder before merging." },
-      { step: "Check compatibility", detail: "Best results come from clips with the same resolution and codec. Mixed sources may fail or show artefacts." },
-      { step: "Merge", detail: "Click merge. All clips are read, then concatenated and encoded in one pass. Keep the tab in the foreground." },
-      { step: "Download the MP4", detail: "The merged file is ready for download as soon as encoding finishes." },
+      { step: "Add clips in order", detail: "Select video files. They appear in a numbered list, up to ten. Use the arrows to reorder before merging. A file the browser does not call video is left off the list." },
+      { step: "Check the batch and the tracks", detail: "Two or three clips run as selected. Four or more run as the first three on the free tier. Each clip needs a video stream and an audio stream, and matching frame size is the reliable case." },
+      { step: "Merge", detail: "The button names the count it will actually encode. The pass is H.264, veryfast, with AAC audio. Keep the tab open." },
+      { step: "Download merged.mp4", detail: "The page shows the file size and a download. It does not preview the joined file." },
     ],
     faq: [
-      { q: "Are the clips uploaded?", a: "No. ffmpeg runs in this browser. The first run downloads the ffmpeg engine from a third-party CDN. The clips are not sent to a Toolbox Hub server." },
-      { q: "Why did my merge fail?", a: "The concat filter needs matching streams. Different resolutions, codecs or missing audio tracks are the usual causes. Convert clips to MP4/H.264 first with the Video Converter." },
-      { q: "Is there a limit on how many clips?", a: "The list accepts up to ten. Without Pro, the run uses the first three. Purchase of a larger batch is not available yet. Ten is also a practical limit for memory and encoding time." },
-      { q: "How long does it take?", a: "Roughly the combined duration of all clips at encoding speed, plus a few seconds of setup. Ten short clips merge in well under a minute." },
-      { q: "Does merging lose quality?", a: "Yes, some. The clips are re-encoded once to H.264. It is one generation of loss, not a lossless join. Keep the source clips if you may need to cut again." },
+      { q: "Are the clips uploaded?", a: "No. ffmpeg runs in this browser. The first run downloads the ffmpeg engine from the unpkg CDN. Later runs in the same tab reuse it. The clips are not sent to a Toolbox Hub server." },
+      { q: "Why did my merge fail?", a: "The filter asks every clip for a video stream and an audio stream, and it does not scale the picture. Different resolutions, a silent clip, or a missing audio track fail the run. The alert starts with \"Merge failed.\" Convert the odd clip to a matching MP4 first, or resize it, then merge again." },
+      { q: "Is there a limit on how many clips?", a: "The list accepts up to ten. Without Pro, the run uses the first three. Four files make the button read Merge the first 3 of 4. Purchase of a larger batch is not available yet. Ten is also a practical limit for memory and encoding time. One clip cannot be merged: the button stays disabled until there are two." },
+      { q: "How long does it take?", a: "Roughly as long as the kept clips take to re-encode, plus the setup. The page does not show a preview when it finishes. It offers merged.mp4." },
+      { q: "Does merging lose quality?", a: "Yes, some. The clips are re-encoded once to H.264 with the veryfast preset, and the audio is AAC. It is one generation of loss, not a lossless join. There is no quality slider. Keep the source clips if you may need to cut again." },
+      { q: "Can it add a transition or join a silent clip?", a: "No. There is no crossfade and no title card. A clip with no audio track fails, because the page does not pad silence. Match the frame size before you merge." },
     ],
     useCases: [
-      "Stitching several takes into one continuous video.",
-      "Combining an intro and outro onto a main clip.",
-      "Assembling a day's footage into a single shareable file.",
+      "Joining an intro and a talk that share a frame size and both have audio.",
+      "Stitching two or three takes from the same camera into one MP4.",
+      "Putting several short clips in order with the arrows before one encode.",
     ],
     tips: [
-      "Merge clips from the same device whenever possible.",
-      "If a clip has no audio track, the merge can still work but check the output sound.",
+      "Put the clips in play order with the arrows before you merge. The free run keeps the first three.",
+      "Give every clip an audio track and the same frame size. The filter does not fix either gap.",
     ],
   },
+
   "video-speed-changer": {
     intro:
       "Video Speed Changer retimes a clip from 0.25× to 4× and downloads an MP4. Use 2× or 4× when a lecture or a screen recording is longer than you want to watch, and 0.5× or 0.75× when you want to look at a motion that is already in the file. The presets are 0.25, 0.5, 0.75, 1.5, 2, 3, and 4. The page shows the new duration before you run it.\n\nVideo frames are retimed. Audio, if you keep it, is stretched in steps so the pitch stays put rather than rising with the speed. You can drop the audio instead. Slow motion here only repeats or stretches frames that were recorded. It does not invent the in-between frames of footage shot at a high frame rate, so an extreme speed can look stepped. The encode runs in this browser. The file is not uploaded, and no account is required.",
@@ -2460,30 +2470,32 @@ const overrides: Record<string, ToolContent> = {
   },
   "video-trimmer": {
     intro:
-      "Video Trimmer keeps the part of a clip between a start time and an end time, and downloads that span as an MP4. Use it to drop the silence at the head of a recording, or to lift one section out of a long file, when you do not need a frame-exact cut.\n\nThe trim copies the audio and video streams instead of re-encoding them. The kept frames are the source frames, which is why a trim is quick and does not add another generation of compression. A stream copy can only start on a keyframe, so the cut can land a fraction of a second, sometimes longer, away from the slider. If a player stutters on the result, re-encode that file once with Video Converter. The minimum span is a tenth of a second. The file stays on this device. No account is required. The first run still downloads the ffmpeg engine.",
+      "Video Trimmer keeps the part of one clip between a start time and an end time, and downloads that span as an MP4. The sliders move in steps of a tenth of a second. The clock is minutes and seconds to one decimal, and the minute count is not wrapped into hours, so 90 seconds reads 1:30.0. A file whose duration is 12.4 seconds opens selected from 0:00.0 to 0:12.4, and the length line reads Clip length: 12.4s. Move the start to 0:02.0 and the end to 0:07.5 and the length line reads Clip length: 5.5s. The sliders will not leave a gap shorter than 0.1s, and Trim does not run on a shorter gap.\n\nThe trim copies the audio and video streams instead of re-encoding them. The page labels that stream copy mode, and it is why the cut is quick and does not add another generation of compression. A stream copy can only start on a keyframe, so the cut can land a fraction of a second, sometimes longer, away from the slider. If a player stutters on the result, re-encode that file once with Video Converter. The download name starts with trimmed- and ends with .mp4, and the page previews that file with its own clock.\n\nOne video at a time. The file stays on this device. No account is required. The first run downloads the ffmpeg engine from the unpkg CDN, and later runs in the same tab reuse it. The output container is MP4 even when the source was another container. If the copy cannot be written, the alert starts with \"Trim failed:\" and there is no partial download.",
     howTo: [
-      { step: "Add a video", detail: "Drop in a clip; its duration is read automatically and the sliders are set to the full range." },
-      { step: "Set start and end", detail: "Drag the two sliders. The selected length is shown live." },
-      { step: "Trim", detail: "Stream copy mode means the cut is nearly instant, regardless of clip length." },
-      { step: "Download", detail: "Preview and download the trimmed MP4. No watermark, no upload." },
+      { step: "Add one video", detail: "Drop in a clip. Its duration is read from the player, and both sliders start at the full range. One file at a time." },
+      { step: "Set start and end", detail: "The sliders step by 0.1s. The clock shows minutes and seconds to one decimal. The length line updates as you drag, and the gap cannot be shorter than 0.1s." },
+      { step: "Trim", detail: "Stream copy keeps the source frames. The cut can start on a nearby keyframe rather than the exact slider time." },
+      { step: "Download", detail: "The file name starts with trimmed- and ends with .mp4. Preview it on the page, then download. No watermark, no upload." },
     ],
     faq: [
-      { q: "How short can the trimmed clip be?", a: "A tenth of a second. A shorter span does not run. The download is an MP4, and the streams are copied rather than re-encoded." },
-      { q: "Why is trimming so fast?", a: "The streams are copied. The picture is not re-encoded. Only the container around the kept span is rewritten." },
-      { q: "The cut point is off the time I set. Why?", a: "A stream copy can only begin on a keyframe. Trim a little wide, or run the result through Video Converter when the cut has to land on a specific frame." },
-      { q: "Does it work with any format?", a: "Anything ffmpeg can read: MP4, MOV, MKV, WebM and more. The output is always MP4." },
-      { q: "Is my video uploaded?", a: "No. The whole process runs locally in your browser." },
+      { q: "How short can the trimmed clip be?", a: "A tenth of a second. The sliders step by 0.1s and will not form a shorter gap. A shorter span does not run. The download is an MP4, and the streams are copied rather than re-encoded." },
+      { q: "Why is trimming so fast?", a: "The streams are copied. The picture is not re-encoded. Only the container around the kept span is rewritten. The page calls this stream copy mode." },
+      { q: "The cut point is off the time I set. Why?", a: "A stream copy can only begin on a keyframe. A 0:02.0 slider can therefore keep a few extra frames from before that mark. Trim a little wide, or run the result through Video Converter when the cut has to land on a specific frame." },
+      { q: "Does it work with any format?", a: "The input can be anything the player and ffmpeg can read, such as MP4, MOV, MKV, or WebM. The output container is always MP4, and the streams are copied into it. If that copy cannot be written, the alert starts with \"Trim failed:\"." },
+      { q: "Is my video uploaded?", a: "No. The whole process runs locally in your browser. The first run downloads the ffmpeg engine from the unpkg CDN. The video is not sent to a Toolbox Hub server." },
+      { q: "Can it crop, change speed, or save the audio alone?", a: "No. This page only keeps a start and an end. Resize, crop, speed, and audio extract are separate tools. One video at a time." },
     ],
     useCases: [
-      "Cutting the highlight out of a long recording.",
-      "Removing dead air at the start or end of a clip.",
-      "Extracting a segment to send to someone.",
+      "Dropping the silence at the head of a recording by moving the start slider in 0.1s steps.",
+      "Lifting a 5.5s span, for example 0:02.0 to 0:07.5, out of a longer file.",
+      "Keeping the original frames when a re-encode would cost quality.",
     ],
     tips: [
       "If the trimmed file stutters in one player, re-encode it once with the Video Converter.",
-      "Cut a little wide on both sides; you can always trim again but you cannot un-crop.",
+      "Cut a little wide. The copy starts on a keyframe, and you can trim again.",
     ],
   },
+
   "video-resizer": {
     intro:
       "Resize Video changes the frame size and downloads an MP4. Use it when a 1080p clip should be 720p before you send it, or when you need a specific width and height. Presets are 1080p, 720p, 480p, and 360p. You can type a custom size. Keep aspect ratio is on by default, so the picture is scaled to fit instead of stretched. A portrait clip uses a portrait frame for those presets.\n\nA larger frame does not add detail. When the output is bigger than the original, the page says the upscale will not add real detail. The H.264 encoder needs even width and height, so the output line can differ by a pixel from what you typed. A very long side is capped so the tab is less likely to run out of memory. Encoding uses ffmpeg in this tab. Nothing is uploaded, and no account is required. A long video, or a phone with little free memory, can be slow or fail. The first run downloads the ffmpeg engine, and later runs reuse it.",
@@ -2611,29 +2623,32 @@ const overrides: Record<string, ToolContent> = {
   },
   "audio-converter": {
     intro:
-      "The Audio Converter changes audio files between WAV, MP3, M4A and OGG in your browser. The browser decodes the file. WAV is written in the page. The first MP3 conversion downloads the lamejs script from the unpkg CDN and runs that JavaScript encoder in the page. M4A and OGG use MediaRecorder when the browser supports them. The audio file is not uploaded, which matters when the audio is unreleased music or a private recording.\n\nWAV and MP3 cover almost every need: WAV is the lossless intermediate editors expect, MP3 is the universal share format. M4A and OGG are rendered through MediaRecorder for browsers that support them. Sample rate conversion (44.1 kHz, 48 kHz, 22.05 kHz, 16 kHz) is built in, so you can prepare audio for video work, voice notes or telephony-grade files.\n\nDrop a file, pick a format, download. That is the whole tool.",
+      "The Audio Converter changes one audio file between WAV, MP3, M4A, and OGG in this browser. It opens on MP3 at 44.1 kHz and 192 kbps. The browser decodes the file. If you pick another sample rate, the page resamples with OfflineAudioContext before it encodes. The rates are 44.1 kHz, 48 kHz, 22.05 kHz, and 16 kHz.\n\nWAV is 16-bit PCM written in the page, with no extra script. The first MP3 conversion downloads the lamejs script from https://unpkg.com/lamejs@1.2.1/lame.min.js and runs that JavaScript encoder in the page. The bitrate menu appears only for MP3, and the choices are 96, 128, 192, 256, and 320 kbps. M4A asks the browser MediaRecorder for audio/mp4. OGG asks for audio/ogg with Opus. Those two have no bitrate control. If this browser cannot record that type, the alert reads \"Conversion failed: Browser does not support this format. Use WAV or MP3.\"\n\nThe audio file is not uploaded. One file at a time, and the source has to be something this browser can decode. The result plays on the page, the new size is shown beside the original, and the download keeps the original name with the new extension. A WAV made from an MP3 does not restore detail the MP3 already dropped. MP3 to MP3 decodes and encodes again. The page does not trim, fade, or offer a channel mixer. A mono file stays mono. A stereo file stays stereo.",
     howTo: [
-      { step: "Add an audio file", detail: "Drop in MP3, WAV, OGG, M4A, FLAC or anything the browser can decode." },
-      { step: "Pick the output", detail: "Choose WAV, MP3, M4A or OGG, plus sample rate and (for MP3) bitrate." },
-      { step: "Convert", detail: "Decoding and encoding run locally; a short wait scales with file length." },
-      { step: "Download", detail: "Preview the result inline and download it." },
+      { step: "Add one audio file", detail: "Drop in a file this browser can decode, such as MP3, WAV, OGG, M4A, or FLAC. One file at a time." },
+      { step: "Pick the output", detail: "The page opens on MP3, 44.1 kHz, and 192 kbps. WAV, MP3, M4A, and OGG are the targets. The bitrate menu is only shown for MP3." },
+      { step: "Convert", detail: "Decoding and encoding run in this browser. MP3 uses the lamejs script from unpkg. WAV is written in the page. M4A and OGG use MediaRecorder." },
+      { step: "Play and download", detail: "The result has an audio player and a size. The download keeps the original file name and changes the extension." },
     ],
     faq: [
-      { q: "Which formats can I convert from?", a: "Anything your browser can decode, which in practice means MP3, WAV, OGG, M4A/AAC, FLAC and Opus." },
-      { q: "Is MP3 encoding really local?", a: "The audio file stays in this browser. The first MP3 conversion downloads the lamejs script from the unpkg CDN and runs that JavaScript encoder in the page. WAV is encoded in the page without that download." },
-      { q: "Why is M4A or OGG sometimes unavailable?", a: "Those formats depend on MediaRecorder support, which varies by browser. WAV and MP3 always work." },
-      { q: "Does sample rate conversion lose quality?", a: "Converting to a lower rate discards data by definition; converting upward does not add detail. Match the rate to the destination platform." },
+      { q: "Which formats can I convert from?", a: "Anything your browser can decode, which in practice means MP3, WAV, OGG, M4A/AAC, FLAC, and Opus. If decoding fails, the alert starts with \"Conversion failed:\"." },
+      { q: "Is MP3 encoding really local?", a: "The audio file stays in this browser. The first MP3 conversion downloads the lamejs script from the unpkg CDN, at https://unpkg.com/lamejs@1.2.1/lame.min.js, and runs that JavaScript encoder in the page. WAV is encoded in the page without that download. The bitrate choices are 96, 128, 192, 256, and 320 kbps, and the page opens at 192." },
+      { q: "Why is M4A or OGG sometimes unavailable?", a: "Those formats depend on MediaRecorder. M4A requests audio/mp4, and OGG requests audio/ogg with Opus. There is no bitrate control for either. If the browser refuses, the alert says \"Conversion failed: Browser does not support this format. Use WAV or MP3.\" WAV and MP3 do not use MediaRecorder." },
+      { q: "Does sample rate conversion lose quality?", a: "Converting to a lower rate discards data by definition. Converting upward does not add detail. The choices are 44.1, 48, 22.05, and 16 kHz. If the file is already at the rate you pick, it is not resampled." },
+      { q: "Will WAV make a compressed file lossless?", a: "No. WAV here is 16-bit PCM of whatever the browser decoded. An MP3 turned into WAV is a larger copy of that decoded audio, not the detail the MP3 encoder removed. MP3 to MP3 is another lossy pass." },
+      { q: "Can it trim or mix channels?", a: "No. This page converts the whole decoded file. It does not trim, fade, or downmix. Mono stays mono and stereo stays stereo. Use Audio Trimmer when you need a shorter span." },
     ],
     useCases: [
-      "Turning a WAV master into a shareable MP3.",
-      "Converting a voice memo to the format a platform expects.",
-      "Normalising sample rate before dropping audio into a video edit.",
+      "Turning a WAV master into an MP3 at 192 kbps, or at 320 kbps when you want the highest MP3 setting on this page.",
+      "Making a 16 kHz file for a voice note from a 44.1 kHz recording.",
+      "Saving a browser-decoded file as 16-bit WAV before another edit.",
     ],
     tips: [
-      "Convert to WAV when you will edit further; MP3 last.",
-      "For voice, 22.05 kHz mono MP3 at 96 kbps is tiny and clear.",
+      "Convert to WAV when you will edit further, and to MP3 last. A second MP3 pass loses more.",
+      "If M4A or OGG fails in this browser, use WAV or MP3. Those two do not depend on MediaRecorder.",
     ],
   },
+
   "audio-trimmer": {
     intro:
       "The Audio Trimmer cuts any audio file down to the segment you need, in your browser, with a waveform so you can see what you are cutting. Drag the start and end markers, preview the selection, and export as MP3 or lossless WAV.\n\nEditing happens on the decoded audio buffer, so cuts are sample-accurate rather than snapped to keyframes like video trims. Decoding uses the Web Audio API. MP3 export downloads the lamejs script from the unpkg CDN on first use. The audio file is not uploaded.\n\nIt is the fastest way to make a ringtone, strip silence from a recording, or pull one track section out of a long file for a edit.",
@@ -2711,29 +2726,32 @@ const overrides: Record<string, ToolContent> = {
   },
   "teleprompter": {
     intro:
-      "The teleprompter is a scrolling script for a recording, not a video editor. Paste the words, or import a .txt, .srt, or .vtt file. Subtitle timecodes are stripped, leaving the narration. The text then scrolls at a speed you set. Font size and line height are there for the distance between you and the screen. Mirror flips the line for a beam-splitter rig. Fullscreen fills the display while you record.\n\nSpace plays or pauses, the arrow keys change speed, and R restarts. The script is stored in this browser, so reopening the page brings it back. It is not uploaded, and no account is required. After the page has loaded, scrolling works without another network request.",
+      "The teleprompter scrolls a script while you record somewhere else. It is not a video editor, and it does not record. Paste the words, or import a .txt, .srt, or .vtt file. A .txt file is kept as written, including blank lines. A .srt or .vtt file drops the WEBVTT header, any line that is only digits, and any line that contains the timing arrow. A cue written as a number, a timing line, and Hello there., then a second cue Second line., becomes those two narration lines with one blank line between them. A line that is only a number is removed even if you meant to say that number.\n\nPlay scrolls at a constant speed. The speed control starts at 40 and runs from 5 to 300. That number is pixels per second, and the label shows the number alone. The up and down arrows change it by 10 when focus is not in the script box or on a slider. Font size starts at 32 and runs from 16 to 72. Line height starts at 1.8 and runs from 1.2 to 3.0 in steps of 0.1. A guide line sits one third of the way down the panel, not at the vertical center. The scroll stops on its own at the bottom. Blank space after the last line lets that line reach the guide.\n\nSpace plays or pauses. R jumps back to the top and pauses. Those keys do nothing while you are typing or while a slider has focus. Mirror flips the whole block horizontally for a beam-splitter rig. Fullscreen fills the display. The script is stored in this browser, one script only. If a saved script exists, reopening the page starts on the prompter. Edit script returns to the box, and Clear on that screen deletes the saved copy. The text is not uploaded, and no account is required. The scroll does not use the microphone, and it does not highlight the word you are saying. After the page has loaded, scrolling works without another network request.",
     howTo: [
-      { step: "Add your script", detail: "Paste text or import a .txt, .srt, or .vtt file. Subtitle files are stripped to plain text automatically." },
-      { step: "Set your comfort", detail: "Adjust speed, font size and line height. The reading line marks your focal point." },
-      { step: "Present", detail: "Press Space or Play. Mirror if your rig needs it, fullscreen for a clean screen." },
-      { step: "Reuse", detail: "Your script stays in this browser; reopen the page to continue." },
+      { step: "Add your script", detail: "Paste text, or import a .txt, .srt, or .vtt file. Subtitle timecodes and number-only lines are removed. A .txt file is kept as written. Start presenting stays disabled until the box has text that is not only whitespace." },
+      { step: "Set speed, size, and line height", detail: "Speed starts at 40 pixels per second, from 5 to 300. Font size starts at 32, from 16 to 72. Line height starts at 1.8, from 1.2 to 3.0. The guide line is one third of the way down." },
+      { step: "Present", detail: "Press Space or Play. The scroll is a constant speed, and it stops at the end. Mirror flips the text horizontally. Fullscreen fills the display." },
+      { step: "Reuse or clear", detail: "The script stays in this browser. Reopen the page to land back on the prompter. Edit script changes the words. Clear on the edit screen deletes the saved copy." },
     ],
     faq: [
-      { q: "Does it work on my phone?", a: "Yes. Any modern browser works, and a phone or tablet makes an excellent second-screen prompter." },
-      { q: "Can I use it with a physical teleprompter rig?", a: "Yes. Mirror mode flips the text horizontally for beam-splitter setups; keep your device in landscape for the widest lines." },
-      { q: "Is my script uploaded?", a: "No. It is stored only in this browser's local storage and never sent anywhere." },
-      { q: "Does it support SRT files?", a: "Yes. Import a .srt or .vtt and the timecodes are stripped, leaving clean narration text." },
+      { q: "Does it work on my phone?", a: "Yes. Any modern browser works, and a phone or tablet makes a second-screen prompter. The guide line stays one third of the way down the panel. A larger font, up to 72, is there for the distance between you and the screen." },
+      { q: "Can I use it with a physical teleprompter rig?", a: "Yes. Mirror mode flips the text horizontally for beam-splitter setups. It does not flip the text vertically. Landscape gives the lines more room." },
+      { q: "Is my script uploaded?", a: "No. It is stored only in this browser, one script, and never sent anywhere. Reopening the page restores it and opens the prompter. Clear on the edit screen deletes that copy. Another browser or another device does not have it." },
+      { q: "Does it support SRT files?", a: "Yes. Import a .srt or .vtt and the timecodes are stripped, leaving the narration. Lines that are only digits are removed too, which drops cue numbers and also a line that is nothing but a number. A .txt file is not stripped. The page does not follow the cue times. It scrolls at the speed you set." },
+      { q: "Does the scroll follow my voice?", a: "No. Speed is a constant rate in pixels per second, from 5 to 300, starting at 40. The page does not use the microphone, and it does not highlight the current word. Space pauses. R restarts at the top and pauses." },
+      { q: "What do the three sliders control?", a: "Speed starts at 40 and is pixels per second. Font size starts at 32 pixels. Line height starts at 1.8. Dragging a slider moves it by small steps. The arrow keys jump the speed by 10, unless focus is already in the script box or on a slider." },
     ],
     useCases: [
-      "Recording talking-head video without memorising lines.",
-      "Reading a long script on a second screen while filming.",
-      "Presenting to a camera with steady eye line.",
+      "Reading a talking-head script from a second screen without memorising the lines.",
+      "Turning an SRT or VTT export into scrolling narration, with the timecodes removed.",
+      "Flipping the line horizontally for a beam-splitter rig.",
     ],
     tips: [
-      "Start slower than feels natural; speed up once you find your rhythm.",
-      "Short lines read better than long paragraphs on a prompter.",
+      "Start slower than feels natural. The speed number is pixels per second, so a larger font moves fewer words past the guide at the same setting.",
+      "Short lines read better than a long paragraph. Blank lines in a .txt file stay.",
     ],
   },
+
   "subtitle-editor": {
     intro:
       "Subtitle Editor changes the subtitle file, not the video. Open it when a line is wrong, a cue is early or late by the same amount throughout, or a player wants VTT and you have SRT. It reads SRT, VTT, ASS, SSA, and SBV, lists every cue with editable text and timestamps, and writes SRT, VTT, or ASS.\n\nLoad the matching video if you want the current cue highlighted against the picture. A shift moves the whole track earlier or later by the number of seconds you enter. Negative is earlier. This page does not burn the words into the frames. Add Subtitles is the page that does that and downloads an MP4. The subtitle file is read in this browser. It is not uploaded, and no account is required.",

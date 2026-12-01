@@ -233,6 +233,21 @@ test("high-interest answers match the tools", () => {
   assert.match(audio, /unpkg/);
   assert.match(getToolContent("teleprompter").intro, /\.txt, \.srt, or \.vtt/);
   assert.ok(getToolContent("prime-checker").howTo.length > 0);
+  assert.match(getToolContent("prime-checker").intro, /97 IS prime!/);
+  assert.match(answer("prime-checker", /1,000 or 1e6/), /97abc is checked as 97/);
+  assert.match(getToolContent("dice-roller").intro, /Math\.floor\(Math\.random\(\) \* sides\) \+ 1/);
+  assert.match(getToolContent("dice-roller").intro, /2 to 12/);
+  assert.match(getToolContent("area-converter").intro, /10\.763915/);
+  assert.match(getToolContent("area-converter").intro, /43560\.057264/);
+  assert.match(answer("area-converter", /144 square inches/), /143\.999938/);
+  assert.match(getToolContent("video-merger").intro, /merged\.mp4/);
+  assert.match(getToolContent("video-merger").intro, /veryfast/);
+  assert.match(getToolContent("video-trimmer").intro, /Clip length: 5\.5s/);
+  assert.match(getToolContent("audio-converter").intro, /lamejs@1\.2\.1/);
+  assert.match(getToolContent("audio-converter").intro, /192 kbps/);
+  assert.match(getToolContent("teleprompter").intro, /pixels per second/);
+  const word = getToolContent("word-counter");
+  assert.match(word.intro, /text\.trim\(\)\.split\(\/\\s\+\/\)\.length/);
 });
 
 test("English pages stay indexable and the sitemap lists them", () => {
