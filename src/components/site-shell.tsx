@@ -1,13 +1,11 @@
 import { I18nProvider, type Messages, type ToolCardCopy } from "@/lib/i18n";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
-import LocaleNotice from "@/components/locale-notice";
 import ConsentBanner from "@/components/shared/consent-banner";
 
 /**
- * 站点外壳：在 I18nProvider（含目标语言字典）内渲染Header/main/Footer。
- * 英文路由用 lang="en" dict={}；[lang] 路由用对应语言字典。
- * 这样 Header/Footer 的语言随当前 URL 段切换，且服务端已注入译文（利于 SEO）。
+ * 站点外壳。访客站点只有英文：lang="en"，字典为空，文案用英文源串。
+ * [lang] 路由仍可传入译文，但当前不会生成那些页面。
  */
 export default function SiteShell({
   lang,
@@ -23,7 +21,6 @@ export default function SiteShell({
   return (
     <I18nProvider lang={lang} dict={dict} cards={cards}>
       <Header />
-      <LocaleNotice />
       <main className="flex-1">{children}</main>
       <Footer />
       {/* 同意管理横幅放在 Provider 内，文案可随当前语言字典翻译 */}

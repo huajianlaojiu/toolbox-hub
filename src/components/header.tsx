@@ -7,7 +7,7 @@ import { pageWrap } from "@/components/page-wrap";
 import { purchaseAvailable } from "@/lib/billing";
 import { tools } from "@/lib/tools-data";
 import { getIcon } from "@/lib/icon-map";
-import { useI18n, LangToggle, localizePath } from "@/lib/i18n";
+import { useI18n, localizePath } from "@/lib/i18n";
 import { ThemeToggle } from "@/lib/theme";
 
 const NAV = [
@@ -208,7 +208,6 @@ export default function Header() {
           >
             {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
-          <LangToggle />
         </div>
 
         {searchOpen && (
