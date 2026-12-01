@@ -237,7 +237,7 @@ const HOME_DESCRIPTIONS: Record<string, string> = {
   "image-rotator": "Rotate in 90° steps or flip, then download.",
   "image-watermark": "Stamp text or a picture, with size, opacity, and position.",
   "add-subtitles": "Burn captions into the picture and download an MP4.",
-  "video-merger": "Join two to ten clips into one MP4, in the order you add them.",
+  "video-merger": "Join clips into one MP4. The free run uses the first three of up to ten.",
   "video-trimmer": "Cut a clip to a start and end time, then keep only that part.",
   "video-compressor": "Shrink a video into a smaller MP4 file.",
   "video-resizer": "Change the resolution. Upscaling does not add real detail.",
@@ -354,7 +354,7 @@ export const START_ITEMS: HomeLink[] = [
   },
   {
     label: "Video Merger",
-    description: "Join two to ten clips into one MP4, in the order you add them.",
+    description: "Join clips into one MP4. The free run uses the first three of up to ten.",
     icon: "combine",
     href: `/tools/${toolOrThrow("video-merger").slug}/`,
   },

@@ -7,7 +7,7 @@ import { I18nText } from "@/components/i18n-text";
 import { visibleTools, categories, CATEGORY_BLURBS, type ToolMeta } from "@/lib/tools-data";
 import { languageAlternates } from "@/lib/alternates";
 import { pageWrap } from "@/components/page-wrap";
-import { OG_IMAGE } from "@/lib/site-meta";
+import { OG_IMAGE, SITE_URL, collectionPageJsonLd } from "@/lib/site-meta";
 
 export const metadata: Metadata = {
   title: `All Tools — ${visibleTools.length} Free Browser-Based Tools`,
@@ -44,24 +44,20 @@ function groupByCategory(): { category: string; items: ToolMeta[] }[] {
 
 const anchor = (cat: string) => cat.toLowerCase();
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  name: "All Toolbox Hub Tools",
-  description:
-    `The full directory of ${visibleTools.length} free browser-based tools on Toolbox Hub, grouped by category.`,
-  url: "https://toolbox-hub.io/tools/",
-  mainEntity: {
-    "@type": "ItemList",
-    numberOfItems: visibleTools.length,
-    itemListElement: groupByCategory().flatMap((group) => group.items).map((t, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      url: `https://toolbox-hub.io/tools/${t.slug}/`,
-      name: t.title,
+const TOOLS_INDEX_LEAD =
+  "PDF, image, and video tools are listed first. They are the front door. The rest of this directory is the other working tools: text, calculators, converters, design helpers, and developer utilities. Most tools run on this device. A few download a processing engine the first time you use them. A tool that is not on this page is not offered.";
+
+const jsonLd = collectionPageJsonLd({
+  path: "/tools/",
+  name: `All ${visibleTools.length} Tools`,
+  description: TOOLS_INDEX_LEAD,
+  items: groupByCategory()
+    .flatMap((group) => group.items)
+    .map((tool) => ({
+      name: tool.title,
+      url: `${SITE_URL}/tools/${tool.slug}/`,
     })),
-  },
-};
+});
 
 export default function ToolsIndex() {
   const groups = groupByCategory();
@@ -84,7 +80,7 @@ export default function ToolsIndex() {
           <I18nText id="All {count} Tools" vars={{ count: String(visibleTools.length) }} />
         </h1>
         <p className="mt-4 max-w-3xl leading-7 text-muted-foreground">
-          <I18nText id="PDF, image, and video tools are listed first. They are the front door. The rest of this directory is the other working tools: text, calculators, converters, design helpers, and developer utilities. Most tools run on this device. A few download a processing engine the first time you use them. A tool that is not on this page is not offered." />
+          <I18nText id={TOOLS_INDEX_LEAD} />
         </p>
       </header>
 

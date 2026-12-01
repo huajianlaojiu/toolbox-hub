@@ -4,6 +4,7 @@ import { I18nText } from "@/components/i18n-text";
 import { pageWrap } from "@/components/page-wrap";
 import ToolTile from "@/components/tool-tile";
 import { getIcon } from "@/lib/icon-map";
+import { categoryListingItems } from "@/lib/category-listings";
 import {
   FILE_GUIDES,
   homeLabel,
@@ -18,6 +19,7 @@ import {
   type FileDecision,
   type HomeTone,
 } from "@/lib/file-catalog";
+import { collectionPageJsonLd } from "@/lib/site-meta";
 import I18nLink from "@/components/i18n-link";
 import type { ToolMeta } from "@/lib/tools-data";
 
@@ -31,6 +33,7 @@ const COPY: Record<
     title: "PDF tools",
     countLine: "{count} tools. Merge, compress, or protect a file in your browser.",
     lead: [
+      "Toolbox Hub's PDF tools are this English page. A job that is not listed below is not offered. Merge PDF is a mode of the PDF toolkit, not its own address.",
       "These pages do a specific PDF job in your browser. You choose a file on this device, the page builds the download, and the PDF is not uploaded to Toolbox Hub. No account is required.",
       "The tiles are the whole PDF inventory. Merge, split, images to PDF, PDF to images, and PDF to text are tabs in one toolkit. Compress, rotate, organize, watermark, page numbers, and password protection each have their own page. There is no PDF-to-Word conversion, no tool that removes a password, and no editor for rewriting the words already on a page.",
     ],
@@ -57,6 +60,7 @@ const COPY: Record<
     title: "Image tools",
     countLine: "{count} tools. Compress, crop, or convert a picture on your device.",
     lead: [
+      "Toolbox Hub's image tools are this English page. A picture tool that is not listed below is not offered.",
       "These pages change one picture at a time in your browser: convert the format, recompress it, resize it, crop it, rotate it, stamp a watermark, or read the text in a photo. Image to Base64 is listed here as well, for a data URI you can paste into HTML or CSS. The picture is not uploaded, and no account is required.",
       "A few limits are part of the tools, not fine print. Keeping a PNG often saves little or nothing and can make the file larger. GIF animation is not preserved; you get a still of the first frame. A larger pixel size does not add real detail. Image to Text is OCR, so a clean screenshot reads better than handwriting or tiny type.",
     ],
@@ -82,6 +86,7 @@ const COPY: Record<
     title: "Video tools",
     countLine: "{count} tools. Trim, compress, or add subtitles without uploading.",
     lead: [
+      "Toolbox Hub's video tools are this English page. A video tool that is not listed below is not offered.",
       "These pages trim, join, resize, crop, convert, compress, or caption a video in your browser. The file stays on this device. It is not uploaded, and no account is required. The first video job downloads an ffmpeg engine from a third-party CDN and later jobs reuse that download. A long video, or a phone with little free memory, can be slow or fail.",
       "The tiles are the video inventory that exists today. There is no downloader for YouTube, TikTok, or any other site. Frame capture and the frame studio save stills from a file you already have. The script workshop writes a template, not a finished video.",
     ],
@@ -130,9 +135,20 @@ export default function FileCategoryPage({ category }: { category: FileCategory 
   const pdf = category === "pdf" ? orderedPdfListings() : [];
   const tools = category === "images" ? imageTools() : category === "video" ? videoTools() : [];
   const count = category === "pdf" ? pdf.length : tools.length;
+  const listings = categoryListingItems(category);
+  const jsonLd = collectionPageJsonLd({
+    path: `/${category}/`,
+    name: copy.title,
+    description: copy.lead[0],
+    items: listings,
+  });
 
   return (
     <div className={`${pageWrap} py-10`}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <Breadcrumb
         items={[
           { label: "Home", href: "/" },

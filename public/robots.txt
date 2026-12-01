@@ -1,5 +1,6 @@
 # Assistant guide, text/plain: https://toolbox-hub.io/llms.txt
 # Longer catalog, text/plain: https://toolbox-hub.io/llms-full.txt
+# User-agent: * allows search and assistant crawlers. Keep this file free of block rules.
 User-agent: *
 Allow: /
 Sitemap: https://toolbox-hub.io/sitemap.xml

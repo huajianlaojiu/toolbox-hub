@@ -1,6 +1,6 @@
 import { jakarta } from "@/lib/fonts";
 import { ThemeProvider } from "@/lib/theme";
-import { siteJsonLd } from "@/lib/site-meta";
+import { SITE_URL, siteJsonLd } from "@/lib/site-meta";
 import {
   AD_CLIENT_ID,
   AD_SCRIPT_URL,
@@ -106,6 +106,7 @@ export default function Document({
           content="vhcBKkdgy_iNKPTxrlsX5X8p55Ubrk7kZIBccq8k-HY"
         />
         <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="describedby" href={`${SITE_URL}/llms.txt`} type="text/plain" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema).replace(/</g, "\\u003c") }}

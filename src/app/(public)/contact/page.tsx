@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { I18nText } from "@/components/i18n-text";
 import { languageAlternates } from "@/lib/alternates";
 import { purchaseAvailable } from "@/lib/billing";
-import { pageTitle } from "@/lib/site-meta";
+import { informationalPageJsonLd, pageTitle } from "@/lib/site-meta";
 
 export const metadata: Metadata = {
   title: pageTitle("Contact Toolbox Hub"),
@@ -11,14 +11,27 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact/", languages: languageAlternates("/contact/") },
 };
 
+const CONTACT_LEAD =
+  "Bug reports, tool requests, and corrections for Toolbox Hub go to hello@toolbox-hub.io. Include the tool name, your browser, and what you expected, so the report can be checked against the page.";
+
 export default function ContactPage() {
+  const jsonLd = informationalPageJsonLd({
+    path: "/contact/",
+    name: "Contact Toolbox Hub",
+    description: CONTACT_LEAD,
+    type: "ContactPage",
+  });
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <h1 className="text-3xl font-bold tracking-tight"><I18nText id="Contact Toolbox Hub" /></h1>
 
       <div className="mt-6 space-y-5 text-sm leading-7 text-muted-foreground">
         <p>
-          <I18nText id="Bug reports, tool requests, and corrections can be sent to the address below. Include the tool name, your browser, and what you expected, so the report can be checked against the page." />
+          <I18nText id={CONTACT_LEAD} />
         </p>
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="Email" /></h2>

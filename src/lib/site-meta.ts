@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { purchaseAvailable } from "./billing";
+import { PRO_MONTHLY_USD, PRO_YEARLY_USD, purchaseAvailable } from "./billing";
 import { visibleTools } from "./tools-data";
 
 export const SITE_URL = "https://toolbox-hub.io";
@@ -16,7 +16,7 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
  */
 export const HOME_TITLE = "Free PDF, Image, and Video Tools | Toolbox Hub";
 export const HOME_DESCRIPTION =
-  "PDF, image, and video tools that run in your browser. Files are not uploaded, and no account is required.";
+  "Toolbox Hub is a free English-language workshop. PDF, image, and video tools run in your browser. Files are not uploaded, and no account is required.";
 export const HOME_H1 = "Merge a PDF, convert an image, or trim a video";
 export const HOME_INTRO = HOME_DESCRIPTION;
 
@@ -114,6 +114,126 @@ export function siteJsonLd(lang: string) {
   };
 }
 
+function absolutePageUrl(path: string): string {
+  if (path === "/") return `${SITE_URL}/`;
+  const withSlash = path.endsWith("/") ? path : `${path}/`;
+  return `${SITE_URL}${withSlash.startsWith("/") ? withSlash : `/${withSlash}`}`;
+}
+
+export interface SiteFactRow {
+  term: string;
+  detail: string;
+}
+
+/** 关于页上的可引用事实。句子只维护这一处，页面和测试读同一份。 */
+export function siteFactRows(): SiteFactRow[] {
+  return [
+    { term: "Name", detail: "Toolbox Hub" },
+    { term: "Site", detail: `${SITE_URL}/` },
+    {
+      term: "Language",
+      detail:
+        "English only. Older language-prefix URLs are static redirects to the English page, not translated editions.",
+    },
+    {
+      term: "Tools",
+      detail: `${visibleTools.length} free browser tools. PDF, images, and video are the front door. The other tools stay in the directory. A tool that is not listed is not offered.`,
+    },
+    {
+      term: "Files",
+      detail:
+        "A typical job runs on the visitor's device, with no account. Some video tools download an ffmpeg engine, Image to Text downloads an OCR model, and the first MP3 conversion downloads the lamejs script, from a third-party CDN.",
+    },
+    {
+      term: "Price",
+      detail: purchaseAvailable()
+        ? `A typical job is free. Optional Pro is $${PRO_MONTHLY_USD} per month or $${PRO_YEARLY_USD} per year. Pro does not block that single job.`
+        : `A typical job is free. Pro is described at $${PRO_MONTHLY_USD} per month or $${PRO_YEARLY_USD} per year. Purchase is not available yet.`,
+    },
+    { term: "Contact", detail: CONTACT_EMAIL },
+  ];
+}
+
+/** 首页正文里的同一组事实，写成一段，方便引用。 */
+export function homeEntityFacts(): string {
+  const rows = siteFactRows();
+  const detail = (term: string) => rows.find((row) => row.term === term)?.detail ?? "";
+  return [detail("Tools"), detail("Language"), detail("Files"), detail("Price"), `Write to ${detail("Contact")}.`].join(" ");
+}
+
+/**
+ * 关于、联系和首页的页面级结构化数据。
+ * 组织本身在全站的 WebSite 图里，这里只指向它的 @id。
+ */
+export function informationalPageJsonLd(input: {
+  path: string;
+  name: string;
+  description: string;
+  type: "WebPage" | "AboutPage" | "ContactPage";
+  significantLink?: string[];
+}) {
+  const url = absolutePageUrl(input.path);
+  const node: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": input.type,
+    "@id": `${url}#page`,
+    url,
+    name: input.name,
+    description: input.description,
+    inLanguage: "en",
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORGANIZATION_ID },
+  };
+  if (input.type === "AboutPage") node.mainEntity = { "@id": ORGANIZATION_ID };
+  if (input.type === "ContactPage") {
+    node.mainEntity = {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      email: CONTACT_EMAIL,
+      url,
+      availableLanguage: "en",
+    };
+  }
+  if (input.significantLink && input.significantLink.length > 0) node.significantLink = input.significantLink;
+  return node;
+}
+
+/** 目录页和三个文件入口。清单必须和页面上的链接一致。 */
+export function collectionPageJsonLd(input: {
+  path: string;
+  name: string;
+  description: string;
+  items: { name: string; url: string; description?: string }[];
+}) {
+  const url = absolutePageUrl(input.path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${url}#page`,
+    url,
+    name: input.name,
+    description: input.description,
+    inLanguage: "en",
+    isPartOf: { "@id": WEBSITE_ID },
+    publisher: { "@id": ORGANIZATION_ID },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: input.items.length,
+      itemListElement: input.items.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        item: {
+          "@type": "WebPage",
+          name: item.name,
+          url: item.url,
+          ...(item.description ? { description: item.description } : {}),
+        },
+      })),
+    },
+  };
+}
+
 export interface SiteFaqItem {
   q: string;
   a: string;
@@ -130,7 +250,7 @@ export function siteFaqItems(): SiteFaqItem[] {
     },
     {
       q: "Is my data uploaded to a server?",
-      a: "Most tools process your input in the browser and do not upload it to a server. Some tools download a processing engine from a third-party CDN on first use. An AdSense account and ads.txt exist, but the visible ad slots are empty, so pages do not currently show an ad unit. Google Analytics is not configured. See the privacy policy for details.",
+      a: "Most tools process your input in the browser and do not upload it to a server. Some tools download a processing engine, an OCR language model, or the lamejs MP3 encoder from a third-party CDN on first use. An AdSense account and ads.txt exist, but the visible ad slots are empty, so pages do not currently show an ad unit. Google Analytics is not configured. See the privacy policy for details.",
     },
     {
       q: "Can I use these tools on mobile?",
@@ -192,8 +312,11 @@ export function toolPageJsonLd(input: {
   if (input.howTo.length > 0) {
     graph.push({
       "@type": "HowTo",
+      "@id": `${pageUrl}#howto`,
       name: `How to use the ${input.title}`,
       description: input.intro.slice(0, 200),
+      url: pageUrl,
+      inLanguage: "en",
       step: input.howTo.map((step, index) => ({
         "@type": "HowToStep",
         position: index + 1,
@@ -205,6 +328,9 @@ export function toolPageJsonLd(input: {
   if (input.faq.length > 0) {
     graph.push({
       "@type": "FAQPage",
+      "@id": `${pageUrl}#faq`,
+      url: pageUrl,
+      inLanguage: "en",
       mainEntity: input.faq.map((item) => ({
         "@type": "Question",
         name: item.q,
