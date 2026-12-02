@@ -128,20 +128,20 @@ const overrides: Record<string, ToolContent> = {
     intro:
       "The Password Generator creates strong random passwords using your browser's cryptographic random number generator, not Math.random. You control the length, and you decide whether to include lowercase letters, uppercase letters, digits and symbols. Because generation happens locally, the password is never transmitted, logged or stored anywhere, which is exactly how a password should be handled.",
     howTo: [
-      { step: "Set the length", detail: "Pick a length of at least 12 characters. Longer is better, and a passphrase of several words is easier to remember than a short random string." },
-      { step: "Choose the character set", detail: "Enable or disable uppercase, digits and symbols. Avoid disabling groups unless a specific system demands a particular format." },
-      { step: "Generate and store", detail: "Click Generate and copy the result into your password manager. Do not store it in a plain text file." },
+      { step: "Read the password already shown", detail: "A password is on the page as soon as it loads. The length starts at 16. Lowercase, uppercase, and digits are on. Symbols are off." },
+      { step: "Change the length or the classes", detail: "The slider runs from 8 to 64. Moving it, or ticking a checkbox, replaces the password immediately. Characters come from the combined pool, so a class you turned on is not guaranteed to appear in every password." },
+      { step: "Draw another and store it", detail: "The button is labelled New. It draws another character string with the same settings. Copy that into a password manager. This page does not build a word passphrase." },
     ],
     faq: [
-      { q: "How long should a password be?", a: "At least 12 characters for ordinary accounts, and 16 or more for email, banking and any account that protects other accounts." },
+      { q: "How long should a password be?", a: "At least 12 characters for ordinary accounts, and 16 or more for email, banking and any account that protects other accounts. This page accepts 8 to 64." },
       { q: "Does this site store my generated password?", a: "No. The password is created in your browser and never leaves your device. Clearing the tab destroys it." },
-      { q: "Should I use a passphrase instead?", a: "For long-term accounts you use daily, a multi-word passphrase is often better. It is far longer than a short random password and much easier to type." },
+      { q: "Should I use a passphrase instead?", a: "For long-term accounts you use daily, a multi-word passphrase is often better. It is far longer than a short random password and much easier to type. This page does not generate one. It draws characters from the classes you leave on." },
       { q: "Is a symbol-only password better?", a: "Not by itself. Length matters more than character variety, so a long passphrase of letters usually outperforms a short string of symbols." },
     ],
     useCases: [
       "Creating a password for a new account when your usual one is already used.",
       "Generating a separate strong password for your email account.",
-      "Producing a long passphrase you can actually remember and type.",
+      "Drawing another character string with the New button after you change the length or the classes.",
       "Rotating a password after a service reports a breach.",
     ],
   },
@@ -799,7 +799,7 @@ const overrides: Record<string, ToolContent> = {
       { step: "Note what is missing from the output", detail: "An empty port or fragment simply means the URL did not specify one. The default port is implied by the scheme: 443 for https, 80 for http." },
     ],
     faq: [
-      { q: "Why does it reject my URL?", a: "Because it has no scheme. Parsing needs http:// or https:// at the front; without it there is no way to tell a host from a path. Add the scheme and try again." },
+      { q: "Why does it reject my URL?", a: "A missing scheme is the usual reason. A bare host such as example.com is rejected, and the message on the page tells you to include http:// or https://. The parser is new URL(), so some other schemes parse too, including ftp: and mailto:. http and https are the usual case, not the only ones that work." },
       { q: "What is the difference between the query and the fragment?", a: "The query, after the question mark, is sent to the server. The fragment, after the hash, is not: the browser keeps it locally and uses it to scroll to an element. That is why parameters placed after a hash never reach your server." },
       { q: "Why is the port empty?", a: "Because the URL did not state one. Browsers use the default for the scheme, 443 for https and 80 for http, so an empty port is normal rather than an error." },
       { q: "Does it decode percent-encoded values?", a: "No. It reports the query string exactly as it appears. Decode individual values with the URL Encoder if you need to read them." },
@@ -1081,12 +1081,12 @@ const overrides: Record<string, ToolContent> = {
       "The Password Strength Checker scores a password out of seven using plain, explainable rules: length thresholds, and the presence of lowercase, uppercase, digits and symbols. It reports which of those you satisfied, so you can see exactly what moved the score rather than getting a bare verdict. The point of showing the criteria is that length dominates everything else: a long passphrase without symbols beats a short password that ticks every character class. The check runs entirely in your browser and nothing is transmitted.",
     howTo: [
       { step: "Type a password", detail: "Use the single-line field. The score updates when you run it." },
-      { step: "Read the score and the breakdown", detail: "You get a figure out of seven plus a list showing whether lowercase, uppercase, digits and symbols are present, and how long the password is." },
+      { step: "Read the score and the breakdown", detail: "You get a figure out of seven plus a list showing whether lowercase, uppercase, digits and symbols are present, and how long the password is. A score of 6 and a score of 7 are both labelled Excellent. There are seven labels for the scores 0 through 7." },
       { step: "Add length before anything else", detail: "Going from 8 to 16 characters is worth more to the score than adding a symbol. A four-word passphrase is both stronger and easier to remember." },
       { step: "Do not paste a password you actually use", detail: "Type a representative example of the same shape instead. The habit of pasting real credentials into websites is worth not practising." },
     ],
     faq: [
-      { q: "How is the score calculated?", a: "One point each for at least 8 characters, at least 12, lowercase, uppercase, a digit, a symbol, and at least 16 characters. Seven points is Excellent. It is deliberately simple and transparent, not a statistical estimate." },
+      { q: "How is the score calculated?", a: "One point each for at least 8 characters, at least 12, lowercase, uppercase, a digit, a symbol, and at least 16 characters. The labels, from a score of 0, are Very Weak, Weak, Fair, Good, Strong, Very Strong, and Excellent. A score of 6 and a score of 7 both display Excellent, because there are seven labels for the eight scores 0 through 7. The check is deliberately simple, not a statistical estimate." },
       { q: "Is a high score the same as a strong password?", a: "No. This checks character composition, not unpredictability. Password1! scores well here and is among the first things an attacker tries. Real strength means length plus randomness, and ideally uniqueness per site." },
       { q: "What matters more, length or symbols?", a: "Length, by a wide margin. Each extra character multiplies the search space, while a symbol adds a fixed amount. Twenty characters of lowercase letters beats ten characters of mixed classes, and is easier to type." },
       { q: "Do you store or send the password?", a: "No. Everything happens in your browser tab and nothing is logged or transmitted. Even so, the sensible habit is to test a representative example rather than the real thing." },
@@ -1893,15 +1893,15 @@ const overrides: Record<string, ToolContent> = {
   },
   "unicode-converter": {
     intro:
-      "The Unicode Converter translates text into \\u escape sequences and back again, detecting the direction from what you paste. It is the tool for those moments when a log line, a translation file or an API response comes back as \\u0048\\u0065\\u006c\\u006c\\u006f and you need to read it, or when you need to put a character into a place that will only accept ASCII. Every character is converted, so the round trip is lossless in both directions.",
+      "The Unicode Converter encodes text as \\u plus four hex digits, or decodes groups of that form. It picks the direction from the trimmed input. If every remaining character is a backslash, the letter u, a hex digit, or whitespace, the page treats the input as escapes. It replaces each \\u and four hex digits, and leaves every other character on that path unchanged. Any other character sends the whole string down the encode path.\n\nA string such as cafe, beef, dead, or face is only hex digits. It takes the escape path, no \\uXXXX group matches, and the output stays the same. Those values are never encoded. Hello is encoded, because l and o are outside a to f. Pasting \\u0048\\u0065\\u006c\\u006c\\u006f decodes to Hello. Encoding Hello and decoding that output returns Hello. cafe does not make that round trip, because it never becomes escapes.",
     howTo: [
-      { step: "Paste a value", detail: "Either escaped text such as \\u0048\\u0065\\u006c\\u006c\\u006f, or ordinary text you want escaped." },
-      { step: "Run it", detail: "Input containing escape sequences is decoded to text. Anything else is encoded into escapes." },
-      { step: "Check the direction", detail: "If nothing changes, the input was read as the wrong kind. Add an escape to force decoding, or remove them to force encoding." },
-      { step: "Copy the result", detail: "The output is plain text, ready to paste back into your file or terminal." },
+      { step: "Paste text or escapes", detail: "Hello is ordinary text. \\u0048\\u0065\\u006c\\u006c\\u006f is an escape string. cafe is hex digits only." },
+      { step: "Run it", detail: "After trimming, a string made only of backslashes, the letter u, hex digits, and whitespace is treated as escapes. The page replaces \\u plus four hex digits and leaves the rest of that string as it was. Any other character encodes the whole input, one UTF-16 code unit at a time." },
+      { step: "Read an unchanged result", detail: "cafe, beef, dead, and face come back unchanged. They were read as escapes, and they contain no \\uXXXX group, so they are not encoded. A letter outside a to f, such as the l in Hello, is what sends a string down the encode path." },
+      { step: "Copy the result", detail: "The output is plain text. There is no separate direction control. Decoding the escapes for Hello returns Hello." },
     ],
     faq: [
-      { q: "How does it know which way to convert?", a: "It checks whether the input looks like escape sequences. If it does, the input is decoded; otherwise it is encoded." },
+      { q: "How does it know which way to convert?", a: "It trims the input. If every remaining character is a backslash, the letter u, a hex digit (0-9 or a-f), or whitespace, it decodes. The trimmed input has to contain at least one character, so a blank line is encoded. Otherwise a character outside that set encodes the whole string. Decoding only replaces \\u followed by exactly four hex digits. cafe matches the decode test and has no such group, so the output stays cafe. dead beef stays dead beef for the same reason. Hello does not match, so it is encoded." },
       { q: "Does it handle emoji and characters beyond the basic plane?", a: "Each UTF-16 code unit is escaped separately, so characters outside the basic plane come out as a surrogate pair, which is how JavaScript and JSON represent them." },
       { q: "Is this the same as URL encoding?", a: "No. This produces \\u escapes, which are a JavaScript and JSON convention. Percent encoding for URLs is a different scheme." },
       { q: "Why does my decoded text look wrong?", a: "Because the escapes were produced from a different encoding. These escapes represent Unicode code units, not raw bytes." },
@@ -1916,7 +1916,7 @@ const overrides: Record<string, ToolContent> = {
     tips: [
       "Characters outside the basic plane become a surrogate pair; that is normal.",
       "Use URL encoding instead if the target is a URL rather than a string.",
-      "The round trip is lossless, so converting twice returns the original.",
+      "Hello encodes, and pasting those escapes back decodes to Hello. cafe does not make that round trip.",
     ],
   },
   "text-to-slug": {
@@ -2294,7 +2294,7 @@ const overrides: Record<string, ToolContent> = {
       { q: "Why is 0.33 not one third?", a: "Because 0.33 is thirty-three hundredths, which is not the same as a third. The tool converts exactly what you typed, not the value you were rounding to." },
       { q: "Does it handle repeating decimals?", a: "No. A repeating decimal has to be typed to a finite number of places, so the result is the fraction for that finite value." },
       { q: "What about a value greater than one?", a: "It is converted to an improper fraction, so 2.5 becomes five halves. Converting to a mixed number is a separate step." },
-      { q: "Are negative decimals handled?", a: "Yes. The sign is carried through to the result." },
+      { q: "Are negative decimals handled?", a: "A negative decimal keeps its sign on the number you typed. The fraction after the ≈ sign is unsigned. -0.5 prints as -0.5 ≈ 1/2, not as -1/2. A whole number prints the sign on both sides, so -2 prints as -2 = -2/1." },
       { q: "Why is the result approximate?", a: "Because the conversion rounds to the precision you typed. More decimal places give a closer fraction, usually with a larger denominator." },
     ],
     useCases: [

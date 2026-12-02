@@ -486,7 +486,7 @@ export const posts: Post[] = [
     description:
       "A line-by-line look at what a browser password scorer and a client-side password generator actually compute: why rule-based scores reward predictable patterns, what real entropy depends on, and where the random number generation is genuinely sound.",
     date: "2026-11-10",
-    updated: "2026-11-10",
+    updated: "2026-12-02",
     readingTime: "12 min read",
     category: "Security",
     blocks: [
@@ -512,13 +512,13 @@ export const posts: Post[] = [
       },
       {
         p:
-          "Seven independent checks, so the score runs from 0 to 7 and maps to a label from Very Weak through Excellent. Running a few inputs through that exact function gives results worth sitting with:",
+          "Seven independent checks, so the score runs from 0 to 7. The labels are Very Weak, Weak, Fair, Good, Strong, Very Strong, and Excellent. That is seven names for eight scores, so a score of 6 and a score of 7 both display Excellent. Running a few inputs through that exact function gives results worth sitting with:",
       },
       {
         l: [
           "`aaaaaaaaaaaaaaaa1!` — 6 points, labelled Excellent. Eighteen characters, one distinct letter, an exclamation mark.",
           "`x7!Kp` — 4 points, labelled Strong. Five characters. A modern GPU cluster exhausts a five-character search space almost instantly.",
-          "`correct horse battery staple` — 5 points, Very Strong. Twenty-eight characters, no uppercase, no digits, no symbols, but four genuinely independent words.",
+          "`correct horse battery staple` — 5 points, Very Strong. Twenty-eight characters, no uppercase and no digits. The spaces match the symbol check, which is any character outside letters and digits, so that point is included.",
           "`Tr0ub4dor&3` — 5 points, Very Strong. Eleven characters built from a well-known substitution pattern that password-cracking rule sets generate automatically.",
         ],
       },
@@ -529,7 +529,7 @@ export const posts: Post[] = [
       { h: "What an attacker's cost function looks like" },
       {
         p:
-          "A cracker does not try every string in order. It tries the strings people actually choose: leaked password lists, dictionary words with mutation rules, appended years and symbols, keyboard patterns, site names, and phrases from the same language as the target. Only after those are exhausted does it fall back to brute force over a character set. That is why `P@ssw0rd2026!` is a terrible password despite passing all seven checks, while a randomly generated twenty-character string is a good one even if it happens to contain no symbols.",
+          "A cracker does not try every string in order. It tries the strings people actually choose: leaked password lists, dictionary words with mutation rules, appended years and symbols, keyboard patterns, site names, and phrases from the same language as the target. Only after those are exhausted does it fall back to brute force over a character set. That is why `P@ssw0rdP@ssw0rd` is a terrible password despite a score of 7, while a randomly generated twenty-character string is a good one even if it happens to contain no symbols.",
       },
       {
         p:
@@ -537,7 +537,7 @@ export const posts: Post[] = [
       },
       {
         b:
-          "Practical reading: a meter is a UI nudge against empty or trivially short inputs, not a security estimate. Treat 'Excellent' as 'this input satisfies seven formatting checks', nothing more.",
+          "Practical reading: a meter is a UI nudge against empty or trivially short inputs, not a security estimate. On this page, Excellent is the label for a score of 6 or 7. It does not mean all seven checks passed.",
       },
       {
         p:
@@ -557,7 +557,7 @@ export const posts: Post[] = [
           "**Length dominates everything else.** Each extra character multiplies the search space by the pool size. Going from 12 to 20 characters is worth far more than adding symbols to 12.",
           "**Use a password manager and a unique password per site.** Reuse is a bigger real-world risk than almost any weakness in a single generated string.",
           "**Do not paste credentials into any page you cannot audit.** These tools run locally with no network call, which is exactly why their source can be read and checked. A live production secret is still the wrong input for a browser text box.",
-          "**Prefer passphrases when a human must type or remember the value.** Four or five randomly chosen uncommon words are both memorable and high-entropy, even though a rule-based meter will call them weak.",
+          "**Prefer passphrases when a human must type or remember the value.** Four or five randomly chosen uncommon words are both memorable and high-entropy. This page does not call `correct horse battery staple` weak: the spaces count as symbols, the length clears 16, and the label is Very Strong.",
         ],
       },
       { h: "Hashing is a separate question entirely" },

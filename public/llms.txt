@@ -38,6 +38,7 @@ Each link is a current English page.
 - [Tip Calculator](https://toolbox-hub.io/tools/tip-calculator/): Tip is bill times the percent. The total, including tip, is split equally. Round-up ceilings the total only. No tax field
 - [Discount Calculator](https://toolbox-hub.io/tools/discount-calculator/): One price and one percent, as in 200, 20, which saves $40 and leaves $160. No fixed amount off, stacked run, or reverse mode
 - [Morse Code Translator](https://toolbox-hub.io/tools/morse-code/): Encodes a to z and 0 to 9, or decodes dots and dashes. Other characters become [?]. A dot or dash in the input decodes
+- [Time Converter](https://toolbox-hub.io/tools/time-converter/): Seconds through years, plus milliseconds and microseconds. A month is 30 days and a year is 365 days
 
 ## PDF
 
@@ -157,7 +158,7 @@ Each link is a current English page.
 - [Speed Converter](https://toolbox-hub.io/tools/speed-converter/): km/h, mph, m/s, knots, and Mach fixed at 343 m/s. One pair at a time
 - [Area Converter](https://toolbox-hub.io/tools/area-converter/): Eight units, one pair at a time. 1 square meter is 10.763915 square feet. An acre is 4046.86 square meters
 - [Volume Converter](https://toolbox-hub.io/tools/volume-converter/): A US gallon is 3.78541 liters and a UK gallon is 4.54609 liters. Cups, pints, and fluid ounces are US
-- [Time Converter](https://toolbox-hub.io/tools/time-converter/): Seconds through years, plus milliseconds. A month is 30 days and a year is 365 days
+- [Time Converter](https://toolbox-hub.io/tools/time-converter/): Seconds through years, plus milliseconds and microseconds. A month is 30 days and a year is 365 days
 
 ## Calculator
 
