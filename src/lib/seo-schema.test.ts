@@ -17,6 +17,7 @@ import {
   siteFactRows,
   siteFaqItems,
   siteJsonLd,
+  clipSentences,
   toolPageJsonLd,
 } from "./site-meta.ts";
 
@@ -276,6 +277,80 @@ test("high-interest answers match the tools", () => {
   assert.match(String(steps?.description), /[.!]$/);
   assert.ok(String(steps?.description).length <= 200);
   assert.doesNotMatch(String(described?.description), /\s$/);
+});
+
+test("loan, tip, discount, and morse copy match the tools", () => {
+  const loan = getToolContent("loan-calculator");
+  const loanText = JSON.stringify(loan);
+  assert.match(loan.intro, /one line: amount, annual rate, and years/);
+  assert.match(loan.intro, /principal \* r \* \(1 \+ r\)\^n \/ \(\(1 \+ r\)\^n - 1\)/);
+  assert.match(loan.intro, /principal \/ n/);
+  assert.match(loan.intro, /Monthly: \$1199\.10/);
+  assert.match(loan.intro, /Monthly: \$1000\.00/);
+  assert.doesNotMatch(loan.howTo.map((step) => step.step).join(" "), /Enter the amount borrowed/);
+  assert.match(loanText, /does not compute an APR/);
+  assert.match(loanText, /200,000, 5, 30 is parsed as amount 200, rate 0, and 5 years/);
+  assert.doesNotMatch(loanText, /disproportionate effect/);
+  assert.doesNotMatch(loanText, /after fees/);
+  assert.doesNotMatch(loanText, /refinance offer/);
+
+  const tip = getToolContent("tip-calculator");
+  const tipText = JSON.stringify(tip);
+  assert.match(tip.intro, /bill times the percent divided by 100/);
+  assert.match(tip.intro, /\$7\.50/);
+  assert.match(tip.intro, /\$57\.50/);
+  assert.match(tip.intro, /\$28\.75/);
+  assert.match(tip.intro, /\$58\.00/);
+  assert.match(tip.intro, /\$29\.00/);
+  assert.match(tip.intro, /tip line stays \$7\.50/);
+  assert.match(tipText, /no tax field/i);
+  assert.match(tipText, /equal shares/);
+  assert.doesNotMatch(tipText, /ordered more/);
+
+  const discount = getToolContent("discount-calculator");
+  const discountText = JSON.stringify(discount);
+  assert.match(discount.intro, /You save: \$40\.00/);
+  assert.match(discount.intro, /Final price: \$160\.00/);
+  assert.match(discountText, /0\.8 times 0\.9 is 0\.72/);
+  assert.match(discountText, /80 \/ 0\.8/);
+  assert.match(discountText, /does not have a reverse mode/);
+  assert.match(discountText, /fixed amount/);
+  assert.doesNotMatch(discountText, /20 pounds/);
+  assert.doesNotMatch(discountText, /buy two|BOGO/i);
+
+  const morse = getToolContent("morse-code");
+  const morseText = JSON.stringify(morse);
+  assert.match(morse.intro, /letters a to z and digits 0 to 9/);
+  assert.ok(morse.intro.split(/(?<=[.!?])\s/)[0].length <= 200);
+  assert.match(morseText, /\[\?\]/);
+  assert.match(morseText, /\.\.\. --- \.\.\./);
+  assert.match(morseText, /does not map punctuation/);
+  assert.doesNotMatch(morseText, /punctuation marks/);
+  assert.doesNotMatch(morseText, /handful of punctuation/);
+
+  for (const slug of ["loan-calculator", "tip-calculator", "discount-calculator", "morse-code"]) {
+    const content = getToolContent(slug);
+    for (const limit of [200, 300]) {
+      const clipped = clipSentences(content.intro, limit);
+      assert.match(clipped, /[.!?]$/, `${slug} ${limit}`);
+      assert.ok(clipped.length <= limit, `${slug} ${limit} ${clipped.length}`);
+    }
+    const schema = toolPageJsonLd({
+      slug,
+      title: slug,
+      category: "Utility",
+      intro: content.intro,
+      howTo: content.howTo,
+      faq: content.faq,
+    });
+    const marked = JSON.stringify(schema);
+    assert.equal(marked.includes("aggregateRating"), false, slug);
+    assert.equal(marked.includes("SearchAction"), false, slug);
+    assert.equal(marked.includes("sameAs"), false, slug);
+    const steps = schema["@graph"].find((node) => node["@type"] === "HowTo");
+    assert.equal(steps.step.length, content.howTo.length, slug);
+    assert.equal(steps.step[0].name, content.howTo[0].step, slug);
+  }
 });
 
 test("English pages stay indexable and the sitemap lists them", () => {

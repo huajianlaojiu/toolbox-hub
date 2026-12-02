@@ -69,7 +69,17 @@ test("llms.txt leads with the file front door and lists real English tools", () 
     const tool = visibleTools.find((entry) => entry.slug === slug);
     assert.ok(tool, slug);
     assert.ok(llms.includes(`[${tool.title}](https://toolbox-hub.io/tools/${slug}/)`), slug);
+    assert.ok(llms.includes(tool.description), slug);
   }
+  const specificBlock = llms.slice(llms.indexOf("## Specific tools"), llms.indexOf("## PDF"));
+  const specificSlugs = [...specificBlock.matchAll(/\/tools\/([^/]+)\//g)].map((match) => match[1]);
+  assert.deepEqual(specificSlugs, [...LLMS_HIGHLIGHT_SLUGS]);
+  assert.match(specificBlock, /0% divides the amount by the months/);
+  assert.match(specificBlock, /split equally/);
+  assert.match(specificBlock, /saves \$40 and leaves \$160/);
+  assert.match(specificBlock, /Other characters become \[\?\]/);
+  assert.match(llms, /## Full catalog/);
+  assert.doesNotMatch(llms, /## Optional/);
   for (const tool of visibleTools) {
     assert.ok(llms.includes(`https://toolbox-hub.io/tools/${tool.slug}/`), tool.slug);
   }

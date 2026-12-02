@@ -34,6 +34,10 @@ Each link is a current English page.
 - [Area Converter](https://toolbox-hub.io/tools/area-converter/): Eight units, one pair at a time. 1 square meter is 10.763915 square feet. An acre is 4046.86 square meters
 - [Audio Converter](https://toolbox-hub.io/tools/audio-converter/): WAV, MP3, M4A, or OGG. MP3 uses lamejs and opens at 192 kbps. M4A and OGG use MediaRecorder
 - [Teleprompter](https://toolbox-hub.io/tools/teleprompter/): Scrolls at a constant speed in pixels per second. Reads .txt, .srt, or .vtt. It does not follow your voice
+- [Loan Calculator](https://toolbox-hub.io/tools/loan-calculator/): Fixed monthly payment, total repaid, and total interest from one box: amount, annual rate, years. A blank rate is 5 and a blank term is 30. 0% divides the amount by the months. No schedule, APR, fees, or extra payments
+- [Tip Calculator](https://toolbox-hub.io/tools/tip-calculator/): Tip is bill times the percent. The total, including tip, is split equally. Round-up ceilings the total only. No tax field
+- [Discount Calculator](https://toolbox-hub.io/tools/discount-calculator/): One price and one percent, as in 200, 20, which saves $40 and leaves $160. No fixed amount off, stacked run, or reverse mode
+- [Morse Code Translator](https://toolbox-hub.io/tools/morse-code/): Encodes a to z and 0 to 9, or decodes dots and dashes. Other characters become [?]. A dot or dash in the input decodes
 
 ## PDF
 
@@ -129,7 +133,7 @@ Each link is a current English page.
 - [List Randomizer](https://toolbox-hub.io/tools/list-randomizer/): Shuffle a list so every row is equally likely
 - [Text Trimmer](https://toolbox-hub.io/tools/text-trimmer/): Strip edge spaces and repeated blank lines
 - [Letter Counter](https://toolbox-hub.io/tools/letter-counter/): How often each letter appears in the text
-- [Morse Code Translator](https://toolbox-hub.io/tools/morse-code/): Text to Morse, or dots and dashes back to text
+- [Morse Code Translator](https://toolbox-hub.io/tools/morse-code/): Encodes a to z and 0 to 9, or decodes dots and dashes. Other characters become [?]. A dot or dash in the input decodes
 - [Text Repeater](https://toolbox-hub.io/tools/text-repeater/): Repeat a string as many times as you set
 - [List Sorter](https://toolbox-hub.io/tools/list-sorter/): Alphabetical order, A to Z and Z to A
 
@@ -157,15 +161,15 @@ Each link is a current English page.
 
 ## Calculator
 
-- [Discount Calculator](https://toolbox-hub.io/tools/discount-calculator/): Sale price and the amount you save
-- [Tip Calculator](https://toolbox-hub.io/tools/tip-calculator/): Tip amount, bill total, and each person's share
+- [Discount Calculator](https://toolbox-hub.io/tools/discount-calculator/): One price and one percent, as in 200, 20, which saves $40 and leaves $160. No fixed amount off, stacked run, or reverse mode
+- [Tip Calculator](https://toolbox-hub.io/tools/tip-calculator/): Tip is bill times the percent. The total, including tip, is split equally. Round-up ceilings the total only. No tax field
 - [Age Calculator](https://toolbox-hub.io/tools/age-calculator/): Completed years, total days, and a 365-day birthday estimate
 - [Date Difference Calculator](https://toolbox-hub.io/tools/date-difference/): Days, weeks, and weekdays between two dates
 - [Days Until Calculator](https://toolbox-hub.io/tools/days-until/): Countdown from now to one UTC date, not a calendar span
 - [BMI Calculator](https://toolbox-hub.io/tools/bmi-calculator/): BMI from metric or imperial height and weight
 - [Random Number Generator](https://toolbox-hub.io/tools/random-number/): One whole number inside a range you set
 - [Dice Roller](https://toolbox-hub.io/tools/dice-roller/): 1 to 20 of d4, d6, d8, d10, d12, d20, or d100. Math.random faces, no modifier box
-- [Loan Calculator](https://toolbox-hub.io/tools/loan-calculator/): Fixed monthly payment, total repaid, and total interest
+- [Loan Calculator](https://toolbox-hub.io/tools/loan-calculator/): Fixed monthly payment, total repaid, and total interest from one box: amount, annual rate, years. A blank rate is 5 and a blank term is 30. 0% divides the amount by the months. No schedule, APR, fees, or extra payments
 
 ## Web
 
@@ -195,6 +199,6 @@ Each link is a current English page.
 - [Disclaimer](https://toolbox-hub.io/disclaimer/): Limits on the results these tools produce.
 - [Blog](https://toolbox-hub.io/blog/): Guides for a PDF, a picture, or a video, and which other page to open. The public site is English only.
 
-## Optional
+## Full catalog
 
 - [Full catalog](https://toolbox-hub.io/llms-full.txt): Every current tool, the PDF toolkit modes, and older addresses that forward to a current tool.
