@@ -453,14 +453,14 @@ const OVERRIDES: Record<string, Record<string, ToolSeoOverride>> = {
     en: {
       title: "Length Converter — Meters, Feet, Inches, Miles | Toolbox Hub",
       description:
-        "Convert meters, kilometers, centimeters, millimeters, miles, yards, feet, inches, and nautical miles from a single measurement.",
+        "Convert one pair among nine length units. 1 meter is 3.28084 feet. A mile is 1609.344 meters and a nautical mile is 1852 meters.",
     },
   },
   "weight-converter": {
     en: {
       title: "kg to lbs Converter — Grams, Ounces & Stone | Toolbox Hub",
       description:
-        "Convert kilograms, grams, milligrams, metric tons, pounds, ounces, and stone. Enter one weight and read the others.",
+        "Convert one pair among kilograms, grams, milligrams, metric tons, pounds, ounces, and stone. 1 kg is 2.204624 lb. A pound is stored as 0.453592 kg.",
     },
   },
   "temperature-converter": {
@@ -474,28 +474,28 @@ const OVERRIDES: Record<string, Record<string, ToolSeoOverride>> = {
     en: {
       title: "Speed Converter — km/h, mph, Knots & Mach | Toolbox Hub",
       description:
-        "Convert meters per second, kilometers per hour, miles per hour, knots, and Mach. One speed fills in the other four.",
+        "Convert one pair among m/s, km/h, mph, knots, and Mach. Mach is fixed at 343 m/s. 60 mph is 96.56064 km/h on this page.",
     },
   },
   "area-converter": {
     en: {
       title: "Area Converter — Acres, Hectares & Square Feet | Toolbox Hub",
       description:
-        "Convert square meters, square kilometers, square centimeters, square feet, square yards, acres, hectares, and square inches. One value, then Convert.",
+        "Convert one pair among eight area units. 1 square meter is 10.763915 square feet. An acre is 4046.86 square meters, not a stored 43,560 square feet.",
     },
   },
   "volume-converter": {
     en: {
       title: "Volume Converter — Liters, Gallons, Cups & Pints | Toolbox Hub",
       description:
-        "Convert liters, milliliters, cubic meters, gallons, quarts, pints, cups, fluid ounces, and tablespoons from one volume.",
+        "Convert one pair. A US gallon is 3.78541 liters and a UK gallon is 4.54609 liters. Cups, pints, quarts, and fluid ounces are US measures.",
     },
   },
   "time-converter": {
     en: {
       title: "Time Unit Converter — Seconds, Hours & Days | Toolbox Hub",
       description:
-        "Convert seconds, minutes, hours, days, weeks, months, and years. Any pair goes through seconds, so you do not chain steps.",
+        "Convert one duration pair through seconds. Months are 30 days, years are 365 days, and milliseconds are included. Not a calendar span.",
     },
   },
   "age-calculator": {
@@ -537,7 +537,7 @@ const OVERRIDES: Record<string, Record<string, ToolSeoOverride>> = {
     en: {
       title: "Online Dice Roller — d4, d6, d20 & d100 | Toolbox Hub",
       description:
-        "Roll virtual dice from a d4 up to a d100. Each face is listed beside the total, so a multi-die result is easy to check.",
+        "Roll 1 to 20 dice sized d4, d6, d8, d10, d12, d20, or d100. Each face is listed beside the total. There is no modifier box.",
     },
   },
   "email-validator": {
@@ -712,7 +712,7 @@ const OVERRIDES: Record<string, Record<string, ToolSeoOverride>> = {
     en: {
       title: "Prime Number Checker — Divisor If Composite | Toolbox Hub",
       description:
-        "Enter a whole number and see whether it is prime. When it is not, the checker names a divisor so you can verify the result.",
+        "Type a whole number and click Process. A prime ends with IS prime!. A composite names the smallest divisor. A decimal is truncated.",
     },
   },
   "factorial-calculator": {
@@ -754,14 +754,14 @@ const OVERRIDES: Record<string, Record<string, ToolSeoOverride>> = {
     en: {
       title: "Video Converter — MP4, WebM, MOV, MKV, AVI | Toolbox Hub",
       description:
-        "Change a video between MP4, WebM, MOV, MKV, and AVI without uploading the file. Conversion runs on your device.",
+        "MP4 and MOV re-encode to H.264. WebM re-encodes to VP9. MKV copies the selected video and audio, not every extra track. The file stays on your device.",
     },
   },
   "video-merger": {
     en: {
       title: "Merge Videos Online — Join Clips into MP4 | Toolbox Hub",
       description:
-        "Join clips into one MP4 in your browser. The list holds up to ten. Without Pro, the run uses the first three. Purchase is not available yet.",
+        "Join clips into one H.264 MP4 named merged.mp4. The free run uses the first three of up to ten, and each clip needs audio. Purchase is not available yet.",
     },
   },
   "video-speed-changer": {
@@ -782,7 +782,7 @@ const OVERRIDES: Record<string, Record<string, ToolSeoOverride>> = {
     en: {
       title: "Trim Video Online — Cut by Start and End | Toolbox Hub",
       description:
-        "Keep only the part of a video between two times. The cut happens in the browser and does not re-encode the kept segment.",
+        "Keep the span between two times, in 0.1 second steps. Streams are copied into an MP4, so the cut can start on a nearby keyframe.",
     },
   },
   "video-resizer": {
@@ -803,14 +803,14 @@ const OVERRIDES: Record<string, Record<string, ToolSeoOverride>> = {
     en: {
       title: "Video to GIF Converter Online | Toolbox Hub",
       description:
-        "Turn the part of a video you select into a GIF and download the animation. Conversion runs in the browser, not on a server.",
+        "Turn up to 30 seconds of a video into a silent GIF. The encode builds a palette, then draws the frames. The file stays on your device.",
     },
   },
   "video-to-audio": {
     en: {
       title: "Extract Audio from Video — MP3, WAV & More | Toolbox Hub",
       description:
-        "Pull the soundtrack out of a video and save it as MP3, AAC, WAV, OGG, Opus, or FLAC. The source file stays on your device.",
+        "Save a video's soundtrack as MP3, AAC/M4A, WAV, OGG, Opus, or FLAC. A file with no audio track fails instead of writing silence.",
     },
   },
   "video-frame-capture": {
@@ -824,7 +824,7 @@ const OVERRIDES: Record<string, Record<string, ToolSeoOverride>> = {
     en: {
       title: "Audio Converter — MP3, WAV, M4A & OGG | Toolbox Hub",
       description:
-        "Convert an audio file between WAV, MP3, M4A, and OGG. The file stays in the browser. The first MP3 conversion downloads the lamejs script.",
+        "Convert between WAV, MP3, M4A, and OGG in the browser. MP3 opens at 192 kbps and uses lamejs. M4A and OGG use MediaRecorder.",
     },
   },
   "audio-trimmer": {
@@ -852,7 +852,7 @@ const OVERRIDES: Record<string, Record<string, ToolSeoOverride>> = {
     en: {
       title: "Online Teleprompter — Auto-Scroll a Script | Toolbox Hub",
       description:
-        "Paste a script or import a .txt, .srt, or .vtt file and let it scroll at a speed you set. Mirror mode and fullscreen are built in. The script stays in this browser.",
+        "Paste a script or import .txt, .srt, or .vtt. Scroll speed is pixels per second, not voice-following. The script stays in this browser.",
     },
   },
   "subtitle-editor": {

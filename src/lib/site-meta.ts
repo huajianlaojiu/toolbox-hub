@@ -272,6 +272,29 @@ export function siteFaqItems(): SiteFaqItem[] {
 }
 
 /**
+ * 结构化数据里的说明会被整句引用。在上限内停在句末，避免停在半个词上。
+ * 小数点（数字.数字）不算句号。超长且没有句号时，退回最后一个空格。
+ */
+export function clipSentences(text: string, limit: number): string {
+  const flat = text.replace(/\s+/g, " ").trim();
+  if (flat.length <= limit) return flat;
+  let end = -1;
+  for (let i = 0; i < limit && i < flat.length; i++) {
+    const ch = flat[i];
+    if (ch !== "." && ch !== "!" && ch !== "?") continue;
+    const prev = flat[i - 1] ?? "";
+    const next = flat[i + 1];
+    if (ch === "." && /\d/.test(prev) && next !== undefined && /\d/.test(next)) continue;
+    if (next !== undefined && next !== " ") continue;
+    if (i + 1 < 40) continue;
+    end = i;
+  }
+  if (end >= 0) return flat.slice(0, end + 1);
+  const space = flat.lastIndexOf(" ", limit);
+  return (space >= 40 ? flat.slice(0, space) : flat.slice(0, limit)).trim();
+}
+
+/**
  * 单个工具页的 JSON-LD。类型用 WebApplication：这些工具在浏览器里运行，
  * 它是 SoftwareApplication 的子类型。不写评分、评价人数，也不写统一的耗时。
  * 地址始终是英文规范 URL。免费报价只描述当前这一次使用，不把尚未开通的 Pro 写成可购买商品。
@@ -290,7 +313,7 @@ export function toolPageJsonLd(input: {
       "@type": "WebApplication",
       "@id": `${pageUrl}#app`,
       name: input.title,
-      description: input.intro.slice(0, 300),
+      description: clipSentences(input.intro, 300),
       url: pageUrl,
       applicationCategory: "UtilitiesApplication",
       applicationSubCategory: input.category,
@@ -314,7 +337,7 @@ export function toolPageJsonLd(input: {
       "@type": "HowTo",
       "@id": `${pageUrl}#howto`,
       name: `How to use the ${input.title}`,
-      description: input.intro.slice(0, 200),
+      description: clipSentences(input.intro, 200),
       url: pageUrl,
       inLanguage: "en",
       step: input.howTo.map((step, index) => ({

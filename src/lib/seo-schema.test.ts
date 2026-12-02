@@ -248,6 +248,34 @@ test("high-interest answers match the tools", () => {
   assert.match(getToolContent("teleprompter").intro, /pixels per second/);
   const word = getToolContent("word-counter");
   assert.match(word.intro, /text\.trim\(\)\.split\(\/\\s\+\/\)\.length/);
+  const volume = getToolContent("volume-converter");
+  assert.match(volume.intro, /3\.78541/);
+  assert.match(volume.intro, /4\.54609/);
+  assert.match(volume.intro, /4\.226757/);
+  assert.match(volume.intro, /0\.264172/);
+  assert.doesNotMatch(JSON.stringify(volume), /3\.785 litres/);
+  assert.doesNotMatch(JSON.stringify(volume), /About 4\.23/);
+  const speed = getToolContent("speed-converter").faq.find((entry) => /knot/.test(entry.q));
+  assert.match(speed?.a ?? "", /1\.851998/);
+  assert.match(getToolContent("length-converter").faq.find((entry) => /feet are in a metre/.test(entry.q))?.a ?? "", /3\.28084/);
+  assert.match(getToolContent("weight-converter").faq.find((entry) => /stone/.test(entry.q))?.a ?? "", /14\.000004/);
+  assert.doesNotMatch(getToolContent("video-converter").faq.map((entry) => entry.a).join(" "), /multiple audio tracks/);
+  const schema = toolPageJsonLd({
+    slug: "prime-checker",
+    title: "Prime Number Checker",
+    category: "Math",
+    intro: getToolContent("prime-checker").intro,
+    howTo: getToolContent("prime-checker").howTo,
+    faq: getToolContent("prime-checker").faq,
+  });
+  const described = schema["@graph"].find((node) => node["@type"] === "WebApplication");
+  const steps = schema["@graph"].find((node) => node["@type"] === "HowTo");
+  assert.match(String(described?.description), /[.!]$/);
+  assert.ok(String(described?.description).length <= 300);
+  assert.match(String(described?.description), /smallest divisor/);
+  assert.match(String(steps?.description), /[.!]$/);
+  assert.ok(String(steps?.description).length <= 200);
+  assert.doesNotMatch(String(described?.description), /\s$/);
 });
 
 test("English pages stay indexable and the sitemap lists them", () => {
