@@ -1115,9 +1115,9 @@ const overrides: Record<string, ToolContent> = {
       { step: "Check the order of magnitude", detail: "Converting metres to feet should roughly triple the number, and feet to metres should roughly divide it by three. A result that is out by a factor of ten means the wrong unit was selected." },
     ],
     faq: [
-      { q: "How many feet are in a metre?", a: "About 3.2808. Exactly, one foot is 0.3048 metres, so one metre is 1 divided by 0.3048 feet." },
+      { q: "How many feet are in a metre?", a: "1 metre converts to 3.28084 feet. One foot is stored as 0.3048 metres, and the result keeps at most six decimal places." },
       { q: "Are these conversions exact?", a: "The imperial units have exact modern definitions in metric terms: an inch is exactly 25.4 millimetres, a yard exactly 0.9144 metres and a mile exactly 1609.344 metres. Any difference between tools is rounding in the display, not in the factor." },
-      { q: "What is a nautical mile for?", a: "Navigation. It is defined as 1852 metres and corresponds to one minute of latitude, which makes chart and chart-plotter arithmetic work in degrees. It is about 1.15 statute miles." },
+      { q: "What is a nautical mile for?", a: "Navigation. It is stored as 1852 metres, which corresponds to one minute of latitude. 1 nautical mile converts to 1.150779 miles on this page." },
       { q: "Why do US survey distances differ slightly?", a: "The US survey foot is marginally longer than the international foot, by about two parts per million. It matters only in surveying and geodesy; for everyday conversion use the international foot, which is what this tool uses." },
       { q: "Can I convert area or volume with this?", a: "No. Converting square or cubic units is not the same as converting lengths: one square metre is about 10.76 square feet, not 3.28. Use the area and volume converters for those." },
     ],
@@ -1143,9 +1143,9 @@ const overrides: Record<string, ToolContent> = {
       { step: "Sanity check the result", detail: "Kilograms to pounds is roughly times 2.2, and pounds to kilograms is roughly divide by 2.2. A result in the wrong ballpark means the wrong unit was chosen." },
     ],
     faq: [
-      { q: "How many pounds are in a kilogram?", a: "About 2.2046, using the page's factor of 0.453592 kilograms per pound. The international definition is 0.45359237, which this page does not use." },
+      { q: "How many pounds are in a kilogram?", a: "1 kilogram converts to 2.204624 pounds. The page stores 0.453592 kilograms per pound. The international definition is 0.45359237, which this page does not use." },
       { q: "Is a metric ton the same as a US ton?", a: "No. A metric ton, or tonne, is 1000 kilograms. A US short ton is 2000 pounds, about 907 kilograms, and a British long ton is 2240 pounds, about 1016 kilograms. This tool uses the metric ton." },
-      { q: "What is a stone?", a: "Fourteen pounds, about 6.35 kilograms. It is still the conventional unit for body weight in the UK and Ireland, where someone might say eleven stone four rather than 72 kilograms." },
+      { q: "What is a stone?", a: "The menu stores stone as 6.35029 kilograms. 1 stone converts to 14.000004 pounds, not a clean 14, because the page does not multiply the pound factor by 14. 14 pounds converts to 6.350288 kilograms." },
       { q: "Are ounces here the same as fluid ounces?", a: "No. This converts mass ounces, one sixteenth of a pound. A fluid ounce measures volume and its mass depends on what liquid you are measuring." },
       { q: "Should I use weight or mass?", a: "In everyday language weight is fine. Technically this converts mass: the same object has the same mass everywhere, while its weight changes with gravity. Scales that read in kilograms are measuring mass." },
     ],
@@ -1393,9 +1393,9 @@ const overrides: Record<string, ToolContent> = {
       { step: "Convert the other way", detail: "Swap the two units and click Convert again. The page does not update a second field as you type." },
     ],
     faq: [
-      { q: "What is a knot?", a: "One nautical mile per hour, which is 1.852 km/h. It is the standard unit at sea and in aviation, which is why boat and aircraft speeds are quoted in knots while road speeds are not." },
-      { q: "What is Mach 1?", a: "The speed of sound, roughly 343 metres per second in dry air at sea level and 20 degrees Celsius. The real value changes with temperature and altitude, so Mach is a ratio rather than a fixed speed." },
-      { q: "Why is my mph to kmh figure slightly different from a road sign?", a: "Because signs are rounded. 60 mph is 96.56 km/h exactly, and a sign will usually say 100 or 95." },
+      { q: "What is a knot?", a: "On this page a knot is 0.514444 metres per second. 1 knot converts to 1.851998 km/h. The international nautical mile is often quoted as 1.852 km/h. This page does not store that extra digit." },
+      { q: "What is Mach 1?", a: "On this page Mach is fixed at 343 metres per second, so 1 Mach converts to 343 m/s. The constant does not change with temperature or altitude. The speed of sound in real air does." },
+      { q: "Why is my mph to kmh figure slightly different from a road sign?", a: "Because signs are rounded. 60 mph converts to 96.56064 km/h on this page. The mile factor is 0.44704 metres per second." },
       { q: "How precise is the result?", a: "Miles per hour use 0.44704 metres per second. A knot uses 0.514444. Mach is fixed at 343 metres per second and does not change with temperature or altitude. The display then keeps at most six decimal places." },
     ],
     useCases: [
@@ -2070,7 +2070,7 @@ const overrides: Record<string, ToolContent> = {
       { step: "Convert the other way", detail: "Swap the units and click Convert again. The page does not update as you type." },
     ],
     faq: [
-      { q: "How are months and years counted?", a: "As fixed values: one month is thirty days and one year is three hundred and sixty-five days. That is a planning convention, not a calendar calculation, so use the Date Difference tool when real calendar accuracy matters." },
+      { q: "How are months and years counted?", a: "The menu labels are Months (30d) and Years (365d). One month is 30 days, stored as 2592000 seconds, and one year is 365 days, stored as 31536000 seconds. That is a planning convention, not a calendar calculation, so use the Date Difference tool when the real calendar matters." },
       { q: "Does it account for time zones or daylight saving?", a: "No. It converts a duration, not a moment. A duration of one hour is one hour everywhere; only wall-clock times are affected by time zones." },
       { q: "Can it convert microseconds and milliseconds?", a: "Yes. Both are included, so values from profiling output and high-resolution timers convert directly." },
       { q: "Why does my month conversion look wrong?", a: "Because real months are 28 to 31 days. If you need calendar months between two dates, use the Date Difference tool instead." },
@@ -2119,29 +2119,29 @@ const overrides: Record<string, ToolContent> = {
 
   "volume-converter": {
     intro:
-      "The Volume Converter converts between litres, millilitres, cubic metres, gallons, quarts, pints, cups, fluid ounces and tablespoons, with the litre as the reference unit. Both the US and the UK gallon are included, because they differ by about twenty percent and mixing them up is the most common error in any recipe or fuel calculation. Use it when a recipe, a tank capacity or a shipping figure arrives in a unit you do not use.",
+      "The Volume Converter turns one volume into another through litres. The menu has ten units. The labels are Liters, Milliliters, Cubic Meters, Gallons (US), Gallons (UK), Quarts, Pints, Cups, Fluid Ounces, and Tablespoons. Quarts, pints, cups, fluid ounces, and tablespoons are the US measures stored on this page. There is no UK pint and no metric cup. The box starts at 1, From is Liters, and To is Gallons (US). Nothing is calculated until you click Convert. The result keeps at most six decimal places and drops trailing zeros. Changing a unit does not refresh the result until you click Convert again.\n\n1 US gallon converts to 3.78541 litres. 1 UK gallon converts to 4.54609 litres. 1 litre converts to 0.264172 US gallons and to 0.219969 UK gallons. 1 US gallon converts to 0.832674 UK gallons. 1 litre converts to 4.226757 cups. 1 fluid ounce converts to 29.5735 millilitres. A cubic metre is 1000 litres, and a litre is 1000 millilitres. Those two are exact in the code. The cup factor is 0.236588 litres, the quart is 0.946353 litres, the pint is 0.473176 litres, and a tablespoon is 0.0147868 litres.\n\nThe page converts one pair at a time. It does not print the other units beside the answer, and it does not convert weight. A comma is not a thousands separator, so 1,000 is read as 1. 1e3 is read as 1000.",
     howTo: [
-      { step: "Enter one number", detail: "Type the volume you have. There is one value field." },
-      { step: "Choose the units", detail: "Pick From and To. Litres to US gallons is the default. Click Convert." },
-      { step: "Watch which gallon you pick", detail: "Gallons (US) and Gallons (UK) are separate entries. Check which one the source means." },
-      { step: "Convert the other way", detail: "Swap the units and click Convert again. Nothing updates as you type." },
+      { step: "Enter one number", detail: "Type the volume you have. The box starts at 1. A comma does not mark thousands: 1,000 is read as 1." },
+      { step: "Choose the units", detail: "Pick From and To. Litres to Gallons (US) is the default. Gallons (UK) is a separate entry. Quarts, pints, cups, fluid ounces, and tablespoons are US measures." },
+      { step: "Click Convert", detail: "1 litre becomes 0.264172 US gallons. 1 US gallon becomes 3.78541 litres. The result keeps up to six decimal places and strips trailing zeros." },
+      { step: "Convert the other way", detail: "Swap the units and click Convert again. The result does not update when you only change a menu." },
     ],
     faq: [
-      { q: "What is the difference between a US and a UK gallon?", a: "A US gallon is 3.785 litres and a UK gallon is 4.546 litres. The UK gallon is about twenty percent larger, so picking the wrong one is a noticeable error." },
-      { q: "Are fluid ounces the same as ounces of weight?", a: "No. A fluid ounce is a volume, about 29.57 millilitres. An ounce of weight is a different unit entirely, and the two only coincide for water by coincidence of definition." },
-      { q: "How many cups are in a litre?", a: "About 4.23 US cups. Note that a US cup, a legal US cup and a metric cup differ slightly, so baking recipes converted between systems can drift." },
-      { q: "Can it convert cubic metres?", a: "Yes. A cubic metre is a thousand litres, which makes it the natural unit for tanks and shipping volumes." },
+      { q: "Which units are in the menu?", a: "Liters, Milliliters, Cubic Meters, Gallons (US), Gallons (UK), Quarts, Pints, Cups, Fluid Ounces, and Tablespoons. Only the two gallon entries distinguish US and UK. The other liquid measures are US. Click Convert after you change a unit." },
+      { q: "What is the difference between a US and a UK gallon?", a: "A US gallon is stored as 3.78541 litres, and a UK gallon as 4.54609 litres. 1 litre converts to 0.264172 US gallons and to 0.219969 UK gallons. 1 US gallon converts to 0.832674 UK gallons. The page does not round those factors to 3.785 and 4.546." },
+      { q: "Are fluid ounces the same as ounces of weight?", a: "No. 1 fluid ounce on this page converts to 29.5735 millilitres. An ounce of weight is a different unit. Use the Weight Converter for that." },
+      { q: "How many cups are in a litre?", a: "1 litre converts to 4.226757 cups. The stored cup is 0.236588 litres. That is not a metric cup of 250 millilitres, and it is not a 240 millilitre legal cup. There is no UK cup in the menu." },
+      { q: "Can it convert cubic metres?", a: "Yes. 1 cubic metre converts to 1000 litres, and 1 litre converts to 1000 millilitres. The page still converts one pair at a time." },
     ],
     useCases: [
-      "Converting a recipe between US and metric measures.",
-      "Working out a tank or container capacity.",
-      "Comparing fuel economy or consumption figures quoted in different units.",
-      "Checking a shipping volume against a quoted limit.",
+      "Turning 1 litre into 0.264172 US gallons before comparing a recipe with a US measure.",
+      "Checking 1 UK gallon as 4.54609 litres, using the factor this page actually stores.",
+      "Reading a tank volume in cubic metres when the figure you have is in litres, where 1 cubic metre is 1000 litres.",
     ],
     tips: [
-      "Always check whether a gallon is US or UK; they differ by twenty percent.",
-      "A cubic metre is exactly a thousand litres.",
-      "Click Convert after you change the units. There is only one value field.",
+      "Pick Gallons (US) or Gallons (UK) on purpose. 1 US gallon here is 3.78541 litres, not 4.54609.",
+      "Quote the number this page prints. 1 litre is 4.226757 cups, not a rounded 4.23.",
+      "Do not type a thousands comma. 1,000 is read as 1.",
     ],
   },
   "text-trimmer": {
@@ -2374,7 +2374,7 @@ const overrides: Record<string, ToolContent> = {
       { step: "Download", detail: "The converted file is offered for download immediately, with the original size shown for comparison." },
     ],
     faq: [
-      { q: "Which format should I choose?", a: "MP4 for sharing and phones, WebM for websites, MOV if something in the Apple ecosystem demands it, MKV to keep multiple audio tracks and subtitles, AVI only for legacy tools." },
+      { q: "Which format should I choose?", a: "MP4 for sharing and phones, WebM for websites, MOV if an Apple tool asks for it, MKV when you want to copy the picture instead of re-encoding it, and AVI only for a legacy tool. MKV copies the video stream and the audio stream ffmpeg selects. The command does not map every stream, so it does not keep every extra audio track or every subtitle." },
       { q: "Does converting lose quality?", a: "MP4, MOV, and WebM are re-encoded, so yes, some. MKV copies the video stream when the copy succeeds, which does not recompress that picture. AVI copies the video and re-encodes the audio. Convert from the original if you need another pass." },
       { q: "Can it convert 4K video?", a: "Technically yes, but browser memory is the limit. 1080p is comfortable on desktop; 4K may fail on phones or low-memory machines." },
       { q: "Is my video uploaded anywhere?", a: "No. The entire pipeline runs in your browser. The only network traffic is the ffmpeg engine download on first use." },
@@ -2382,7 +2382,7 @@ const overrides: Record<string, ToolContent> = {
     useCases: [
       "Turning camera-produced MOV into universally playable MP4.",
       "Preparing WebM versions of a video for a website.",
-      "Wrapping files into MKV to carry extra audio tracks.",
+      "Changing the container to MKV without recompressing the picture.",
       "Fixing files an editor or platform refuses to import.",
     ],
     tips: [
