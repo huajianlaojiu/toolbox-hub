@@ -495,7 +495,7 @@ const OVERRIDES: Record<string, Record<string, ToolSeoOverride>> = {
     en: {
       title: "Time Unit Converter — Seconds, Hours & Days | Toolbox Hub",
       description:
-        "Convert one duration pair through seconds. Months are 30 days, years are 365 days, and milliseconds are included. Not a calendar span.",
+        "Convert one duration pair through seconds. Months are 30 days, years are 365 days, and milliseconds and microseconds are included. Not a calendar span.",
     },
   },
   "age-calculator": {

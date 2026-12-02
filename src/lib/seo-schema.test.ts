@@ -4,6 +4,7 @@ import test from "node:test";
 import { purchaseAvailable } from "./billing.ts";
 import { categoryListingItems } from "./category-listings.ts";
 import { localePathIndexable } from "./locale-index.ts";
+import { LLMS_HIGHLIGHT_SLUGS } from "./llms-txt.ts";
 import { posts } from "./posts.ts";
 import { getToolContent } from "./tool-content.ts";
 import { tools, visibleTools } from "./tools-data.ts";
@@ -379,6 +380,78 @@ test("English pages stay indexable and the sitemap lists them", () => {
   assert.match(head, /rel="describedby" href=\{`\$\{SITE_URL\}\/llms\.txt`\}/);
   const footer = readFileSync(new URL("../components/footer.tsx", import.meta.url), "utf8");
   assert.match(footer, /href="\/llms\.txt"/);
+});
+
+test("citation copy matches the password, unicode, and converter tools", () => {
+  const strength = getToolContent("password-strength");
+  const score = strength.faq.find((entry) => /score calculated/.test(entry.q));
+  assert.match(score?.a ?? "", /score of 6 and a score of 7 both display Excellent/);
+  assert.match(score?.a ?? "", /seven labels for the eight scores 0 through 7/);
+  assert.doesNotMatch(score?.a ?? "", /Seven points is Excellent/);
+  assert.match(strength.howTo.map((step) => step.detail).join(" "), /score of 6 and a score of 7 are both labelled Excellent/);
+
+  const time = visibleTools.find((tool) => tool.slug === "time-converter");
+  assert.match(time?.description ?? "", /milliseconds and microseconds/);
+  assert.match(time?.description ?? "", /A month is 30 days and a year is 365 days/);
+  assert.doesNotMatch(time?.description ?? "", /plus milliseconds\./);
+
+  const factorialHint = readFileSync(new URL("../components/tools/factorial-calculator.tsx", import.meta.url), "utf8");
+  assert.match(factorialHint, /refused by this page/);
+  assert.doesNotMatch(factorialHint, /representable range/);
+
+  const unicode = getToolContent("unicode-converter");
+  const unicodeText = JSON.stringify(unicode);
+  assert.match(unicode.intro, /cafe does not make that round trip/);
+  assert.match(unicode.faq[0].a, /output stays cafe/);
+  assert.match(unicode.faq[0].a, /dead beef/);
+  assert.doesNotMatch(unicodeText, /round trip is lossless/);
+  assert.doesNotMatch(unicodeText, /Anything else is encoded/);
+
+  const generator = getToolContent("password-generator");
+  const generatorText = JSON.stringify(generator);
+  assert.match(generator.howTo[2].detail, /labelled New/);
+  assert.match(generator.howTo[0].detail, /Symbols are off/);
+  assert.match(generator.howTo[1].detail, /8 to 64/);
+  assert.doesNotMatch(generatorText, /Click Generate/);
+  assert.doesNotMatch(generator.useCases.join(" "), /passphrase you can actually remember/);
+
+  const parsed = getToolContent("url-parser").faq.find((entry) => /reject/.test(entry.q));
+  assert.match(parsed?.a ?? "", /mailto:/);
+  assert.match(parsed?.a ?? "", /not the only ones/);
+  assert.doesNotMatch(parsed?.a ?? "", /Parsing needs http/);
+
+  const fraction = getToolContent("decimal-fraction").faq.find((entry) => /negative/.test(entry.q));
+  assert.match(fraction?.a ?? "", /-0\.5 ≈ 1\/2/);
+  assert.match(fraction?.a ?? "", /unsigned/);
+  assert.match(fraction?.a ?? "", /-2 = -2\/1/);
+
+  assert.deepEqual(
+    [...LLMS_HIGHLIGHT_SLUGS],
+    [
+      "prime-checker",
+      "word-counter",
+      "dice-roller",
+      "video-merger",
+      "video-trimmer",
+      "area-converter",
+      "audio-converter",
+      "teleprompter",
+      "loan-calculator",
+      "tip-calculator",
+      "discount-calculator",
+      "morse-code",
+      "time-converter",
+    ],
+  );
+
+  const article = posts.find((post) => post.slug === "password-strength-meters-measure-the-wrong-thing");
+  const articleText = JSON.stringify(article);
+  assert.match(articleText, /score of 6 and a score of 7 both display Excellent/);
+  assert.match(articleText, /spaces match the symbol check/);
+  assert.match(articleText, /P@ssw0rdP@ssw0rd/);
+  assert.doesNotMatch(articleText, /satisfies seven formatting checks/);
+  assert.doesNotMatch(articleText, /passing all seven checks/);
+  assert.doesNotMatch(articleText, /no uppercase, no digits, no symbols/);
 });
 
 test("every public English tool can be listed, and merge is not its own URL", () => {

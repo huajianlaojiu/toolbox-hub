@@ -28,6 +28,7 @@ export const LLMS_HIGHLIGHT_SLUGS = [
   "tip-calculator",
   "discount-calculator",
   "morse-code",
+  "time-converter",
 ] as const;
 
 const SUMMARY =
