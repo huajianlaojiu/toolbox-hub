@@ -26,14 +26,14 @@ Cite the English HTML URL for a page. This site does not publish a markdown copy
 
 Each link is a current English page.
 
-- [Prime Number Checker](https://toolbox-hub.io/tools/prime-checker/): Prime or not, with a divisor when it is not
-- [Word Counter](https://toolbox-hub.io/tools/word-counter/): Words, characters, sentences, and reading time
-- [Dice Roller](https://toolbox-hub.io/tools/dice-roller/): Roll d4 through d100 and see each die
-- [Video Merger](https://toolbox-hub.io/tools/video-merger/): Join clips into one MP4. The free run uses the first three of up to ten
-- [Video Trimmer](https://toolbox-hub.io/tools/video-trimmer/): Cut a clip to a start and end time
-- [Area Converter](https://toolbox-hub.io/tools/area-converter/): Square meters, centimeters, acres, hectares, and square feet
-- [Audio Converter](https://toolbox-hub.io/tools/audio-converter/): Convert WAV, MP3, M4A, and OGG in the browser
-- [Teleprompter](https://toolbox-hub.io/tools/teleprompter/): Auto-scrolling script with mirror and fullscreen
+- [Prime Number Checker](https://toolbox-hub.io/tools/prime-checker/): Trial division. A prime ends with IS prime!. A composite names the smallest divisor. Decimals are truncated
+- [Word Counter](https://toolbox-hub.io/tools/word-counter/): Whitespace-split words, characters, sentences, and a 200 wpm reading time
+- [Dice Roller](https://toolbox-hub.io/tools/dice-roller/): 1 to 20 of d4, d6, d8, d10, d12, d20, or d100. Math.random faces, no modifier box
+- [Video Merger](https://toolbox-hub.io/tools/video-merger/): Join clips into one H.264 MP4 named merged.mp4. The free run uses the first three of up to ten. Each clip needs audio
+- [Video Trimmer](https://toolbox-hub.io/tools/video-trimmer/): Copy streams between a start and end, in 0.1s steps, into an MP4. The cut can snap to a keyframe
+- [Area Converter](https://toolbox-hub.io/tools/area-converter/): Eight units, one pair at a time. 1 square meter is 10.763915 square feet. An acre is 4046.86 square meters
+- [Audio Converter](https://toolbox-hub.io/tools/audio-converter/): WAV, MP3, M4A, or OGG. MP3 uses lamejs and opens at 192 kbps. M4A and OGG use MediaRecorder
+- [Teleprompter](https://toolbox-hub.io/tools/teleprompter/): Scrolls at a constant speed in pixels per second. Reads .txt, .srt, or .vtt. It does not follow your voice
 
 ## PDF
 
@@ -58,27 +58,27 @@ Each link is a current English page.
 
 ## Video
 
-- [Video Merger](https://toolbox-hub.io/tools/video-merger/): Join clips into one MP4. The free run uses the first three of up to ten
-- [Video Trimmer](https://toolbox-hub.io/tools/video-trimmer/): Cut a clip to a start and end time
+- [Video Merger](https://toolbox-hub.io/tools/video-merger/): Join clips into one H.264 MP4 named merged.mp4. The free run uses the first three of up to ten. Each clip needs audio
+- [Video Trimmer](https://toolbox-hub.io/tools/video-trimmer/): Copy streams between a start and end, in 0.1s steps, into an MP4. The cut can snap to a keyframe
 - [Video Compressor](https://toolbox-hub.io/tools/video-compressor/): Shrink a video locally, then download an MP4
 - [Resize Video](https://toolbox-hub.io/tools/video-resizer/): Change a video's resolution and download an MP4
 - [Crop Video](https://toolbox-hub.io/tools/video-cropper/): Crop a region of a video and download an MP4
 - [Add Subtitles](https://toolbox-hub.io/tools/add-subtitles/): Burn SRT, VTT, or ASS captions into a video and download an MP4
-- [Video Converter](https://toolbox-hub.io/tools/video-converter/): Convert between MP4, WebM, MOV, MKV, and AVI
+- [Video Converter](https://toolbox-hub.io/tools/video-converter/): MP4 and MOV re-encode to H.264. WebM re-encodes to VP9. MKV copies the selected video and audio. AVI copies video and encodes audio as MP3
 - [Video Speed Changer](https://toolbox-hub.io/tools/video-speed-changer/): Play a video from 0.25× to 4× speed
 - [Flip, Rotate and Reverse Video](https://toolbox-hub.io/tools/video-transformer/): Flip, rotate, or play a video backwards
-- [Video to GIF](https://toolbox-hub.io/tools/video-to-gif/): Turn a video segment into a GIF
-- [Video to Audio](https://toolbox-hub.io/tools/video-to-audio/): Save a video's soundtrack as MP3, WAV, or FLAC
+- [Video to GIF](https://toolbox-hub.io/tools/video-to-gif/): Up to 30 seconds of a video, as a silent GIF
+- [Video to Audio](https://toolbox-hub.io/tools/video-to-audio/): Save the soundtrack as MP3, AAC/M4A, WAV, OGG, Opus, or FLAC
 - [Video Frame Capture](https://toolbox-hub.io/tools/video-frame-capture/): Save still frames from a video as images
 - [Video Frame Studio](https://toolbox-hub.io/tools/pilko-frame-studio/): Scene stills, contact sheets, and SRT-timed frames
 - [Short Video Script Workshop](https://toolbox-hub.io/tools/viral-video-studio/): Hook, storyboard, and caption templates for a short video. The 9:16 frame is a reading preview, not a rendered video
-- [Teleprompter](https://toolbox-hub.io/tools/teleprompter/): Auto-scrolling script with mirror and fullscreen
+- [Teleprompter](https://toolbox-hub.io/tools/teleprompter/): Scrolls at a constant speed in pixels per second. Reads .txt, .srt, or .vtt. It does not follow your voice
 - [Subtitle Editor](https://toolbox-hub.io/tools/subtitle-editor/): Edit SRT, VTT, and ASS cues, then export another format
 - [OpenReel Video Editor](https://toolbox-hub.io/tools/openreel-video-editor/): Multi-track timeline editor that runs in the browser
 
 ## Audio
 
-- [Audio Converter](https://toolbox-hub.io/tools/audio-converter/): Convert WAV, MP3, M4A, and OGG in the browser
+- [Audio Converter](https://toolbox-hub.io/tools/audio-converter/): WAV, MP3, M4A, or OGG. MP3 uses lamejs and opens at 192 kbps. M4A and OGG use MediaRecorder
 - [Audio Trimmer](https://toolbox-hub.io/tools/audio-trimmer/): Cut audio on a waveform to the segment you need
 
 ## Archives
@@ -119,7 +119,7 @@ Each link is a current English page.
 
 ## Text
 
-- [Word Counter](https://toolbox-hub.io/tools/word-counter/): Words, characters, sentences, and reading time
+- [Word Counter](https://toolbox-hub.io/tools/word-counter/): Whitespace-split words, characters, sentences, and a 200 wpm reading time
 - [URL Slug Generator](https://toolbox-hub.io/tools/text-to-slug/): Lowercase hyphenated slugs from any heading
 - [Markdown Preview](https://toolbox-hub.io/tools/markdown-preview/): Side-by-side CommonMark preview, including tables
 - [Text Case Converter](https://toolbox-hub.io/tools/text-case-converter/): UPPERCASE, lowercase, and Title Case in one pass
@@ -147,13 +147,13 @@ Each link is a current English page.
 
 ## Converter
 
-- [Length Converter](https://toolbox-hub.io/tools/length-converter/): Meters, feet, inches, miles, and nautical miles
-- [Weight Converter](https://toolbox-hub.io/tools/weight-converter/): Kilograms, pounds, ounces, grams, and stone
+- [Length Converter](https://toolbox-hub.io/tools/length-converter/): Nine units, one pair at a time. 1 meter is 3.28084 feet. A mile is 1609.344 meters
+- [Weight Converter](https://toolbox-hub.io/tools/weight-converter/): A pound is 0.453592 kg. Stone is 6.35029 kg. 1 kg is 2.204624 lb on this page
 - [Temperature Converter](https://toolbox-hub.io/tools/temperature-converter/): Celsius, Fahrenheit, and Kelvin
-- [Speed Converter](https://toolbox-hub.io/tools/speed-converter/): km/h, mph, m/s, knots, and Mach
-- [Area Converter](https://toolbox-hub.io/tools/area-converter/): Square meters, centimeters, acres, hectares, and square feet
-- [Volume Converter](https://toolbox-hub.io/tools/volume-converter/): Liters, gallons, cups, pints, and fluid ounces
-- [Time Converter](https://toolbox-hub.io/tools/time-converter/): Seconds, minutes, hours, days, weeks, and years
+- [Speed Converter](https://toolbox-hub.io/tools/speed-converter/): km/h, mph, m/s, knots, and Mach fixed at 343 m/s. One pair at a time
+- [Area Converter](https://toolbox-hub.io/tools/area-converter/): Eight units, one pair at a time. 1 square meter is 10.763915 square feet. An acre is 4046.86 square meters
+- [Volume Converter](https://toolbox-hub.io/tools/volume-converter/): A US gallon is 3.78541 liters and a UK gallon is 4.54609 liters. Cups, pints, and fluid ounces are US
+- [Time Converter](https://toolbox-hub.io/tools/time-converter/): Seconds through years, plus milliseconds. A month is 30 days and a year is 365 days
 
 ## Calculator
 
@@ -164,7 +164,7 @@ Each link is a current English page.
 - [Days Until Calculator](https://toolbox-hub.io/tools/days-until/): Countdown from now to one UTC date, not a calendar span
 - [BMI Calculator](https://toolbox-hub.io/tools/bmi-calculator/): BMI from metric or imperial height and weight
 - [Random Number Generator](https://toolbox-hub.io/tools/random-number/): One whole number inside a range you set
-- [Dice Roller](https://toolbox-hub.io/tools/dice-roller/): Roll d4 through d100 and see each die
+- [Dice Roller](https://toolbox-hub.io/tools/dice-roller/): 1 to 20 of d4, d6, d8, d10, d12, d20, or d100. Math.random faces, no modifier box
 - [Loan Calculator](https://toolbox-hub.io/tools/loan-calculator/): Fixed monthly payment, total repaid, and total interest
 
 ## Web
@@ -179,7 +179,7 @@ Each link is a current English page.
 ## Math
 
 - [Roman Numeral Converter](https://toolbox-hub.io/tools/roman-numerals/): Arabic numbers to Roman numerals, and back
-- [Prime Number Checker](https://toolbox-hub.io/tools/prime-checker/): Prime or not, with a divisor when it is not
+- [Prime Number Checker](https://toolbox-hub.io/tools/prime-checker/): Trial division. A prime ends with IS prime!. A composite names the smallest divisor. Decimals are truncated
 - [Factorial Calculator](https://toolbox-hub.io/tools/factorial-calculator/): n factorial in full, without rounding
 - [Scientific Notation Converter](https://toolbox-hub.io/tools/scientific-notation/): Mantissa and power of ten, next to the decimal
 - [Decimal to Fraction Calculator](https://toolbox-hub.io/tools/decimal-fraction/): A lowest-terms fraction from the decimals you typed
