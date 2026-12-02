@@ -24,6 +24,10 @@ export const LLMS_HIGHLIGHT_SLUGS = [
   "area-converter",
   "audio-converter",
   "teleprompter",
+  "loan-calculator",
+  "tip-calculator",
+  "discount-calculator",
+  "morse-code",
 ] as const;
 
 const SUMMARY =
@@ -183,7 +187,7 @@ export function renderLlmsTxt(): string {
     specificTools(),
     ...categorySections(false),
     sitePages(),
-    section("Optional", [
+    section("Full catalog", [
       item(
         "Full catalog",
         "/llms-full.txt",

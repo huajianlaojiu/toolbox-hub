@@ -70,7 +70,8 @@ test("a stale or short translation is not treated as indexable", async () => {
   assert.equal(toolTranslationIndexable("es", "image-compressor"), false);
   assert.equal(toolTranslationIndexable("es", "compress-pdf"), false);
   assert.equal(toolTranslationIndexable("zh", "word-counter"), false);
-  assert.equal(toolTranslationIndexable("es", "loan-calculator"), true);
+  // The corrected English loan page is longer than the Spanish override, which still describes separate fields.
+  assert.equal(toolTranslationIndexable("es", "loan-calculator"), false);
   assert.equal(localePathIndexable("es", "/about/"), false);
   assert.equal(localePathIndexable("es", "/pdf/"), false);
   assert.equal(localePathIndexable("es", "/privacy/"), false);
