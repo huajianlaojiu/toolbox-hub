@@ -454,6 +454,82 @@ test("citation copy matches the password, unicode, and converter tools", () => {
   assert.doesNotMatch(articleText, /no uppercase, no digits, no symbols/);
 });
 
+test("citation copy matches title case, YouTube links, and date gaps", () => {
+  const title = (input: string) =>
+    input.replace(/\w\S*/g, (word) => word.charAt(0).toUpperCase() + word.substr(1).toLowerCase());
+  assert.equal(title("éléphant"), "éLéphant");
+  assert.equal(title("Álvaro"), "ÁLvaro");
+  assert.equal("éléphant".toUpperCase(), "ÉLÉPHANT");
+
+  const cases = getToolContent("text-case-converter");
+  const accents = cases.faq.find((entry) => /accents/.test(entry.q));
+  assert.match(accents?.a ?? "", /éLéphant/);
+  assert.match(accents?.a ?? "", /ÁLvaro/);
+  assert.match(accents?.a ?? "", /ÉLÉPHANT/);
+  assert.doesNotMatch(accents?.a ?? "", /Latin letters with diacritics are handled by the browser/);
+  assert.match(cases.faq.find((entry) => /iPhone/.test(entry.q))?.q ?? "", /come out as Iphone/);
+  assert.match(cases.faq.find((entry) => /Title Case rule/.test(entry.q))?.a ?? "", /neither AP nor Chicago/);
+  const caseCatalog = visibleTools.find((tool) => tool.slug === "text-case-converter");
+  assert.match(caseCatalog?.description ?? "", /UPPERCASE, lowercase, and Title Case in one pass/);
+
+  const youtube = getToolContent("youtube-thumbnail");
+  const youtubeText = JSON.stringify(youtube);
+  const urlFaq = youtube.faq.find((entry) => /whole URL/.test(entry.q));
+  assert.match(urlFaq?.a ?? "", /watch\?v=/);
+  assert.match(urlFaq?.a ?? "", /youtu\.be/);
+  assert.match(urlFaq?.a ?? "", /embed/);
+  assert.match(urlFaq?.a ?? "", /Shorts, Live, and a bare eleven-character video ID are not read/);
+  assert.doesNotMatch(youtubeText, /pattern of a YouTube link/);
+  assert.match(youtube.intro, /does not download the video or the audio/);
+  const youtubeHint = readFileSync(new URL("../components/tools/youtube-thumbnail.tsx", import.meta.url), "utf8");
+  assert.match(youtubeHint, /Shorts, Live, and a bare video ID are not read/);
+  assert.doesNotMatch(youtubeHint, /Paste any YouTube link/);
+  const extractor = /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/;
+  assert.match("https://www.youtube.com/watch?v=dQw4w9WgXcQ", extractor);
+  assert.match("https://youtu.be/dQw4w9WgXcQ", extractor);
+  assert.match("https://www.youtube.com/embed/dQw4w9WgXcQ", extractor);
+  assert.doesNotMatch("https://www.youtube.com/shorts/dQw4w9WgXcQ", extractor);
+  assert.doesNotMatch("dQw4w9WgXcQ", extractor);
+  const youtubeCatalog = visibleTools.find((tool) => tool.slug === "youtube-thumbnail");
+  assert.match(youtubeCatalog?.description ?? "", /does not download the video/);
+
+  const dates = getToolContent("date-difference");
+  const dateText = JSON.stringify(dates);
+  assert.match(dates.howTo[2].detail, /Leave it off for hotel nights/);
+  assert.match(dates.howTo[2].detail, /night count, not nights plus one/);
+  assert.match(dateText, /inclusive box left off/);
+  assert.match(dateText, /already the night count/);
+  assert.doesNotMatch(dateText, /what you want for hotel nights/);
+  assert.doesNotMatch(dateText, /Counting inclusive nights/);
+  assert.doesNotMatch(dateText, /such as for a stay/);
+  assert.match(dates.faq.find((entry) => /include the end date/.test(entry.q))?.a ?? "", /one day, not two/);
+  const dateCatalog = visibleTools.find((tool) => tool.slug === "date-difference");
+  assert.match(dateCatalog?.description ?? "", /Days, weeks, and weekdays between two dates/);
+
+  for (const slug of ["text-case-converter", "youtube-thumbnail", "date-difference"]) {
+    const content = getToolContent(slug);
+    const schema = toolPageJsonLd({
+      slug,
+      title: slug,
+      category: "Utility",
+      intro: content.intro,
+      howTo: content.howTo,
+      faq: content.faq,
+    });
+    const marked = JSON.stringify(schema);
+    assert.equal(marked.includes("Latin letters with diacritics are handled"), false, slug);
+    assert.equal(marked.includes("Paste any YouTube link"), false, slug);
+    assert.equal(marked.includes("what you want for hotel nights"), false, slug);
+    if (slug === "text-case-converter") assert.match(marked, /éLéphant/);
+    if (slug === "youtube-thumbnail") assert.match(marked, /bare eleven-character video ID are not read/);
+    if (slug === "date-difference") assert.match(marked, /not nights plus one/);
+  }
+
+  assert.equal(LLMS_HIGHLIGHT_SLUGS.includes("text-case-converter" as never), false);
+  assert.equal(LLMS_HIGHLIGHT_SLUGS.includes("youtube-thumbnail" as never), false);
+  assert.equal(LLMS_HIGHLIGHT_SLUGS.includes("date-difference" as never), false);
+});
+
 test("every public English tool can be listed, and merge is not its own URL", () => {
   const slugs = visibleTools.map((tool) => tool.slug);
   assert.ok(slugs.includes("compress-pdf"));

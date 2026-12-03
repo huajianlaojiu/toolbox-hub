@@ -516,7 +516,7 @@ const overrides: Record<string, ToolContent> = {
     faq: [
       { q: "Which Title Case rule is used?", a: "The simple rule: capitalise the first letter of every word and lowercase the rest. That matches neither AP nor Chicago exactly, because both keep short function words lowercase. Use SENTENCE CASE or correct the small words afterwards if you are publishing to a strict style guide." },
       { q: "Why did the word iPhone come out as Iphone?", a: "Because capitalisation rules operate on letters, not brands. Any word with deliberate internal capitalisation, such as iPhone, eBay or monday.com, needs restoring by hand." },
-      { q: "Does it handle accents and non-Latin scripts?", a: "Latin letters with diacritics are handled by the browser's own case mapping. Scripts without case, such as Chinese, Japanese and Arabic, pass through unchanged, which is correct." },
+      { q: "Does it handle accents and non-Latin scripts?", a: "UPPERCASE and lowercase use the browser's Unicode case mapping, so éléphant becomes ÉLÉPHANT or éléphant. Title Case only treats ASCII word characters as the start of a word, so éléphant comes out as éLéphant and Álvaro as ÁLvaro. Scripts without case, such as Chinese, Japanese and Arabic, pass through unchanged." },
       { q: "Can I convert only part of the text?", a: "Paste only that part. The tool has no selection mode, so the input is treated as one block." },
       { q: "Is the text uploaded anywhere?", a: "No. Case conversion uses the browser's own toUpperCase and toLowerCase, so the text never leaves your device." },
     ],
@@ -1307,7 +1307,7 @@ const overrides: Record<string, ToolContent> = {
     faq: [
       { q: "Why is maxresdefault.jpg missing or small?", a: "Not every video has a full-resolution thumbnail. Older uploads and videos below a certain resolution only have the smaller sizes, in which case hqdefault is the best available." },
       { q: "Can I download a video with this?", a: "No. This tool only gives you the thumbnail image addresses. It does not touch video or audio." },
-      { q: "Do I need the whole URL?", a: "No, but it helps. The tool looks for the pattern of a YouTube link. If you only have the eleven-character video ID, paste a full URL built from it instead." },
+      { q: "Do I need the whole URL?", a: "Paste a watch URL (youtube.com/watch?v=), a youtu.be short link, or an embed URL (youtube.com/embed/). Shorts, Live, and a bare eleven-character video ID are not read. If you only have the ID, paste one of those three links built from it." },
       { q: "Is anything uploaded to a server?", a: "No. The ID is extracted in your browser and the URLs are constructed locally. Nothing is fetched on your behalf." },
       { q: "Can I use the thumbnail on my own site?", a: "Thumbnails belong to the video's owner. Quoting one alongside a link or a review is normal practice, but reusing someone else's artwork as your own is not." },
     ],
@@ -1360,7 +1360,7 @@ const overrides: Record<string, ToolContent> = {
     howTo: [
       { step: "Pick the start date", detail: "Use the date field, or type the date directly. Both dates use the YYYY-MM-DD format internally." },
       { step: "Pick the end date", detail: "Use the End date = today button when one end is the present, or the swap button to reverse the two." },
-      { step: "Choose whether to include the end date", detail: "Tick the inclusive box when both days count, which is what you want for hotel nights or a period of leave." },
+      { step: "Choose whether to include the end date", detail: "Tick the inclusive box when both calendar dates should count, such as a period of leave. Leave it off for hotel nights: check-in to check-out is the default gap, which is the night count, not nights plus one." },
       { step: "Read the breakdown", detail: "Days is the headline figure. The calendar row gives years, months and days, and the weekday count excludes Saturdays and Sundays." },
     ],
     faq: [
@@ -1373,11 +1373,11 @@ const overrides: Record<string, ToolContent> = {
     useCases: [
       "Working out how many working days remain before a deadline.",
       "Checking the exact length of a contract or a notice period.",
-      "Counting inclusive nights for a hotel or a rental booking.",
+      "Counting the nights between check-in and check-out, with the inclusive box left off.",
       "Turning an age or a tenure into years, months and days.",
     ],
     tips: [
-      "Tick inclusive when both the first and last day count, such as for a stay.",
+      "Leave inclusive off for hotel nights: check-in to check-out is already the night count. Tick it when both calendar dates count, such as a period of leave.",
       "Use the weekday figure for planning work, and the day figure for elapsed time.",
       "Subtract public holidays yourself; they vary too much to be built in.",
     ],
