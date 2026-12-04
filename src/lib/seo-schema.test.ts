@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { purchaseAvailable } from "./billing.ts";
+import { FREE_FILE_BATCH, FREE_FRAME_BATCH, PRO_FILE_BATCH, PRO_FRAME_BATCH, purchaseAvailable } from "./billing.ts";
 import { categoryListingItems } from "./category-listings.ts";
 import { localePathIndexable } from "./locale-index.ts";
 import { LLMS_HIGHLIGHT_SLUGS } from "./llms-txt.ts";
@@ -528,6 +528,111 @@ test("citation copy matches title case, YouTube links, and date gaps", () => {
   assert.equal(LLMS_HIGHLIGHT_SLUGS.includes("text-case-converter" as never), false);
   assert.equal(LLMS_HIGHLIGHT_SLUGS.includes("youtube-thumbnail" as never), false);
   assert.equal(LLMS_HIGHLIGHT_SLUGS.includes("date-difference" as never), false);
+});
+
+test("citation copy matches frame batches, archive batches, and uuid limits", () => {
+  assert.equal(purchaseAvailable(), false);
+  assert.equal(FREE_FRAME_BATCH, 8);
+  assert.equal(PRO_FRAME_BATCH, 30);
+  assert.equal(FREE_FILE_BATCH, 3);
+  assert.equal(PRO_FILE_BATCH, 50);
+
+  const frames = getToolContent("video-frame-capture");
+  const frameText = JSON.stringify(frames);
+  assert.match(frames.intro, /batch field accepts 1 to 30, and without Pro the run takes up to 8 evenly spaced frames/);
+  assert.match(frames.intro, /Asking for more still exports the first 8/);
+  assert.match(frames.intro, /purchase is not available yet/);
+  assert.match(frames.howTo.find((step) => step.step === "Or batch capture")?.detail ?? "", /asking for more still exports the first 8/);
+  const frameLimit = frames.faq.find((entry) => entry.q === "Is there a batch limit?");
+  assert.match(frameLimit?.a ?? "", /field max is 30/);
+  assert.match(frameLimit?.a ?? "", /uses up to 8/);
+  assert.match(frameLimit?.a ?? "", /Purchase of a larger batch is not available yet/);
+  assert.doesNotMatch(frameText, /ask for 1 to 30/);
+  assert.doesNotMatch(frameText, /how many frames \(1-30\)/);
+  const frameCapture = readFileSync(new URL("../components/tools/video-frame-capture.tsx", import.meta.url), "utf8");
+  assert.match(frameCapture, /FREE_FRAME_BATCH/);
+  assert.match(frameCapture, /PRO_FRAME_BATCH/);
+  assert.match(frameCapture, /Capture the first \$\{decision\.take\} of \$\{requested\}/);
+
+  const archive = getToolContent("archive-tool");
+  const archiveText = JSON.stringify(archive);
+  assert.match(archive.intro, /Create accepts up to 50 files/);
+  assert.match(archive.intro, /Without Pro the run packs the first 3/);
+  assert.match(archive.intro, /Purchase of a larger batch is not available yet/);
+  assert.match(archive.howTo[1].detail, /Four or more on the free tier still pack only the first three/);
+  assert.match(archive.howTo[1].detail, /For an existing archive, drop the ZIP or TAR/);
+  const packLimit = archive.faq.find((entry) => /how many files I can pack/.test(entry.q));
+  assert.match(packLimit?.a ?? "", /first 3 of 5/);
+  assert.match(packLimit?.a ?? "", /not available yet/);
+  assert.match(archive.faq.find((entry) => /Which archives/.test(entry.q))?.a ?? "", /ZIP and uncompressed TAR/);
+  assert.match(archive.faq.find((entry) => /just one file/.test(entry.q))?.a ?? "", /each one can be downloaded on its own/);
+  assert.doesNotMatch(archive.faq.find((entry) => /Which archives/.test(entry.q))?.a ?? "", /first 3/);
+  assert.match(archiveText, /7z and RAR are not supported/);
+  const archiveSource = readFileSync(new URL("../components/tools/archive-tool.tsx", import.meta.url), "utf8");
+  const extractFn = archiveSource.slice(archiveSource.indexOf("const doExtract"), archiveSource.indexOf("return ("));
+  assert.equal(extractFn.includes("decideBatch"), false);
+  assert.match(archiveSource, /Create \$\{fmt\.toUpperCase\(\)\} from the first \$\{decision\.take\} of \$\{src\.length\}/);
+
+  const uuid = getToolContent("uuid-generator");
+  const uuidText = JSON.stringify(uuid);
+  assert.match(uuid.howTo[0].detail, /1 to 50/);
+  assert.match(uuid.howTo[0].detail, /1, 5, 10, 25, and 50/);
+  assert.match(uuid.howTo[0].detail, /Add one more stops at 50/);
+  assert.match(uuid.howTo[0].detail, /crypto\.randomUUID\(\)/);
+  assert.match(uuid.faq[0].a, /crypto\.randomUUID\(\)/);
+  assert.match(uuid.faq[0].a, /not Math\.random/);
+  assert.match(uuid.faq[0].a, /122 bits of randomness/);
+  assert.doesNotMatch(uuidText, /few hundred/);
+  assert.doesNotMatch(uuidText, /getRandomValues/);
+  const uuidSource = readFileSync(new URL("../components/tools/uuid-generator.tsx", import.meta.url), "utf8");
+  assert.match(uuidSource, /crypto\.randomUUID\(\)/);
+  assert.match(uuidSource, /\[1, 5, 10, 25, 50\]/);
+  assert.match(uuidSource, /uuids\.length < 50/);
+  assert.doesNotMatch(uuidSource, /getRandomValues/);
+
+  for (const slug of ["video-frame-capture", "archive-tool", "uuid-generator"] as const) {
+    const content = getToolContent(slug);
+    const schema = toolPageJsonLd({
+      slug,
+      title: slug,
+      category: "Utility",
+      intro: content.intro,
+      howTo: content.howTo,
+      faq: content.faq,
+    });
+    const marked = JSON.stringify(schema);
+    const app = schema["@graph"].find((node) => node["@type"] === "WebApplication");
+    const howto = schema["@graph"].find((node) => node["@type"] === "HowTo");
+    assert.equal(marked.includes("aggregateRating"), false, slug);
+    assert.equal(marked.includes("getRandomValues"), false, slug);
+    assert.equal(marked.includes("few hundred"), false, slug);
+    assert.equal(marked.includes("ask for 1 to 30"), false, slug);
+    if (slug === "video-frame-capture") {
+      assert.match(String(howto.description), /exports the first 8/);
+      assert.match(String(app.description), /purchase is not available yet/);
+      assert.match(marked, /Is there a batch limit/);
+    }
+    if (slug === "archive-tool") {
+      assert.match(String(howto.description), /packs the first 3/);
+      assert.match(String(app.description), /not available yet/);
+      assert.match(marked, /first 3 of 5/);
+      assert.match(marked, /ZIP and uncompressed TAR/);
+    }
+    if (slug === "uuid-generator") {
+      assert.match(marked, /crypto\.randomUUID\(\)/);
+      assert.match(marked, /1 to 50/);
+    }
+    const catalog = visibleTools.find((tool) => tool.slug === slug);
+    if (slug === "video-frame-capture") assert.equal(catalog?.description, "Save still frames from a video as images");
+    if (slug === "archive-tool") assert.equal(catalog?.description, "Create a ZIP or TAR, or extract the files inside");
+    if (slug === "uuid-generator") assert.equal(catalog?.description, "Generate random UUID v4 identifiers");
+  }
+
+  const analytics = readFileSync(new URL("./analytics-config.ts", import.meta.url), "utf8");
+  assert.match(analytics, /const CONFIGURED_ID = "";/);
+  const ads = readFileSync(new URL("./ads-config.ts", import.meta.url), "utf8");
+  assert.match(ads, /home: "",/);
+  assert.match(ads, /tool: "",/);
 });
 
 test("every public English tool can be listed, and merge is not its own URL", () => {

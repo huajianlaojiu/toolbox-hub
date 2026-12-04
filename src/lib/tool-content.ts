@@ -290,13 +290,13 @@ const overrides: Record<string, ToolContent> = {
     intro:
       "The UUID Generator produces version 4 universally unique identifiers using the browser's cryptographically secure random number generator, in the standard 8-4-4-4-12 form, for example 3f2504e0-4f89-41d3-9a0c-0305e82c3301. A version 4 UUID carries 122 random bits, so the chance of a collision across a few billion identifiers is far below the chance of a hardware failure in the same period. The tool generates in batches, so you can fill a fixture file or a seed table in one pass instead of clicking twenty times.",
     howTo: [
-      { step: "Choose how many identifiers you need", detail: "Set the quantity from 1 up to a few hundred. Each one is generated independently from fresh random bytes." },
+      { step: "Choose how many identifiers you need", detail: "Set the quantity from 1 to 50. The menu offers 1, 5, 10, 25, and 50, and Add one more stops at 50. Each identifier is a separate crypto.randomUUID() call." },
       { step: "Pick the format", detail: "Standard lowercase with hyphens is the default. Uppercase and hyphen-free forms are also available for systems that expect them." },
       { step: "Generate", detail: "Every identifier appears at once, one per line, ready to copy as a block." },
       { step: "Copy and paste into your data", detail: "Use the copy button to avoid trailing whitespace, then paste straight into SQL, JSON or a spreadsheet column." },
     ],
     faq: [
-      { q: "Are these identifiers really random?", a: "Yes. They come from crypto.getRandomValues, the platform's cryptographically secure source, not Math.random. The version and variant bits are then set as the specification requires, leaving 122 bits of randomness." },
+      { q: "Are these identifiers really random?", a: "Yes. Each identifier comes from crypto.randomUUID(), which is cryptographically secure, not Math.random. A version 4 UUID from that call has 122 bits of randomness, and the version and variant bits are set as the specification requires." },
       { q: "Should I use version 4 or version 7?", a: "Version 4 if the identifier is only ever looked up by exact match. Version 7 if it is a primary key in a database, because its prefix is a timestamp, so inserts stay near the end of the index instead of scattering across it and fragmenting the B-tree." },
       { q: "Can I generate version 1, 3 or 5 here?", a: "No. Version 1 needs a MAC address and clock state, and versions 3 and 5 are deterministic hashes of a namespace and a name. Those are derived values rather than random ones, so they belong in code, not in a random generator." },
       { q: "Is a UUID safe to expose in a URL?", a: "It is unguessable, which is useful, but unguessable is not the same as authorised. Do not treat an unguessable identifier as an access control check; verify permissions separately." },
@@ -2597,16 +2597,17 @@ const overrides: Record<string, ToolContent> = {
   },
   "video-frame-capture": {
     intro:
-      "Video Frame Capture saves stills from a video the browser can play. Scrub to one moment and grab that frame as JPG or PNG, or ask for 1 to 30 frames spread evenly across the duration and download them as a zip. Use a single frame for a cover image. Use the even spread when you want a contact sheet and do not already know the timestamp.\n\nFrames come from the decoded picture at the video's own resolution. A 1080p file gives a 1080p still. The even spread is not a scene detector: the frames land on the clock, not on the cuts. Video Frame Studio is the separate page for scene changes and subtitle timestamps. The video is read by the player in this tab. It is not uploaded, and no account is required. This page does not download the ffmpeg engine.",
+      "Video Frame Capture saves one JPG or PNG, or an even-spread zip. The batch field accepts 1 to 30, and without Pro the run takes up to 8 evenly spaced frames. Asking for more still exports the first 8. Pro would raise that to 30, and purchase is not available yet. Scrub to one moment for a cover image. Use the even spread when you want a contact sheet and do not already know the timestamp.\n\nFrames come from the decoded picture at the video's own resolution. A 1080p file gives a 1080p still. The even spread is not a scene detector: the frames land on the clock, not on the cuts. Video Frame Studio is the separate page for scene changes and subtitle timestamps. The video is read by the player in this tab. It is not uploaded, and no account is required. This page does not download the ffmpeg engine.",
     howTo: [
       { step: "Add a video", detail: "Drop in a clip. The player and timeline slider appear." },
       { step: "Capture a single frame", detail: "Drag the timestamp slider, choose JPG or PNG, and capture. The frame appears in the grid below." },
-      { step: "Or batch capture", detail: "Enter how many frames (1-30) and capture; they are sampled evenly across the whole duration." },
+      { step: "Or batch capture", detail: "The field accepts 1 to 30. A free run takes up to 8 evenly spaced frames, and asking for more still exports the first 8." },
       { step: "Download", detail: "Save frames individually or download everything as a ZIP." },
     ],
     faq: [
       { q: "What resolution are the frames?", a: "The video's native resolution. A 1080p video yields 1080p frames; the canvas captures the decoded frame at full size." },
       { q: "Why do batch frames land slightly off my expectation?", a: "They are placed at even intervals of the duration, which is ideal for coverage but not for specific moments. Use single-frame mode for precision." },
+      { q: "Is there a batch limit?", a: "The field max is 30. Without Pro the run uses up to 8. Asking for 30 still exports the first 8. Purchase of a larger batch is not available yet." },
       { q: "Can I capture from any video format?", a: "Any format your browser can play: MP4, WebM, MOV and more. If the player shows it, the capture works." },
       { q: "Is the video uploaded?", a: "No. The video element reads the local file directly; frames are drawn on a canvas in your browser." },
     ],
@@ -3024,16 +3025,17 @@ const overrides: Record<string, ToolContent> = {
   },
   "archive-tool": {
     intro:
-      "Create a ZIP or a TAR from files on your computer, or open a ZIP or TAR and download what is inside. The create tab lets you pick the format before you pack the files. The extract tab reads the archive and lists the entries so you can save them.\n\nZIP is handled by JSZip. TAR is read and written in the page. 7z and RAR are not supported, because those formats need a different decoder. Nothing is uploaded: the archive is built or unpacked in the browser.",
+      "Create a ZIP or a TAR from files on your computer, or open a ZIP or TAR and download what is inside. Create accepts up to 50 files. Without Pro the run packs the first 3. Purchase of a larger batch is not available yet. The create tab lets you pick the format before you pack the files. The extract tab reads the archive and lists the entries so you can save them.\n\nZIP is handled by JSZip. TAR is read and written in the page. 7z and RAR are not supported, because those formats need a different decoder. Nothing is uploaded: the archive is built or unpacked in the browser.",
     howTo: [
       { step: "Choose create or extract", detail: "Create packs files you select. Extract opens an archive you already have." },
-      { step: "Add the files", detail: "For a new archive, drop the files and choose ZIP or TAR. For an existing archive, drop the ZIP or TAR." },
+      { step: "Add the files", detail: "For a new archive, drop the files and choose ZIP or TAR. Four or more on the free tier still pack only the first three. For an existing archive, drop the ZIP or TAR." },
       { step: "Run it", detail: "Create downloads the archive. Extract lists the entries inside." },
       { step: "Save what you need", detail: "Download individual extracted files, or the new archive, from the page." },
     ],
     faq: [
       { q: "Which archives open here?", a: "ZIP and uncompressed TAR. 7z and RAR do not. A .tar.gz still has to be gunzipped before this page can read the TAR inside." },
       { q: "Is the archive uploaded?", a: "No. ZIP uses JSZip in this browser. TAR is read and written on the page." },
+      { q: "Is there a limit on how many files I can pack?", a: "Create accepts up to 50 files. Without Pro the run packs the first 3. With ZIP selected, five files make the button read Create ZIP from the first 3 of 5. Purchase of a larger batch is not available yet." },
       { q: "Can I save just one file from a ZIP?", a: "Yes. Extract lists the entries, and each one can be downloaded on its own." },
     ],
     useCases: [
