@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
-import { licenseActivationAvailable } from "@/lib/billing";
+import { licenseActivationAvailable, purchaseAvailable } from "@/lib/billing";
 import { exportJobsJson, getJobsClientSnapshot, getJobsServerSnapshot, subscribeJobs } from "@/lib/job-history";
 import {
   activateLicense,
@@ -124,7 +124,9 @@ export default function PricingAccount() {
           stored. The list below is free to read.
           {isPro
             ? " Downloading the JSON file is available because Pro is on for this browser."
-            : " A downloadable copy is part of Pro."}
+            : purchaseAvailable()
+              ? " A downloadable copy is part of Pro."
+              : ""}
         </p>
         {jobs == null ? (
           <div className="mt-4 min-h-16" />

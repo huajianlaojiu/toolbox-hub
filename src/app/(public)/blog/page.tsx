@@ -3,7 +3,6 @@ import I18nLink from "@/components/i18n-link";
 import { ChevronLeft } from "lucide-react";
 import { isDirectoryPost } from "@/lib/post-index";
 import { posts } from "@/lib/posts";
-import { visibleTools } from "@/lib/tools-data";
 import { I18nText } from "@/components/i18n-text";
 import { PostCard } from "@/components/post-card";
 import { languageAlternates } from "@/lib/alternates";
@@ -29,7 +28,6 @@ function byDate(a: (typeof posts)[number], b: (typeof posts)[number]) {
 }
 
 const articles = posts.filter((post) => !isDirectoryPost(post.slug)).sort(byDate);
-const choosers = posts.filter((post) => isDirectoryPost(post.slug)).sort(byDate);
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -40,7 +38,7 @@ const jsonLd = {
   inLanguage: "en",
   isPartOf: { "@id": WEBSITE_ID },
   publisher: { "@id": ORGANIZATION_ID },
-  blogPost: [...articles, ...choosers].map((p) => ({
+  blogPost: articles.map((p) => ({
     "@type": "BlogPosting",
     headline: p.title,
     description: p.description,
@@ -59,17 +57,17 @@ export default function BlogIndex() {
       />
 
       <I18nLink
-        href="/tools/"
+        href="/"
         className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6"
       >
         <ChevronLeft className="h-4 w-4" />
-        <I18nText id="All Tools" />
+        <I18nText id="Home" />
       </I18nLink>
 
       <header className="mb-10">
         <h1 className="text-3xl font-bold tracking-tight"><I18nText id="Toolbox Hub Blog" /></h1>
         <p className="mt-3 text-muted-foreground leading-7">
-          <I18nText id="The articles below follow one PDF, picture, or video through the pages that can change it, or explain a browser API in detail. A shorter set of notes says which page matches a text, number, or color. English is the version that is maintained." />
+          <I18nText id="The articles below follow one PDF, picture, or video through the pages that can change it, or explain a browser API in detail. English is the version that is maintained." />
         </p>
       </header>
 
@@ -82,23 +80,21 @@ export default function BlogIndex() {
         ))}
       </div>
 
-      <h2 className="mb-6 mt-12 text-lg font-semibold text-foreground">
-        <I18nText id="Which page to open" />
-      </h2>
-      <div className="space-y-6">
-        {choosers.map((post) => (
-          <PostCard key={post.slug} post={post} />
-        ))}
-      </div>
-
       <section className="mt-12 rounded-lg border bg-muted/40 p-6">
-        <h2 className="text-lg font-semibold"><I18nText id="Looking for a specific tool?" /></h2>
+        <h2 className="text-lg font-semibold"><I18nText id="Looking for a tool?" /></h2>
         <p className="mt-2 text-sm text-muted-foreground leading-7">
-          <I18nText id="The blog covers strategy; the tools themselves live in the directory. Use the search box in the header, or" />{" "}
-          <I18nLink href="/tools/" className="text-primary hover:underline">
-            <I18nText id="browse all {count} tools" vars={{ count: String(visibleTools.length) }} />
+          <I18nText id="Start with a PDF, a picture, or a video. Calculators, text tools, and developer utilities stay under More tools." />
+        </p>
+        <p className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+          <I18nLink href="/pdf/" className="font-medium text-primary hover:underline">
+            <I18nText id="PDF tools" />
           </I18nLink>
-          .
+          <I18nLink href="/images/" className="font-medium text-primary hover:underline">
+            <I18nText id="Image tools" />
+          </I18nLink>
+          <I18nLink href="/video/" className="font-medium text-primary hover:underline">
+            <I18nText id="Video tools" />
+          </I18nLink>
         </p>
       </section>
     </div>

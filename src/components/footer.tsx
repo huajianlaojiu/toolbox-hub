@@ -28,7 +28,7 @@ export default function Footer() {
           <a href={lp("/disclaimer/")} className={link}>{t("Disclaimer")}</a>
           <a href="/sitemap.xml" className={link}>{t("Sitemap")}</a>
           <a href="/llms.txt" className={link}>llms.txt</a>
-          <a href={lp("/pricing/")} className={link}>{t(purchaseAvailable() ? "Pro" : "Plans")}</a>
+          {purchaseAvailable() ? <a href={lp("/pricing/")} className={link}>{t("Pro")}</a> : null}
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event("tb-consent-open"))}

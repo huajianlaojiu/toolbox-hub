@@ -9,6 +9,9 @@ import {
   entitlementActive,
   isHttpsUrl,
   parseVerifyResponse,
+  pricingDescription,
+  pricingTitle,
+  purchaseAvailable,
 } from "./billing.ts";
 import { getJobsServerSnapshot } from "./job-history.ts";
 import { pageTitle } from "./site-meta.ts";
@@ -53,6 +56,13 @@ test("entitlement expiry and verify payload", () => {
   assert.equal(entitlementActive({ plan: "free" }, now), false);
   assert.deepEqual(parseVerifyResponse({ active: true, expiresAt: null }), { active: true, expiresAt: null });
   assert.equal(parseVerifyResponse({ valid: true, meta: { customer_email: "a@b.c" } }), null);
+});
+
+test("shelved checkout does not publish a price", () => {
+  assert.equal(purchaseAvailable(), false);
+  assert.equal(pricingTitle(), "Free use on Toolbox Hub");
+  assert.doesNotMatch(pricingTitle(), /\$/);
+  assert.doesNotMatch(pricingDescription(), /\$|coming next|Pro plan/i);
 });
 
 test("a title that already names the brand is not given the site suffix again", () => {

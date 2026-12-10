@@ -1,5 +1,6 @@
 import { decisionPosts } from "./decision-posts";
 import { fileGuidePosts } from "./file-guides";
+import { tools } from "./tools-data";
 
 export interface Block {
   /** 二级标题 */
@@ -26,6 +27,34 @@ export interface Post {
   blocks: Block[];
 }
 
+/**
+ * 「该打开哪一页」的目录文。名单放在这里，是为了让客户端文章组件判断时
+ * 不必再去引入会读文件系统的收录模块。
+ */
+export const DIRECTORY_POST_SLUGS = [
+  "browser-tools-for-developers",
+  "text-tools-for-writers",
+  "calculators-and-converters-guide",
+  "image-and-design-tools",
+  "math-tools-for-real-numbers",
+  "everyday-utility-tools",
+] as const;
+
+const DIRECTORY = new Set<string>(DIRECTORY_POST_SLUGS);
+
+export function isDirectoryPost(slug: string): boolean {
+  return DIRECTORY.has(slug);
+}
+
+const REDIRECT_TARGET = new Map(
+  tools.flatMap((tool) => (tool.redirect ? [[tool.slug, tool.redirect] as const] : [])),
+);
+
+/** 旧地址已经并进现用工具。文章里的内链直接打开那一页，不再经过「已移动」中转。 */
+function toolPath(slug: string): string {
+  return `/tools/${REDIRECT_TARGET.get(slug) ?? slug}/`;
+}
+
 /** 把 [[slug|Title]] 渲染前拆分用 */
 export function parseLinks(text: string): { text: string; href?: string }[] {
   const out: { text: string; href?: string }[] = [];
@@ -34,7 +63,7 @@ export function parseLinks(text: string): { text: string; href?: string }[] {
   let m: RegExpExecArray | null;
   while ((m = re.exec(text))) {
     if (m.index > last) out.push({ text: text.slice(last, m.index) });
-    out.push({ text: m[3], href: m[1] ? `/blog/${m[2]}/` : `/tools/${m[2]}/` });
+    out.push({ text: m[3], href: m[1] ? `/blog/${m[2]}/` : toolPath(m[2]) });
     last = m.index + m[0].length;
   }
   if (last < text.length) out.push({ text: text.slice(last) });

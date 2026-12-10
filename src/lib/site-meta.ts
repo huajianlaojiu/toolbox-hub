@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { PRO_MONTHLY_USD, PRO_YEARLY_USD, purchaseAvailable } from "./billing";
-import { visibleTools } from "./tools-data";
 
 export const SITE_URL = "https://toolbox-hub.io";
 
@@ -137,7 +136,8 @@ export function siteFactRows(): SiteFactRow[] {
     },
     {
       term: "Tools",
-      detail: `${visibleTools.length} free browser tools. PDF, images, and video are the front door. The other tools stay in the directory. A tool that is not listed is not offered.`,
+      detail:
+        "PDF, images, and video are the front door. Calculators, text tools, and developer utilities stay in the directory under More tools. A tool that is not listed is not offered.",
     },
     {
       term: "Files",
@@ -148,7 +148,7 @@ export function siteFactRows(): SiteFactRow[] {
       term: "Price",
       detail: purchaseAvailable()
         ? `A typical job is free. Optional Pro is $${PRO_MONTHLY_USD} per month or $${PRO_YEARLY_USD} per year. Pro does not block that single job.`
-        : `A typical job is free. Pro is described at $${PRO_MONTHLY_USD} per month or $${PRO_YEARLY_USD} per year.`,
+        : "A typical job is free.",
     },
     { term: "Contact", detail: CONTACT_EMAIL },
   ];
@@ -246,7 +246,7 @@ export function siteFaqItems(): SiteFaqItem[] {
       q: "Is Toolbox Hub really free?",
       a: purchaseAvailable()
         ? "A typical single job is free: one file, one conversion, or one calculation, with no account. An optional Pro plan ($6 per month or $48 per year) raises batch limits, lets you download the job list saved in this browser, and removes ads. Pro does not block that single-job path."
-        : "A typical single job is free: one file, one conversion, or one calculation, with no account. An optional Pro plan is described on the pricing page. Pro does not block that single-job path.",
+        : "Yes. A typical single job is free: one file, one conversion, or one calculation, with no account.",
     },
     {
       q: "Is my data uploaded to a server?",
@@ -258,7 +258,7 @@ export function siteFaqItems(): SiteFaqItem[] {
     },
     {
       q: "Which tools are included?",
-      a: `Toolbox Hub currently ships ${visibleTools.length} free tools. The homepage leads with PDF, image, and video tools. The full directory also includes developer utilities, text tools, calculators, converters, and more.`,
+      a: "The homepage leads with PDF, image, and video tools. Calculators, text tools, and developer utilities stay in the directory under More tools.",
     },
     {
       q: "How do I report a bug or suggest a tool?",

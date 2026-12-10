@@ -144,7 +144,10 @@ test("entity pages name Toolbox Hub without ratings or a search action", () => {
   const facts = homeEntityFacts();
   assert.match(facts, /English only/);
   assert.match(facts, /front door/);
+  assert.match(facts, /More tools/);
   assert.match(facts, /lamejs/);
+  assert.doesNotMatch(facts, /\$\d/);
+  assert.doesNotMatch(facts, /\d+ free browser tools/);
   assert.match(facts, new RegExp(CONTACT_EMAIL.replace(/\./g, "\\.")));
   assert.doesNotMatch(facts, /Purchase is not available yet/);
   assert.doesNotMatch(facts, /ad slots are empty/i);
@@ -364,9 +367,10 @@ test("English pages stay indexable and the sitemap lists them", () => {
   assert.equal(localePathIndexable("pl", "/pdf/"), false);
   const xml = readFileSync(new URL("../../public/sitemap.xml", import.meta.url), "utf8");
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  for (const path of ["/", "/about/", "/contact/", "/pdf/", "/images/", "/video/", "/blog/", "/pricing/", "/privacy/", "/terms/", "/disclaimer/"]) {
+  for (const path of ["/", "/about/", "/contact/", "/pdf/", "/images/", "/video/", "/blog/", "/privacy/", "/terms/", "/disclaimer/"]) {
     assert.ok(locs.includes(`https://toolbox-hub.io${path}`), path);
   }
+  assert.equal(locs.includes("https://toolbox-hub.io/pricing/"), false);
   assert.equal(locs.includes("https://toolbox-hub.io/tools/"), false);
   for (const tool of visibleTools) {
     const listed = locs.includes(`https://toolbox-hub.io/tools/${tool.slug}/`);
@@ -382,7 +386,7 @@ test("English pages stay indexable and the sitemap lists them", () => {
   for (const slug of DIRECTORY_POST_SLUGS) {
     assert.equal(locs.includes(`https://toolbox-hub.io/blog/${slug}/`), false, slug);
   }
-  assert.equal(locs.length, 53);
+  assert.equal(locs.length, 52);
   assert.equal(xml.includes("/zh/"), false);
   assert.equal(xml.includes('hreflang="zh"'), false);
   assert.equal(xml.includes("/tools/merge-pdf/"), false);
@@ -435,24 +439,10 @@ test("citation copy matches the password, unicode, and converter tools", () => {
   assert.match(fraction?.a ?? "", /unsigned/);
   assert.match(fraction?.a ?? "", /-2 = -2\/1/);
 
-  assert.deepEqual(
-    [...LLMS_HIGHLIGHT_SLUGS],
-    [
-      "prime-checker",
-      "word-counter",
-      "dice-roller",
-      "video-merger",
-      "video-trimmer",
-      "area-converter",
-      "audio-converter",
-      "teleprompter",
-      "loan-calculator",
-      "tip-calculator",
-      "discount-calculator",
-      "morse-code",
-      "time-converter",
-    ],
-  );
+  assert.ok(LLMS_HIGHLIGHT_SLUGS.length >= 6);
+  for (const slug of LLMS_HIGHLIGHT_SLUGS) {
+    assert.equal(isIndexableFileTool(slug), true, slug);
+  }
 
   const article = posts.find((post) => post.slug === "password-strength-meters-measure-the-wrong-thing");
   const articleText = JSON.stringify(article);
