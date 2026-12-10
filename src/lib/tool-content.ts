@@ -1,3 +1,4 @@
+import { FILE_TOOL_EXAMPLES } from "@/lib/file-tool-examples";
 import { toolAlternatives } from "@/lib/tool-alternatives";
 import { tools } from "@/lib/tools-data";
 
@@ -17,6 +18,11 @@ export interface ToolContent {
   useCases?: string[];
   /** 英文页上的「换一页」。译文整篇替换时不带这个字段，避免中英混排。 */
   instead?: ToolAlternative[];
+  /**
+   * 一个具体例子，只挂在真正处理文件的工具上。
+   * 段落用空行分开。不要写编造的体积或节省百分比。
+   */
+  example?: string;
   introZh?: string;
   howToZh?: { step: string; detail: string }[];
   faqZh?: { q: string; a: string }[];
@@ -2391,7 +2397,7 @@ const overrides: Record<string, ToolContent> = {
   },
   "video-merger": {
     intro:
-      "Video Merger joins two or more clips into one MP4, in the order you set with the up and down arrows. A file is added only when the browser reports it as video, and the list stops at ten. The button stays disabled until there are two clips. With two or three, it reads Merge 2 videos or Merge 3 videos. With four files it reads Merge the first 3 of 4, and with more files the 3 stays while the second number is how many are in the list. A note on the page says the free run uses the first three. A higher batch is described on the pricing page, and purchase is not available yet.\n\nThe join is one re-encode: H.264 video with the veryfast preset, and AAC audio. The download is named merged.mp4. The page does not play that file back. Every clip must have a video stream and an audio stream, because the filter asks for both. A silent clip fails the run. The page does not insert silence, scale a frame, or add a crossfade. Same camera, same frame size, and same frame rate is the reliable case. Different resolutions are a usual reason the alert starts with \"Merge failed.\"\n\nThe clips stay on this device. They are not sent to a Toolbox Hub server. No account is required. The first run downloads the ffmpeg engine from the unpkg CDN, and later runs in the same tab reuse it. Keep the tab open while the encode runs.",
+      "Video Merger joins two or more clips into one MP4, in the order you set with the up and down arrows. A file is added only when the browser reports it as video, and the list stops at ten. The button stays disabled until there are two clips. With two or three, it reads Merge 2 videos or Merge 3 videos. With four files it reads Merge the first 3 of 4, and with more files the 3 stays while the second number is how many are in the list. A note on the page says the free run uses the first three.\n\nThe join is one re-encode: H.264 video with the veryfast preset, and AAC audio. The download is named merged.mp4. The page does not play that file back. Every clip must have a video stream and an audio stream, because the filter asks for both. A silent clip fails the run. The page does not insert silence, scale a frame, or add a crossfade. Same camera, same frame size, and same frame rate is the reliable case. Different resolutions are a usual reason the alert starts with \"Merge failed.\"\n\nThe clips stay on this device. They are not sent to a Toolbox Hub server. No account is required. The first run downloads the ffmpeg engine from the unpkg CDN, and later runs in the same tab reuse it. Keep the tab open while the encode runs.",
     howTo: [
       { step: "Add clips in order", detail: "Select video files. They appear in a numbered list, up to ten. Use the arrows to reorder before merging. A file the browser does not call video is left off the list." },
       { step: "Check the batch and the tracks", detail: "Two or three clips run as selected. Four or more run as the first three on the free tier. Each clip needs a video stream and an audio stream, and matching frame size is the reliable case." },
@@ -2401,7 +2407,7 @@ const overrides: Record<string, ToolContent> = {
     faq: [
       { q: "Are the clips uploaded?", a: "No. ffmpeg runs in this browser. The first run downloads the ffmpeg engine from the unpkg CDN. Later runs in the same tab reuse it. The clips are not sent to a Toolbox Hub server." },
       { q: "Why did my merge fail?", a: "The filter asks every clip for a video stream and an audio stream, and it does not scale the picture. Different resolutions, a silent clip, or a missing audio track fail the run. The alert starts with \"Merge failed.\" Convert the odd clip to a matching MP4 first, or resize it, then merge again." },
-      { q: "Is there a limit on how many clips?", a: "The list accepts up to ten. Without Pro, the run uses the first three. Four files make the button read Merge the first 3 of 4. Purchase of a larger batch is not available yet. Ten is also a practical limit for memory and encoding time. One clip cannot be merged: the button stays disabled until there are two." },
+      { q: "Is there a limit on how many clips?", a: "The list accepts up to ten. Without Pro, the run uses the first three. Four files make the button read Merge the first 3 of 4. Ten is also a practical limit for memory and encoding time. One clip cannot be merged: the button stays disabled until there are two." },
       { q: "How long does it take?", a: "Roughly as long as the kept clips take to re-encode, plus the setup. The page does not show a preview when it finishes. It offers merged.mp4." },
       { q: "Does merging lose quality?", a: "Yes, some. The clips are re-encoded once to H.264 with the veryfast preset, and the audio is AAC. It is one generation of loss, not a lossless join. There is no quality slider. Keep the source clips if you may need to cut again." },
       { q: "Can it add a transition or join a silent clip?", a: "No. There is no crossfade and no title card. A clip with no audio track fails, because the page does not pad silence. Match the frame size before you merge." },
@@ -2597,7 +2603,7 @@ const overrides: Record<string, ToolContent> = {
   },
   "video-frame-capture": {
     intro:
-      "Video Frame Capture saves one JPG or PNG, or an even-spread zip. The batch field accepts 1 to 30, and without Pro the run takes up to 8 evenly spaced frames. Asking for more still exports the first 8. Pro would raise that to 30, and purchase is not available yet. Scrub to one moment for a cover image. Use the even spread when you want a contact sheet and do not already know the timestamp.\n\nFrames come from the decoded picture at the video's own resolution. A 1080p file gives a 1080p still. The even spread is not a scene detector: the frames land on the clock, not on the cuts. Video Frame Studio is the separate page for scene changes and subtitle timestamps. The video is read by the player in this tab. It is not uploaded, and no account is required. This page does not download the ffmpeg engine.",
+      "Video Frame Capture saves one JPG or PNG, or an even-spread zip. The batch field accepts 1 to 30, and without Pro the run takes up to 8 evenly spaced frames. Asking for more still exports the first 8. Scrub to one moment for a cover image. Use the even spread when you want a contact sheet and do not already know the timestamp.\n\nFrames come from the decoded picture at the video's own resolution. A 1080p file gives a 1080p still. The even spread is not a scene detector: the frames land on the clock, not on the cuts. Video Frame Studio is the separate page for scene changes and subtitle timestamps. The video is read by the player in this tab. It is not uploaded, and no account is required. This page does not download the ffmpeg engine.",
     howTo: [
       { step: "Add a video", detail: "Drop in a clip. The player and timeline slider appear." },
       { step: "Capture a single frame", detail: "Drag the timestamp slider, choose JPG or PNG, and capture. The frame appears in the grid below." },
@@ -2607,7 +2613,7 @@ const overrides: Record<string, ToolContent> = {
     faq: [
       { q: "What resolution are the frames?", a: "The video's native resolution. A 1080p video yields 1080p frames; the canvas captures the decoded frame at full size." },
       { q: "Why do batch frames land slightly off my expectation?", a: "They are placed at even intervals of the duration, which is ideal for coverage but not for specific moments. Use single-frame mode for precision." },
-      { q: "Is there a batch limit?", a: "The field max is 30. Without Pro the run uses up to 8. Asking for 30 still exports the first 8. Purchase of a larger batch is not available yet." },
+      { q: "Is there a batch limit?", a: "The field max is 30. Without Pro the run uses up to 8. Asking for 30 still exports the first 8." },
       { q: "Can I capture from any video format?", a: "Any format your browser can play: MP4, WebM, MOV and more. If the player shows it, the capture works." },
       { q: "Is the video uploaded?", a: "No. The video element reads the local file directly; frames are drawn on a canvas in your browser." },
     ],
@@ -2874,7 +2880,7 @@ const overrides: Record<string, ToolContent> = {
   },
   "pdf-toolkit": {
     intro:
-      "This page is five PDF jobs, each on its own tab, because they start from different files and finish as different downloads. Merge joins PDFs in the order you select them. Split keeps a page range, or writes every page as its own PDF inside a zip. Images to PDF stacks JPG or PNG files into one document. PDF to images renders every page as a PNG in a zip. PDF to text reads the text layer and leaves the words on the page as well as in a .txt file.\n\nUse the tab that matches the file you have. A report that is already a PDF does not need Images to PDF. A scan with no text layer will not yield words from PDF to text. There is no PDF-to-Word conversion here, and this page does not unlock a password or rewrite sentences inside a page. The files stay in this browser. No account is required. If you select more than three PDFs, or more than three images, the button uses the first three. A higher batch is described on the pricing page, and purchase is not available yet.",
+      "This page is five PDF jobs, each on its own tab, because they start from different files and finish as different downloads. Merge joins PDFs in the order you select them. Split keeps a page range, or writes every page as its own PDF inside a zip. Images to PDF stacks JPG or PNG files into one document. PDF to images renders every page as a PNG in a zip. PDF to text reads the text layer and leaves the words on the page as well as in a .txt file.\n\nUse the tab that matches the file you have. A report that is already a PDF does not need Images to PDF. A scan with no text layer will not yield words from PDF to text. There is no PDF-to-Word conversion here, and this page does not unlock a password or rewrite sentences inside a page. The files stay in this browser. No account is required. If you select more than three PDFs, or more than three images, the button uses the first three.",
     howTo: [
       { step: "Open the tab for that job", detail: "Merge, Split, Images to PDF, PDF to Images, or PDF to Text. A link ending in #split opens Split directly." },
       { step: "Add the files in the order you want", detail: "Merge needs at least two PDFs. Images to PDF takes JPG or PNG. The other tabs take one PDF." },
@@ -2885,7 +2891,7 @@ const overrides: Record<string, ToolContent> = {
       { q: "Does merge follow the order I selected?", a: "Yes. Pages are copied in that file order. Arrange the selection before you run it. The page does not offer a drag-and-drop reorder; Organize PDF is the page for moving pages inside one file." },
       { q: "Why did PDF to text come back empty?", a: "It reads the text layer. A scan, or a page made only of pictures, has no characters to extract. This tab does not recognize text from the image. Export a page as PNG and use Image to Text if you need OCR." },
       { q: "Can I add a WebP or a GIF to Images to PDF?", a: "No. The PDF embeds PNG and JPG. Other image types are not written into the file." },
-      { q: "What happens if I select ten files?", a: "The button uses the first three. That is the current batch. A larger batch cannot be purchased yet." },
+      { q: "What happens if I select ten files?", a: "The button uses the first three." },
       { q: "Is the PDF uploaded?", a: "No. Merging, splitting, and building a PDF from images use pdf-lib in this browser. Rendering pages and reading text use PDF.js, also in this browser." },
     ],
     useCases: [
@@ -3025,7 +3031,7 @@ const overrides: Record<string, ToolContent> = {
   },
   "archive-tool": {
     intro:
-      "Create a ZIP or a TAR from files on your computer, or open a ZIP or TAR and download what is inside. Create accepts up to 50 files. Without Pro the run packs the first 3. Purchase of a larger batch is not available yet. The create tab lets you pick the format before you pack the files. The extract tab reads the archive and lists the entries so you can save them.\n\nZIP is handled by JSZip. TAR is read and written in the page. 7z and RAR are not supported, because those formats need a different decoder. Nothing is uploaded: the archive is built or unpacked in the browser.",
+      "Create a ZIP or a TAR from files on your computer, or open a ZIP or TAR and download what is inside. Create accepts up to 50 files. Without Pro the run packs the first 3. The create tab lets you pick the format before you pack the files. The extract tab reads the archive and lists the entries so you can save them.\n\nZIP is handled by JSZip. TAR is read and written in the page. 7z and RAR are not supported, because those formats need a different decoder. Nothing is uploaded: the archive is built or unpacked in the browser.",
     howTo: [
       { step: "Choose create or extract", detail: "Create packs files you select. Extract opens an archive you already have." },
       { step: "Add the files", detail: "For a new archive, drop the files and choose ZIP or TAR. Four or more on the free tier still pack only the first three. For an existing archive, drop the ZIP or TAR." },
@@ -3035,7 +3041,7 @@ const overrides: Record<string, ToolContent> = {
     faq: [
       { q: "Which archives open here?", a: "ZIP and uncompressed TAR. 7z and RAR do not. A .tar.gz still has to be gunzipped before this page can read the TAR inside." },
       { q: "Is the archive uploaded?", a: "No. ZIP uses JSZip in this browser. TAR is read and written on the page." },
-      { q: "Is there a limit on how many files I can pack?", a: "Create accepts up to 50 files. Without Pro the run packs the first 3. With ZIP selected, five files make the button read Create ZIP from the first 3 of 5. Purchase of a larger batch is not available yet." },
+      { q: "Is there a limit on how many files I can pack?", a: "Create accepts up to 50 files. Without Pro the run packs the first 3. With ZIP selected, five files make the button read Create ZIP from the first 3 of 5." },
       { q: "Can I save just one file from a ZIP?", a: "Yes. Extract lists the entries, and each one can be downloaded on its own." },
     ],
     useCases: [
@@ -3149,8 +3155,10 @@ const overrides: Record<string, ToolContent> = {
 
 export function getToolContent(slug: string): ToolContent {
   const base = overrides[slug] ?? generic();
+  const example = FILE_TOOL_EXAMPLES[slug];
+  const withExample = example ? { ...base, example } : base;
   const instead = toolAlternatives[slug];
-  return instead ? { ...base, instead } : base;
+  return instead ? { ...withExample, instead } : withExample;
 }
 
 /** 供构建期翻译脚本读取英文源（generic 模板 + 自定义覆盖 + 工具列表） */

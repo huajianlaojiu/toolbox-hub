@@ -41,7 +41,7 @@ export const fileGuidePosts: Post[] = [
       { h: "When the pictures are not in a PDF yet" },
       {
         p:
-          "Camera photos that you plan to staple into one document should be shrunk before they become pages. [[image-compressor|Compress Image]] shows the original size next to the new size. JPEG and WebP have a quality control. Keeping PNG is lossless and often barely shrinks. Then [[pdf-toolkit|Images to PDF]] stacks JPG or PNG files into one document, and you can cap the width so a camera photo does not land at full sensor size. If you select more than three images, the button uses the first three. A higher batch is described on the pricing page, and purchase is not available yet.",
+          "Camera photos that you plan to staple into one document should be shrunk before they become pages. [[image-compressor|Compress Image]] shows the original size next to the new size. JPEG and WebP have a quality control. Keeping PNG is lossless and often barely shrinks. Then [[pdf-toolkit|Images to PDF]] stacks JPG or PNG files into one document, and you can cap the width so a camera photo does not land at full sensor size. If you select more than three images, the button uses the first three.",
       },
       { h: "When the file is long, not heavy" },
       {
@@ -227,7 +227,7 @@ export const fileGuidePosts: Post[] = [
       { h: "Joining clips" },
       {
         p:
-          "[[video-merger|Video Merger]] joins clips in the order you set and re-encodes once to H.264. You can add up to ten. If you add more than three, the free run uses the first three. A higher batch is described on the pricing page, and purchase is not available yet. Mixed resolutions, codecs, or a clip with no audio track are the usual reasons a merge fails. Same camera, same frame size, and same frame rate is the reliable case. Resize the odd clip first.",
+          "[[video-merger|Video Merger]] joins clips in the order you set and re-encodes once to H.264. You can add up to ten. If you add more than three, the free run uses the first three. Mixed resolutions, codecs, or a clip with no audio track are the usual reasons a merge fails. Same camera, same frame size, and same frame rate is the reliable case. Resize the odd clip first.",
       },
       { h: "Captions in the picture, or in a file" },
       {

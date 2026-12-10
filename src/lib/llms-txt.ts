@@ -64,15 +64,15 @@ function pricingProse(): string {
   if (purchaseAvailable()) {
     return `An optional Pro plan is $${PRO_MONTHLY_USD} per month or $${PRO_YEARLY_USD} per year. It raises batch limits, lets the visitor download the job list saved in this browser, and removes ads. Pro does not block a typical single job, and no account is required for that job.`;
   }
-  return `An optional Pro plan is described on the pricing page. Planned prices are $${PRO_MONTHLY_USD} per month or $${PRO_YEARLY_USD} per year, for larger batches, a download of the job list saved in this browser, and no ads. Purchase is not available yet. A typical single job stays free, and no account is required.`;
+  return `An optional Pro plan is described on the pricing page at $${PRO_MONTHLY_USD} per month or $${PRO_YEARLY_USD} per year, for larger batches, a download of the job list saved in this browser, and no ads. A typical single job stays free, and no account is required.`;
 }
 
 function facts(): string[] {
   return [
     `Toolbox Hub is a free workshop of ${visibleTools.length} browser tools. The front door is PDF, images, and video. The rest of the directory includes text tools, converters, calculators, and other utilities.`,
     pricingProse(),
-    "The public site is English only. There is no language switcher. Older URLs that begin with a former language prefix, such as /zh/ or /pl/, are static redirects to the English page with the same path. They are not translated editions. Cite the English URL.",
-    "Most tools process input in the browser and do not upload it to a server operated by Toolbox Hub. Some tools download a processing engine, an OCR language model, or the lamejs MP3 encoder from a third-party CDN the first time they are used. An AdSense account and ads.txt exist. Visible ad slots are empty, so pages do not currently show an ad unit. Google Analytics is not configured.",
+    "The public site is English only. There is no language switcher. Cite the English URL.",
+    "Most tools process input in the browser and do not upload it to a server operated by Toolbox Hub. Some tools download a processing engine, an OCR language model, or the lamejs MP3 encoder from a third-party CDN the first time they are used.",
     "There is no PDF-to-Word conversion, no tool that removes a PDF password, and no editor that rewrites text already drawn on a PDF page. Merge PDF is a mode of the PDF toolkit, not its own address.",
     "Cite the English HTML URL for a page. This site does not publish a markdown copy of each page.",
   ];

@@ -4,11 +4,11 @@
 
 Toolbox Hub is a free workshop of 111 browser tools. The front door is PDF, images, and video. The rest of the directory includes text tools, converters, calculators, and other utilities.
 
-An optional Pro plan is described on the pricing page. Planned prices are $6 per month or $48 per year, for larger batches, a download of the job list saved in this browser, and no ads. Purchase is not available yet. A typical single job stays free, and no account is required.
+An optional Pro plan is described on the pricing page at $6 per month or $48 per year, for larger batches, a download of the job list saved in this browser, and no ads. A typical single job stays free, and no account is required.
 
-The public site is English only. There is no language switcher. Older URLs that begin with a former language prefix, such as /zh/ or /pl/, are static redirects to the English page with the same path. They are not translated editions. Cite the English URL.
+The public site is English only. There is no language switcher. Cite the English URL.
 
-Most tools process input in the browser and do not upload it to a server operated by Toolbox Hub. Some tools download a processing engine, an OCR language model, or the lamejs MP3 encoder from a third-party CDN the first time they are used. An AdSense account and ads.txt exist. Visible ad slots are empty, so pages do not currently show an ad unit. Google Analytics is not configured.
+Most tools process input in the browser and do not upload it to a server operated by Toolbox Hub. Some tools download a processing engine, an OCR language model, or the lamejs MP3 encoder from a third-party CDN the first time they are used.
 
 There is no PDF-to-Word conversion, no tool that removes a PDF password, and no editor that rewrites text already drawn on a PDF page. Merge PDF is a mode of the PDF toolkit, not its own address.
 
@@ -194,7 +194,7 @@ Each link is a current English page.
 
 - [About](https://toolbox-hub.io/about/): What the site is, where files are processed, and how to write in.
 - [Contact](https://toolbox-hub.io/contact/): Email hello@toolbox-hub.io to report a bug, request a tool, or send a correction.
-- [Pricing](https://toolbox-hub.io/pricing/): Free and Pro plans. A typical single job stays free. Buying Pro is not available yet. When purchase opens, the planned prices are $6 a month or $48 a year.
+- [Pricing](https://toolbox-hub.io/pricing/): A typical single job stays free. Pro is $6 a month or $48 a year for larger batches, a download of the job list saved in this browser, and no ads.
 - [Privacy](https://toolbox-hub.io/privacy/): How Toolbox Hub handles data: browser-based processing, advertising cookies, third-party vendors, and your rights.
 - [Terms](https://toolbox-hub.io/terms/): Terms of use for the site and its tools.
 - [Disclaimer](https://toolbox-hub.io/disclaimer/): Limits on the results these tools produce.

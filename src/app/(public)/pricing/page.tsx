@@ -63,10 +63,6 @@ const faqs = ready
         q: "Where do my files go?",
         a: "They stay in this browser. The job list stores a one-line summary, not the file.",
       },
-      {
-        q: "Can I buy Pro today?",
-        a: "No. The plans are listed so you can see what Pro will include. Purchase is not available yet. Nothing on this page charges a card, and a license cannot be activated.",
-      },
     ];
 
 function priceJsonLd() {
@@ -123,7 +119,7 @@ export default function PricingPage() {
         {ready ? (
           <I18nText id="Keep using every tool for a typical single job. Pro is there when you want a larger batch, a file of the job list this browser already keeps, and no ads. Prices are in US dollars." />
         ) : (
-          <I18nText id={"These are the free and Pro plans. A typical single job stays free. Purchase is not available yet, so this page cannot take a payment or turn Pro\u00A0on. Prices are in US dollars and show what Pro will cost when purchase opens."} />
+          <I18nText id="A typical single job stays free. Pro covers a larger batch, a file of the job list this browser already keeps, and no ads. Prices are in US dollars." />
         )}
       </p>
 
@@ -147,7 +143,7 @@ export default function PricingPage() {
               <I18nText id="The latest 20 job summaries, readable on this page." />
             </li>
             <li>
-              <I18nText id="Ads can show once an ad slot is configured." />
+              <I18nText id="A single job stays on the free plan." />
             </li>
           </ul>
         </section>
@@ -203,11 +199,6 @@ export default function PricingPage() {
                 <I18nText id="Continue to yearly checkout" />
               </a>
             ) : null}
-            {!ready && (
-              <p className="text-sm font-medium leading-6 text-foreground">
-                <I18nText id="Purchase is not available yet." />
-              </p>
-            )}
           </div>
         </section>
       </div>
@@ -222,7 +213,7 @@ export default function PricingPage() {
           </p>
         ) : (
           <p>
-            <I18nText id="There is nothing to pay and nothing to cancel. The free tools keep working." />
+            <I18nText id="A single job stays free. Card numbers are not entered on this page." />
           </p>
         )}
       </div>

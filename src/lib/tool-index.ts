@@ -1,0 +1,38 @@
+import { localePathIndexable } from "./locale-index";
+import { getTool, visibleTools } from "./tools-data";
+
+/**
+ * 这些 slug 挂在 Video 分类下，但不处理 PDF、图片、视频或音频文件。
+ * 脚本工坊只填模板，提词器滚动文字，字幕编辑器改的是字幕文本。
+ */
+const NOT_A_MEDIA_FILE = new Set(["viral-video-studio", "teleprompter", "subtitle-editor"]);
+
+/**
+ * Favicon 归在 Design，但它接收一张图片并裁成图标，按图片文件工具保留收录。
+ * ZIP/TAR、表格、计算器和其他文本工具不在此列。
+ */
+const EXTRA_MEDIA_FILE = new Set(["favicon-generator"]);
+
+const MEDIA_FILE_CATEGORIES = new Set(["Document", "Image", "Video", "Audio"]);
+
+/** 英文工具页是否可以作为可索引内容。路由仍在，只是不再进 sitemap / 索引。 */
+export function isIndexableFileTool(slug: string): boolean {
+  if (EXTRA_MEDIA_FILE.has(slug)) return true;
+  const tool = getTool(slug);
+  if (!tool || tool.redirect) return false;
+  if (NOT_A_MEDIA_FILE.has(slug)) return false;
+  return MEDIA_FILE_CATEGORIES.has(tool.category);
+}
+
+/** 语言门禁加上文件工具门禁。通用工具的英文页也是 noindex, follow。 */
+export function toolPageIndexable(lang: string, path: string, slug: string): boolean {
+  return localePathIndexable(lang, path) && isIndexableFileTool(slug);
+}
+
+export function indexableFileTools() {
+  return visibleTools.filter((tool) => isIndexableFileTool(tool.slug));
+}
+
+export function noindexUtilityTools() {
+  return visibleTools.filter((tool) => !isIndexableFileTool(tool.slug));
+}

@@ -26,7 +26,7 @@ export default function PrivacyPage() {
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="1. The short version" /></h2>
         <p>
-          <I18nText id="Most tools process your input inside your browser and do not upload it to a server. The Site can still load third-party resources: an advertising script only after you consent, JavaScript engines and language models from a CDN for some tools, and a small number of embedded third-party applications that make their own network requests. Visible ad slots are currently empty, and Google Analytics is not configured. These points are described in sections 4 and 5 below." />
+          <I18nText id="Most tools process your input inside your browser and do not upload it to a server. The Site can still load third-party resources: an advertising script only after you consent, JavaScript engines and language models from a CDN for some tools, and a small number of embedded third-party applications that make their own network requests. These points are described in sections 4 and 5 below." />
         </p>
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="2. Information you provide" /></h2>
@@ -41,7 +41,7 @@ export default function PrivacyPage() {
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="4. Advertising and cookies" /></h2>
         <p>
-          <I18nText id="A Google AdSense account is connected to this Site, and ads.txt is published for the domain. The visible ad slots are empty, so the pages do not currently show an ad unit. If you accept advertising cookies, the Site may request the AdSense script. When that script runs, Google and its partners may use cookies to serve and measure ads." />
+          <I18nText id="If you accept advertising cookies, the Site may request the Google AdSense script. ads.txt is published for this domain. When that script runs, Google and its partners may use cookies to serve and measure ads." />
         </p>
         <ul className="list-disc pl-5 space-y-2">
           <li>
@@ -90,10 +90,10 @@ export default function PrivacyPage() {
 
         <h3 className="mt-4 text-base font-semibold text-foreground"><I18nText id="Third-party services and external requests" /></h3>
         <p className="mt-2">
-          <I18nText id="To be precise about what this Site loads: the AdSense script is requested only after you accept advertising cookies, and the visible ad slots are empty so that request does not place an ad unit on the page; some tools download processing engines and language models (FFmpeg WebAssembly, Tesseract.js, JSZip, lamejs) from the unpkg CDN on first use; and a small number of embedded third-party applications run in an iframe and may contact their own APIs and services. Those third parties have their own privacy policies. Fonts are self-hosted from this domain." />
+          <I18nText id="To be precise about what this Site loads: the AdSense script is requested only after you accept advertising cookies; some tools download processing engines and language models (FFmpeg WebAssembly, Tesseract.js, JSZip, lamejs) from the unpkg CDN on first use; and a small number of embedded third-party applications run in an iframe and may contact their own APIs and services. Those third parties have their own privacy policies. Fonts are self-hosted from this domain." />
         </p>
         <p className="mt-2">
-          <I18nText id="The Site is hosted on GitHub Pages. Standard access logs (IP address, browser type, referring page and request time) are collected by the hosting provider under its own policy; we do not have access to a user-level analytics dataset from those logs. Google Analytics is not configured, so this Site does not receive a GA4 dataset." />
+          <I18nText id="The Site is hosted on GitHub Pages. Standard access logs (IP address, browser type, referring page and request time) are collected by the hosting provider under its own policy; we do not have access to a user-level analytics dataset from those logs. The Site does not load Google Analytics." />
         </p>
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="5. Analytics and server logs" /></h2>
@@ -101,7 +101,7 @@ export default function PrivacyPage() {
           <I18nText id="Like almost every website, the hosting provider records standard access logs such as IP address, browser type, referring page, and the time of the request. These logs are used to keep the Site available, to diagnose errors, and to detect abuse. They are not used to build a profile of you." />
         </p>
         <p>
-          <I18nText id="Google Analytics is not configured. The measurement ID is empty, so the GA4 script is not loaded, whether or not you allow analytics cookies. The consent control remains on the page so the choice is explicit if measurement is turned on later. It would not receive the text or files you enter into a tool." />
+          <I18nText id="The Site does not load Google Analytics. It does not send the text or files you enter into a tool to an analytics service." />
         </p>
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="6. Local storage and cookies" /></h2>

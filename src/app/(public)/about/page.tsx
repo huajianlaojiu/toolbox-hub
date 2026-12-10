@@ -67,7 +67,7 @@ export default function AboutPage() {
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="How the site is funded" /></h2>
         <p>
-          <I18nText id="A Google AdSense account is connected, and ads.txt is published for toolbox-hub.io. The visible ad slots are empty, so the pages do not currently show an ad unit. Google Analytics is not configured, so no measurement tag is loaded. Pro is described on the pricing page. Purchase is not available yet, and a single job is not behind a paywall." />
+          <I18nText id="A single job is free and does not require an account. Pro is described on the pricing page. It does not sit in front of that single job." />
         </p>
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="How the pages are written" /></h2>
@@ -77,7 +77,7 @@ export default function AboutPage() {
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="Which version is maintained" /></h2>
         <p>
-          <I18nText id="The public site is English only. A limit on these pages is a limit in the code. There is no language switcher. Older addresses that begin with a former language prefix, such as /zh/ or /pl/, are static redirects to the English page with the same path. They are not translated editions." />
+          <I18nText id="The public site is English only. A limit on these pages is a limit in the code. There is no language switcher." />
         </p>
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="How the directory is organized" /></h2>

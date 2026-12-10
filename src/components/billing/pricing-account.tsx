@@ -15,7 +15,7 @@ import {
 
 function message(result: ActivateResult): string {
   if (result.ok) return "Pro is active on this browser.";
-  if (result.reason === "not_configured") return "License activation is not available yet.";
+  if (result.reason === "not_configured") return "That key could not be checked from this page.";
   if (result.reason === "invalid") return "Enter the license key from the receipt email. It should be at least 8 characters.";
   if (result.reason === "network") return "The verify endpoint did not respond. Your files were not sent. Try again when you are online.";
   return "That key was not accepted. Check the receipt email, or use the free tools in the meantime.";
@@ -124,7 +124,7 @@ export default function PricingAccount() {
           stored. The list below is free to read.
           {isPro
             ? " Downloading the JSON file is available because Pro is on for this browser."
-            : " A downloadable copy is part of Pro. Purchase is not available yet, so there is no download button."}
+            : " A downloadable copy is part of Pro."}
         </p>
         {jobs == null ? (
           <div className="mt-4 min-h-16" />

@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { purchaseAvailable } from "./billing.ts";
 import { PDF_MODE_IDS } from "./pdf-modes.ts";
 import { LLMS_HIGHLIGHT_SLUGS, renderLlmsFullTxt, renderLlmsTxt } from "./llms-txt.ts";
 import { tools, visibleTools } from "./tools-data.ts";
@@ -20,7 +19,9 @@ test("llms.txt leads with the file front door and lists real English tools", () 
   assert.match(llms, /No sign-up is required/);
   assert.match(llms, /The public site is English only/);
   assert.match(llms, /no language switcher/);
-  assert.match(llms, /static redirects/);
+  assert.doesNotMatch(llms, /static redirects/);
+  assert.doesNotMatch(llms, /ad slots are empty/i);
+  assert.doesNotMatch(llms, /Purchase is not available yet/);
   assert.match(llms, /no PDF-to-Word conversion/);
   assert.match(llms, /not its own address/);
   assert.match(llms, /does not publish a markdown copy/);
@@ -46,11 +47,7 @@ test("llms.txt leads with the file front door and lists real English tools", () 
   assert.doesNotMatch(llms, /WebAssembly/);
   assert.doesNotMatch(llms, /machine-assisted/);
   assert.doesNotMatch(llms, /other languages/i);
-  if (purchaseAvailable()) {
-    assert.doesNotMatch(llms, /Purchase is not available yet/);
-  } else {
-    assert.match(llms, /Purchase is not available yet/);
-  }
+  assert.doesNotMatch(llms, /Purchase is not available yet/);
   assert.match(llms, /https:\/\/toolbox-hub\.io\/about\//);
   assert.match(llms, /https:\/\/toolbox-hub\.io\/contact\//);
   assert.match(llms, /hello@toolbox-hub\.io/);
