@@ -10,12 +10,12 @@ import {
   homeLabel,
   IMAGE_DECISIONS,
   imageTools,
+  indexableVideoTools,
   orderedPdfListings,
   PDF_DECISIONS,
   tileDescription,
   tileLabel,
   VIDEO_DECISIONS,
-  videoTools,
   type FileDecision,
   type HomeTone,
 } from "@/lib/file-catalog";
@@ -86,9 +86,9 @@ const COPY: Record<
     title: "Video tools",
     countLine: "{count} tools. Trim, compress, or add subtitles in the browser.",
     lead: [
-      "Toolbox Hub's video tools are this English page. A video tool that is not listed below is not offered.",
-      "These pages trim, join, resize, crop, convert, compress, or caption a video in your browser. Most of that work stays on this device and is not uploaded to Toolbox Hub. No account is required. The first job that uses ffmpeg downloads that engine from a third-party CDN, and later jobs reuse the download. OpenReel, Video Frame Studio, and the script workshop are embedded third-party applications and may contact their own services. A long video, or a phone with little free memory, can be slow or fail.",
-      "The tiles are the video inventory that exists today. There is no downloader for YouTube, TikTok, or any other site. Frame capture and the frame studio save stills from a file you already have. The script workshop writes a template, not a finished video.",
+      "Toolbox Hub's video file tools are this English page. They trim, join, resize, crop, convert, compress, or caption a file you already have, or save stills and a soundtrack from it.",
+      "The work stays on this device and is not uploaded to Toolbox Hub. No account is required. The first job that uses ffmpeg downloads that engine from a third-party CDN, and later jobs reuse the download. Frame capture uses the browser's player and does not download that engine. A long video, or a phone with little free memory, can be slow or fail.",
+      "The tiles are these video file tools. There is no downloader for YouTube, TikTok, or any other site. Frame capture saves stills from a file you already have. Those stills land on the clock, not on the cuts.",
     ],
     sections: [
       {
@@ -96,14 +96,14 @@ const COPY: Record<
         paragraphs: [
           "Video Merger joins two to ten clips into one MP4 and re-encodes them. If you add more than three, the free run uses the first three. Clips that share a resolution and frame rate are the reliable case. Video Trimmer keeps the span between two times and copies the streams instead of re-encoding, so the cut lands on a keyframe and can be a fraction of a second off the slider. Video Converter writes MP4, WebM, MOV, MKV, or AVI. MP4, MOV, and WebM are re-encoded. MKV and AVI copy the video stream when they can.",
           "Video Compressor offers a quality slider, a bitrate, or a target file size, and the download is an MP4. Smaller usually means softer. Resize Video uses 1080p, 720p, 480p, 360p, or a size you type. A larger frame does not recover detail, and the encoder needs even width and height. Crop Video keeps the rectangle on the muted preview — 16:9, 9:16, 1:1, 4:5, or a custom box — and the MP4 still includes the soundtrack when the file has one.",
-          "Video to GIF builds a palette from the clip you chose. Clips longer than 30 seconds are refused because GIF files grow quickly. Video to Audio saves the soundtrack as MP3, AAC, WAV, OGG, Opus, or FLAC, with an optional start and length. Frame Capture grabs stills the browser can play. Video Frame Studio adds scene stills, a contact sheet, and frames at subtitle timestamps. Flip, rotate, and reverse run in one encode. Speed runs from 0.25× to 4× and retimes the audio without shifting its pitch; it only stretches frames that already exist.",
-          "Subtitle Editor changes an SRT, VTT, ASS, SSA, or SBV file. It does not burn words into the picture. Add Subtitles does that and downloads an MP4. The burned-in font is Noto Sans Regular: Latin, common accented European letters, Greek, and Cyrillic. Chinese, Japanese, Korean, Arabic, Hebrew, Thai, and emoji are not in that font, even if the preview shows them from a font on your device. The teleprompter scrolls a script on this device. The script workshop fills a hook, a shot list, and caption lines from templates. It does not call a model, and the 9:16 frame is a reading preview, not an exported video. OpenReel is a timeline editor in the browser. It is a larger app than the single-purpose tools, and it relies on WebCodecs, so a current Chromium browser is the comfortable case.",
+          "Video to GIF builds a palette from the clip you chose. Clips longer than 30 seconds are refused because GIF files grow quickly. Video to Audio saves the soundtrack as MP3, AAC, WAV, OGG, Opus, or FLAC, with an optional start and length. Frame Capture grabs stills the browser can play, at the video's own resolution. Flip, rotate, and reverse run in one encode. Speed runs from 0.25× to 4× and retimes the audio without shifting its pitch; it only stretches frames that already exist.",
+          "Add Subtitles burns captions into the picture and downloads an MP4. It does not return a separate subtitle file. The burned-in font is Noto Sans Regular: Latin, common accented European letters, Greek, and Cyrillic. Chinese, Japanese, Korean, Arabic, Hebrew, Thai, and emoji are not in that font, even if the preview shows them from a font on your device.",
         ],
       },
       {
         title: "Where the video goes",
         paragraphs: [
-          "ffmpeg, when a tool needs it, runs in this tab. The engine download is the network request. The video you selected is not sent to a Toolbox Hub server. Keep the tab open until the result appears. Re-encoding always spends some quality; a trim that copies streams does not, but it also cannot cut on an arbitrary frame. OpenReel, Video Frame Studio, and the script workshop run in an iframe and may contact their own services.",
+          "ffmpeg, when a tool needs it, runs in this tab. The engine download is the network request. The video you selected is not sent to a Toolbox Hub server. Keep the tab open until the result appears. Re-encoding always spends some quality; a trim that copies streams does not, but it also cannot cut on an arbitrary frame.",
         ],
       },
     ],
@@ -133,7 +133,7 @@ function toolIcon(tool: ToolMeta) {
 export default function FileCategoryPage({ category }: { category: FileCategory }) {
   const copy = COPY[category];
   const pdf = category === "pdf" ? orderedPdfListings() : [];
-  const tools = category === "images" ? imageTools() : category === "video" ? videoTools() : [];
+  const tools = category === "images" ? imageTools() : category === "video" ? indexableVideoTools() : [];
   const count = category === "pdf" ? pdf.length : tools.length;
   const listings = categoryListingItems(category);
   const jsonLd = collectionPageJsonLd({

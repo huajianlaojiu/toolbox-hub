@@ -64,9 +64,9 @@ export default function AboutPage() {
           <I18nText id="The pages describe the job they actually run. There is no PDF-to-Word conversion, no tool that removes a PDF password, and no editor for rewriting the text already on a PDF page. PNG compression often saves little or nothing. GIF animation is not kept. Making a picture or a video larger does not add real detail. Protect PDF is standard 128-bit RC4 protection and stores only the first 32 characters of the password. Add Subtitles draws with Noto Sans Regular, which does not cover Chinese, Japanese, Korean, Arabic, Hebrew, Thai, or emoji. A long video can run out of memory on a phone." />
         </p>
 
-        <h2 className="text-xl font-semibold text-foreground"><I18nText id="How the site is funded" /></h2>
+        <h2 className="text-xl font-semibold text-foreground"><I18nText id="What a job costs" /></h2>
         <p>
-          <I18nText id="The tools are free to use, and a single job does not require an account. The site may show third-party advertising." />
+          <I18nText id="The tools are free to use, and a single job does not require an account." />
         </p>
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="How the pages are written" /></h2>

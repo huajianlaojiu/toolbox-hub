@@ -63,7 +63,7 @@ export default function TermsPage() {
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="6. Advertising" /></h2>
         <p>
-          <I18nText id="The Site displays third-party advertising. We do not endorse advertised products or services and are not responsible for the content of third-party sites, their privacy practices, or the goods and services they offer." />
+          <I18nText id="The Site does not display third-party advertising. The privacy policy describes the scripts that can load after you consent." />
         </p>
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="7. Intellectual property" /></h2>

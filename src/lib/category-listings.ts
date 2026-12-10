@@ -1,10 +1,10 @@
 import {
   homeLabel,
   imageTools,
+  indexableVideoTools,
   orderedPdfListings,
   tileDescription,
   tileLabel,
-  videoTools,
 } from "./file-catalog";
 import { SITE_URL } from "./site-meta";
 
@@ -23,7 +23,7 @@ export function categoryListingItems(category: "pdf" | "images" | "video"): Cate
       url: `${SITE_URL}${action.href}${action.hash ? `#${action.hash}` : ""}`,
     }));
   }
-  const group = category === "images" ? imageTools() : videoTools();
+  const group = category === "images" ? imageTools() : indexableVideoTools();
   return group.map((tool) => ({
     name: tileLabel(tool.slug, homeLabel(tool.slug, tool.title)),
     description: tileDescription(tool.slug, tool.description),

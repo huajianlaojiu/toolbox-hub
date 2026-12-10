@@ -41,9 +41,9 @@ export default function DisclaimerPage() {
           <I18nText id="The MD5, SHA hash, Base64, Caesar cipher, and ROT13 tools are for encoding, formatting, and educational purposes. MD5 and ROT13 are not secure for protecting passwords or data. Never use them to store credentials." />
         </p>
 
-        <h2 className="text-xl font-semibold text-foreground"><I18nText id="Third-party platforms" /></h2>
+        <h2 className="text-xl font-semibold text-foreground"><I18nText id="Streaming sites" /></h2>
         <p>
-          <I18nText id="Tools that reference social platforms such as TikTok, Instagram, or YouTube provide guidance and links only. Their availability, terms, and technical behaviour change independently of this Site, and you are responsible for complying with those platforms' rules when using them." />
+          <I18nText id="YouTube Thumbnail URLs turns a link to one video into the image addresses for its thumbnails. It does not download the video or the audio. This site has no page that downloads a video from a streaming site." />
         </p>
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="Third-party links" /></h2>

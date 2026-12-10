@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { categoryListingItems } from "./category-listings.ts";
+import { toolAlternatives } from "./tool-alternatives.ts";
 import { FILE_TOOL_EXAMPLES } from "./file-tool-examples.ts";
+import { VIDEO_DECISIONS, indexableVideoTools, videoTools } from "./file-catalog.ts";
 import { getToolContent } from "./tool-content.ts";
 import { getRelatedGuides } from "./related-guides.ts";
 import { DIRECTORY_POST_SLUGS, isDirectoryPost, postPageIndexable } from "./post-index.ts";
@@ -129,5 +132,76 @@ test("visitor pages do not repeat the admin status notes", () => {
   for (const file of files) {
     const text = readFileSync(new URL(file, import.meta.url), "utf8");
     assert.doesNotMatch(text, banned, file);
+  }
+});
+
+test("the video front door does not send people to noindex video tools", () => {
+  const hidden = [
+    "pilko-frame-studio",
+    "openreel-video-editor",
+    "viral-video-studio",
+    "teleprompter",
+    "subtitle-editor",
+  ];
+  assert.equal(videoTools().length, 17);
+  assert.equal(indexableVideoTools().length, 12);
+  for (const tool of videoTools()) {
+    const listed = indexableVideoTools().some((item) => item.slug === tool.slug);
+    assert.equal(listed, isIndexableFileTool(tool.slug), tool.slug);
+  }
+  for (const slug of hidden) {
+    assert.equal(visibleTools.some((tool) => tool.slug === slug), true, slug);
+    assert.equal(
+      categoryListingItems("video").some((item) => item.url.endsWith(`/tools/${slug}/`)),
+      false,
+      slug,
+    );
+    assert.equal(
+      VIDEO_DECISIONS.some((item) => item.href === `/tools/${slug}/`),
+      false,
+      slug,
+    );
+  }
+  assert.equal(VIDEO_DECISIONS.some((item) => /purchase exists/i.test(item.when)), false);
+
+  const guide = posts.find((post) => post.slug === "prepare-a-video-without-uploading");
+  assert.ok(guide);
+  const guideText = JSON.stringify(guide.blocks);
+  assert.equal(guideText.includes("openreel-video-editor"), false);
+  assert.equal(guideText.includes("pilko-frame-studio"), false);
+  assert.equal(guideText.includes("OpenReel"), false);
+  assert.equal(guideText.includes("Video Frame Studio"), false);
+  const guideHrefs = guide.blocks.flatMap((block) =>
+    [block.p, block.b, ...(block.l ?? [])].flatMap((text) => (text ? parseLinks(text) : [])),
+  );
+  assert.equal(guideHrefs.some((part) => part.href === "/tools/video-frame-capture/"), true);
+  assert.equal(guideHrefs.some((part) => part.href === "/tools/subtitle-editor/"), true);
+  assert.equal(
+    toolAlternatives["subtitle-editor"].some((item) => item.href.includes("pilko-frame-studio")),
+    false,
+  );
+  assert.equal(
+    toolAlternatives["subtitle-editor"].some((item) => item.href === "/tools/video-frame-capture/"),
+    true,
+  );
+
+  const frames = JSON.stringify(getToolContent("video-frame-capture"));
+  assert.equal(frames.includes("Video Frame Studio"), false);
+  assert.match(frames, /does not look for a hard cut/);
+
+  const about = readFileSync(new URL("../app/(public)/about/page.tsx", import.meta.url), "utf8");
+  const terms = readFileSync(new URL("../app/(public)/terms/page.tsx", import.meta.url), "utf8");
+  const disclaimer = readFileSync(new URL("../app/(public)/disclaimer/page.tsx", import.meta.url), "utf8");
+  const videoPage = readFileSync(new URL("../components/file-category-page.tsx", import.meta.url), "utf8");
+  assert.equal(about.includes("may show third-party advertising"), false);
+  assert.equal(about.includes("third-party advertising"), false);
+  assert.match(about, /What a job costs/);
+  assert.match(terms, /The Site does not display third-party advertising/);
+  assert.equal(terms.includes("The Site displays third-party advertising"), false);
+  assert.equal(disclaimer.includes("TikTok"), false);
+  assert.equal(disclaimer.includes("Instagram"), false);
+  assert.match(disclaimer, /no page that downloads a video from a streaming site/);
+  for (const needle of ["OpenReel", "Video Frame Studio", "script workshop", "/tools/teleprompter/", "/tools/subtitle-editor/", "until purchase"]) {
+    assert.equal(videoPage.includes(needle), false, needle);
   }
 });
