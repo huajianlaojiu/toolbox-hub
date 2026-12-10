@@ -7,7 +7,7 @@ import { CONTACT_EMAIL, informationalPageJsonLd, pageTitle, siteFactRows } from 
 
 export const metadata: Metadata = {
   title: pageTitle("About Toolbox Hub"),
-  description: `Toolbox Hub is a browser workshop for PDFs, images, and videos, plus other utilities. Files are processed on your device. Write to ${CONTACT_EMAIL}.`,
+  description: `Toolbox Hub is a browser workshop for PDFs, images, and videos, plus other utilities. Most files are processed on your device. Write to ${CONTACT_EMAIL}.`,
   alternates: { canonical: "/about/", languages: languageAlternates("/about/") },
 };
 

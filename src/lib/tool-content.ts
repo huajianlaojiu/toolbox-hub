@@ -2682,7 +2682,7 @@ const overrides: Record<string, ToolContent> = {
   },
   "pilko-frame-studio": {
     intro:
-      "Video Frame Studio is the stills page for a cut you want to review, not a one-off screenshot. It can grab a frame by hand, sample a frame at each scene change, lay the stills out as a contact sheet, stamp a timecode, or capture the timestamps listed in an SRT file. Scene detection looks for a hard change from one frame to the next, so it fits edited footage with cuts better than a slow dissolve.\n\nDecoding uses the browser's own video element and a canvas. The file is not uploaded, and no account is required. Stills come out at the video's resolution, up to what this device can decode, and you can save them one by one or as a zip. The studio is the open-source Pilko Frame Capture Studio, MIT licensed, embedded on this page. It is a larger app than Video Frame Capture, so the first open takes longer.",
+      "Video Frame Studio is the stills page for a cut you want to review, not a one-off screenshot. It can grab a frame by hand, sample a frame at each scene change, lay the stills out as a contact sheet, stamp a timecode, or capture the timestamps listed in an SRT file. Scene detection looks for a hard change from one frame to the next, so it fits edited footage with cuts better than a slow dissolve.\n\nDecoding uses the browser's own video element and a canvas. Toolbox Hub does not receive the file, and no account is required. Stills come out at the video's resolution, up to what this device can decode, and you can save them one by one or as a zip. The studio is the open-source Pilko Frame Capture Studio, MIT licensed, embedded on this page. It may contact its own services. It is a larger app than Video Frame Capture, so the first open takes longer.",
     howTo: [
       { step: "Drop in a video", detail: "Any format your browser can play. The studio loads it locally and shows the duration." },
       { step: "Choose a capture mode", detail: "Manual: scrub and grab. Auto: scene detection samples every cut. Contact sheet: grid layout. SRT: capture at subtitle timestamps." },
@@ -2692,7 +2692,7 @@ const overrides: Record<string, ToolContent> = {
     faq: [
       { q: "What is scene detection?", a: "The studio analyses frame-to-frame differences and captures a still at each significant change, so a multi-scene clip yields one image per scene automatically." },
       { q: "What is the SRT mode for?", a: "It reads timestamps from a subtitle file and captures a frame at each one. Useful for building a visual index of a video that already has subtitles." },
-      { q: "Is the video uploaded?", a: "No. Decoding happens through the browser's video element and canvas. The file never leaves your device." },
+      { q: "Is the video uploaded?", a: "Toolbox Hub does not receive the file. Decoding uses the browser's video element and a canvas. The studio is an embedded third-party application and may contact its own services." },
       { q: "What resolution are the frames?", a: "The video's native resolution, up to what your device can decode. A 1080p video gives 1080p frames." },
     ],
     useCases: [
@@ -2707,7 +2707,7 @@ const overrides: Record<string, ToolContent> = {
   },
   "viral-video-studio": {
     intro:
-      "Short Video Script Workshop helps you draft a short script before you film. You pick a track, type a topic and the points you want to cover, and the page fills a hook, a shot list, and caption lines from built-in templates. The same inputs produce the same draft. Treat that draft as a skeleton and rewrite it. The page does not call a language model, and it does not upload what you type. No account is required.\n\nThe 9:16 frame cycles the storyboard lines so you can read the pacing. It is not a rendered video, and export is a cover image or the text, not an MP4. The workshop on this page is in English. It is the open-source Viral Video Studio, MIT licensed, embedded here.",
+      "Short Video Script Workshop helps you draft a short script before you film. You pick a track, type a topic and the points you want to cover, and the page fills a hook, a shot list, and caption lines from built-in templates. The same inputs produce the same draft. Treat that draft as a skeleton and rewrite it. The page does not call a language model. Toolbox Hub does not receive what you type, and no account is required.\n\nThe 9:16 frame cycles the storyboard lines so you can read the pacing. It is not a rendered video, and export is a cover image or the text, not an MP4. The workshop on this page is in English. It is the open-source Viral Video Studio, MIT licensed, embedded here. It may contact its own services.",
     howTo: [
       { step: "Pick your track", detail: "Choose a content category that matches your video topic." },
       { step: "Fill the brief", detail: "Enter the topic and key points. Templates generate hooks, storyboard and copy." },
@@ -2715,9 +2715,9 @@ const overrides: Record<string, ToolContent> = {
       { step: "Export", detail: "Copy the script or export the cover image for your post." },
     ],
     faq: [
-      { q: "Does it use AI?", a: "No. It is entirely template-based, which is why it is instant, free and works offline. Treat the output as a structured draft, not finished copy." },
+      { q: "Does it use AI?", a: "No. It is entirely template-based, which is why the draft is instant. Treat the output as a structured draft, not finished copy." },
       { q: "Does the phone preview export a video file?", a: "No. It cycles the storyboard lines inside a 9:16 frame so you can read the pacing. Export gives a cover image or a storyboard card, not a rendered video." },
-      { q: "Is my input uploaded?", a: "No. Everything runs locally in your browser." },
+      { q: "Is my input uploaded?", a: "Toolbox Hub does not receive what you type. The workshop is an embedded third-party application and may contact its own services." },
       { q: "Can I use the output commercially?", a: "Yes. The output is yours; the tool adds no watermark and claims no rights." },
     ],
     useCases: [
@@ -2803,16 +2803,16 @@ const overrides: Record<string, ToolContent> = {
   },
   "openreel-video-editor": {
     intro:
-      "OpenReel is the timeline, for a cut that is more than one trim. Import video, audio, and images from this device, place them on tracks, trim them, and add transitions, text, effects, color adjustments, and an audio mix, then export. The start screen asks for a frame: vertical 1080×1920, horizontal 1920×1080, or square 1080×1080. Pick the frame you will actually deliver, because that choice sets the composition.\n\nDecoding and export use WebCodecs and WebAssembly in this browser. Footage is not uploaded, and no account is required. The export does not add a Toolbox Hub watermark. A current Chrome, Edge, or other Chromium browser is the comfortable case, because the editor depends on WebCodecs. Safari depends on that browser's WebCodecs support. The editor is the open-source OpenReel Video project, MIT licensed, embedded here. It is a full application, so the first load is slower than a single-purpose tool. Later visits use the browser cache. The project is kept in this browser.",
+      "OpenReel is the timeline, for a cut that is more than one trim. Import video, audio, and images from this device, place them on tracks, trim them, and add transitions, text, effects, color adjustments, and an audio mix, then export. The start screen asks for a frame: vertical 1080×1920, horizontal 1920×1080, or square 1080×1080. Pick the frame you will actually deliver, because that choice sets the composition.\n\nDecoding and export use WebCodecs and WebAssembly in this browser. Toolbox Hub does not receive the footage, and no account is required. The export does not add a Toolbox Hub watermark. A current Chrome, Edge, or other Chromium browser is the comfortable case, because the editor depends on WebCodecs. Safari depends on that browser's WebCodecs support. The editor is the open-source OpenReel Video project, MIT licensed, embedded here. It may contact its own services. It is a full application, so the first load is slower than a single-purpose tool. Later visits use the browser cache. The project is kept in this browser.",
     howTo: [
       { step: "Pick an aspect ratio", detail: "Choose vertical (1080×1920), horizontal (1920×1080) or square (1080×1080) on the start screen." },
-      { step: "Import your clips", detail: "Use the Media panel to import video, audio and images from your device. Nothing is uploaded." },
+      { step: "Import your clips", detail: "Use the Media panel to import video, audio and images from your device. Toolbox Hub does not receive the files. The embedded editor may contact its own services." },
       { step: "Edit on the timeline", detail: "Drag clips onto tracks, trim them, add transitions, text, effects and adjust colour in the inspector." },
       { step: "Preview and export", detail: "Scrub the preview to check the cut, then use Export to render the final video." },
     ],
     faq: [
       { q: "Is this the trimmer?", a: "No. Video Trimmer only keeps a start and end time. This page is a multi-track timeline with transitions, effects, color controls, audio mixing, text, and export. It is the open-source OpenReel Video project." },
-      { q: "Is my footage uploaded?", a: "No. Decoding and rendering run locally through WebCodecs and WebAssembly. Your files never leave the device." },
+      { q: "Is my footage uploaded?", a: "Toolbox Hub does not receive the footage. Decoding and export use WebCodecs and WebAssembly in this browser. The editor is an embedded third-party application and may contact its own services." },
       { q: "Does the export have a watermark?", a: "No. The project is open source and free, and the export is clean." },
       { q: "Why is the first load slow?", a: "The editor is a complete application — several megabytes of code and WebAssembly engines. After the first visit your browser caches it and later loads are much faster." },
       { q: "Which browsers are supported?", a: "Recent Chrome, Edge and other Chromium browsers, which have the WebCodecs support the editor relies on. Safari support depends on its WebCodecs implementation." },

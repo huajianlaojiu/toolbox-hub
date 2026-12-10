@@ -84,10 +84,10 @@ const COPY: Record<
   },
   video: {
     title: "Video tools",
-    countLine: "{count} tools. Trim, compress, or add subtitles without uploading.",
+    countLine: "{count} tools. Trim, compress, or add subtitles in the browser.",
     lead: [
       "Toolbox Hub's video tools are this English page. A video tool that is not listed below is not offered.",
-      "These pages trim, join, resize, crop, convert, compress, or caption a video in your browser. The file stays on this device. It is not uploaded, and no account is required. The first video job downloads an ffmpeg engine from a third-party CDN and later jobs reuse that download. A long video, or a phone with little free memory, can be slow or fail.",
+      "These pages trim, join, resize, crop, convert, compress, or caption a video in your browser. Most of that work stays on this device and is not uploaded to Toolbox Hub. No account is required. The first job that uses ffmpeg downloads that engine from a third-party CDN, and later jobs reuse the download. OpenReel, Video Frame Studio, and the script workshop are embedded third-party applications and may contact their own services. A long video, or a phone with little free memory, can be slow or fail.",
       "The tiles are the video inventory that exists today. There is no downloader for YouTube, TikTok, or any other site. Frame capture and the frame studio save stills from a file you already have. The script workshop writes a template, not a finished video.",
     ],
     sections: [
@@ -103,7 +103,7 @@ const COPY: Record<
       {
         title: "Where the video goes",
         paragraphs: [
-          "ffmpeg, when a tool needs it, runs in this tab. The engine download is the network request. The video you selected is not sent to a Toolbox Hub server. Keep the tab open until the result appears. Re-encoding always spends some quality; a trim that copies streams does not, but it also cannot cut on an arbitrary frame.",
+          "ffmpeg, when a tool needs it, runs in this tab. The engine download is the network request. The video you selected is not sent to a Toolbox Hub server. Keep the tab open until the result appears. Re-encoding always spends some quality; a trim that copies streams does not, but it also cannot cut on an arbitrary frame. OpenReel, Video Frame Studio, and the script workshop run in an iframe and may contact their own services.",
         ],
       },
     ],

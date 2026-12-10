@@ -838,7 +838,7 @@ const OVERRIDES: Record<string, Record<string, ToolSeoOverride>> = {
     en: {
       title: "Video Frame Studio — Scenes & Contact Sheets | Toolbox Hub",
       description:
-        "Grab frames by hand, on scene changes, or at subtitle timestamps, and lay them out as a contact sheet. Images stay on your device.",
+        "Grab frames by hand, on scene changes, or at subtitle timestamps, and lay them out as a contact sheet. This page embeds Pilko Frame Capture Studio, which may contact its own services.",
     },
   },
   "viral-video-studio": {
@@ -873,7 +873,7 @@ const OVERRIDES: Record<string, Record<string, ToolSeoOverride>> = {
     en: {
       title: "OpenReel Video Editor — Timeline in the Browser | Toolbox Hub",
       description:
-        "Cut on a multi-track timeline, add text, transitions, and audio, then export. Footage stays on your device. A current Chromium browser is the comfortable case.",
+        "Cut on a multi-track timeline, add text, transitions, and audio, then export. This page embeds OpenReel, which may contact its own services. A current Chromium browser is the comfortable case.",
     },
   },
 };

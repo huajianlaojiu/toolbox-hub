@@ -4,6 +4,7 @@ import test from "node:test";
 import { FREE_FILE_BATCH, FREE_FRAME_BATCH, PRO_FILE_BATCH, PRO_FRAME_BATCH, purchaseAvailable } from "./billing.ts";
 import { categoryListingItems } from "./category-listings.ts";
 import { localePathIndexable } from "./locale-index.ts";
+import { DIRECTORY_POST_SLUGS, postPageIndexable } from "./post-index.ts";
 import { isIndexableFileTool } from "./tool-index.ts";
 import { LLMS_HIGHLIGHT_SLUGS } from "./llms-txt.ts";
 import { posts } from "./posts.ts";
@@ -363,9 +364,10 @@ test("English pages stay indexable and the sitemap lists them", () => {
   assert.equal(localePathIndexable("pl", "/pdf/"), false);
   const xml = readFileSync(new URL("../../public/sitemap.xml", import.meta.url), "utf8");
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  for (const path of ["/", "/about/", "/contact/", "/tools/", "/pdf/", "/images/", "/video/", "/blog/", "/pricing/", "/privacy/", "/terms/", "/disclaimer/"]) {
+  for (const path of ["/", "/about/", "/contact/", "/pdf/", "/images/", "/video/", "/blog/", "/pricing/", "/privacy/", "/terms/", "/disclaimer/"]) {
     assert.ok(locs.includes(`https://toolbox-hub.io${path}`), path);
   }
+  assert.equal(locs.includes("https://toolbox-hub.io/tools/"), false);
   for (const tool of visibleTools) {
     const listed = locs.includes(`https://toolbox-hub.io/tools/${tool.slug}/`);
     assert.equal(listed, isIndexableFileTool(tool.slug), tool.slug);
@@ -374,8 +376,13 @@ test("English pages stay indexable and the sitemap lists them", () => {
     assert.equal(locs.includes(`https://toolbox-hub.io/tools/${tool.slug}/`), false, tool.slug);
   }
   for (const post of posts) {
-    assert.ok(locs.includes(`https://toolbox-hub.io/blog/${post.slug}/`), post.slug);
+    const listed = locs.includes(`https://toolbox-hub.io/blog/${post.slug}/`);
+    assert.equal(listed, postPageIndexable("en", post.slug), post.slug);
   }
+  for (const slug of DIRECTORY_POST_SLUGS) {
+    assert.equal(locs.includes(`https://toolbox-hub.io/blog/${slug}/`), false, slug);
+  }
+  assert.equal(locs.length, 53);
   assert.equal(xml.includes("/zh/"), false);
   assert.equal(xml.includes('hreflang="zh"'), false);
   assert.equal(xml.includes("/tools/merge-pdf/"), false);

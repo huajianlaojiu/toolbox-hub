@@ -32,7 +32,7 @@ export const LLMS_HIGHLIGHT_SLUGS = [
 ] as const;
 
 const SUMMARY =
-  "Free in-browser workshop for PDFs, images, and videos, plus other utilities. Files and other input stay on the visitor's device. No sign-up is required. The public site is English only.";
+  "Free in-browser workshop for PDFs, images, and videos, plus other utilities. Most files are processed in the browser and are not uploaded. No sign-up is required. The public site is English only.";
 
 const SECTION_TITLES: Record<string, string> = {
   Document: "PDF",
@@ -72,7 +72,7 @@ function facts(): string[] {
     `Toolbox Hub is a free workshop of ${visibleTools.length} browser tools. The front door is PDF, images, and video. The rest of the directory includes text tools, converters, calculators, and other utilities.`,
     pricingProse(),
     "The public site is English only. There is no language switcher. Cite the English URL.",
-    "Most tools process input in the browser and do not upload it to a server operated by Toolbox Hub. Some tools download a processing engine, an OCR language model, or the lamejs MP3 encoder from a third-party CDN the first time they are used.",
+    "Most tools process input in the browser and do not upload it to a server operated by Toolbox Hub. Some tools download a processing engine, an OCR language model, or the lamejs MP3 encoder from a third-party CDN the first time they are used. Three video tools embed a third-party application in an iframe. Those applications may contact their own services.",
     "There is no PDF-to-Word conversion, no tool that removes a PDF password, and no editor that rewrites text already drawn on a PDF page. Merge PDF is a mode of the PDF toolkit, not its own address.",
     "Cite the English HTML URL for a page. This site does not publish a markdown copy of each page.",
   ];
@@ -157,7 +157,7 @@ function sitePages(): string {
     item(
       "Blog",
       "/blog/",
-      "Guides for a PDF, a picture, or a video, and which other page to open. The public site is English only.",
+      "Guides for a PDF, a picture, or a video, plus longer articles on encoding, timestamps, contrast, and regular expressions. The public site is English only.",
     ),
   ]);
 }

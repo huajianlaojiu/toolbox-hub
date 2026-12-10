@@ -29,14 +29,17 @@ export function ToolPageContent({
   meta,
   content,
   children,
+  processingNote,
 }: {
   meta: ToolPageMeta;
   content: ToolContent;
   children?: ReactNode;
+  /** 第三方 iframe 页不说「完全在本地运行」。缺省仍是本地工具的那一句。 */
+  processingNote?: string;
 }) {
   return (
     <>
-      <ToolPageHeader meta={meta} />
+      <ToolPageHeader meta={meta} processingNote={processingNote} />
       {children}
       <ToolPageSeo meta={meta} content={content} />
     </>
@@ -54,7 +57,7 @@ export function ToolPageContent({
  * 工具站的核心价值是工具本身，不能把交互区埋在长篇文案下面——
  * 用户点进工具页第一屏就必须能看到并操作工具。
  */
-export function ToolPageHeader({ meta }: { meta: ToolPageMeta }) {
+export function ToolPageHeader({ meta, processingNote }: { meta: ToolPageMeta; processingNote?: string }) {
   const { t } = useI18n();
   const title = meta.title;
   const desc = meta.description;
@@ -63,7 +66,7 @@ export function ToolPageHeader({ meta }: { meta: ToolPageMeta }) {
     <>
       <h1 className="text-3xl font-bold leading-tight tracking-tight">{title}</h1>
       <p className="mt-2 text-sm leading-6 text-muted-foreground">{desc}</p>
-      <p className="mt-1 text-xs leading-5 text-muted-foreground">{t("Runs locally in your browser")}</p>
+      <p className="mt-1 text-xs leading-5 text-muted-foreground">{t(processingNote ?? "Runs locally in your browser")}</p>
     </>
   );
 }
