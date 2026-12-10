@@ -9,17 +9,18 @@ import { languageAlternates } from "@/lib/alternates";
 import { pageWrap } from "@/components/page-wrap";
 import { OG_IMAGE, SITE_URL, collectionPageJsonLd } from "@/lib/site-meta";
 
+const TOOLS_INDEX_LEAD =
+  "PDF, image, and video tools are listed first. They are the front door. The rest of this directory is the other working tools: text, calculators, converters, design helpers, and developer utilities. Most tools run on this device. A few download a processing engine the first time you use them. A tool that is not on this page is not offered.";
+
 export const metadata: Metadata = {
-  title: `All Tools — ${visibleTools.length} Free Browser-Based Tools`,
-  description:
-    `The full Toolbox Hub directory: ${visibleTools.length} free tools grouped by what they do — developer, text, design, image, video, audio, unit converters, calculators, web, math and everyday utilities. No sign-up; most tools run locally in your browser.`,
+  title: "More tools",
+  description: TOOLS_INDEX_LEAD,
   // 目录列出全部工具，包括已经 noindex 的通用工具。页面仍可从导航打开，但不作为可索引落地页。
   robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
   alternates: { canonical: "/tools/", languages: languageAlternates("/tools/") },
   openGraph: {
-    title: "All Tools — Toolbox Hub",
-    description:
-      `${visibleTools.length} free browser-based tools, grouped by category. No sign-up, no install, most processing happens on your device.`,
+    title: "More tools — Toolbox Hub",
+    description: TOOLS_INDEX_LEAD,
     url: "/tools/",
     type: "website",
     images: [OG_IMAGE],
@@ -46,12 +47,9 @@ function groupByCategory(): { category: string; items: ToolMeta[] }[] {
 
 const anchor = (cat: string) => cat.toLowerCase();
 
-const TOOLS_INDEX_LEAD =
-  "PDF, image, and video tools are listed first. They are the front door. The rest of this directory is the other working tools: text, calculators, converters, design helpers, and developer utilities. Most tools run on this device. A few download a processing engine the first time you use them. A tool that is not on this page is not offered.";
-
 const jsonLd = collectionPageJsonLd({
   path: "/tools/",
-  name: `All ${visibleTools.length} Tools`,
+  name: "More tools",
   description: TOOLS_INDEX_LEAD,
   items: groupByCategory()
     .flatMap((group) => group.items)
@@ -75,11 +73,11 @@ export default function ToolsIndex() {
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },
-            { label: "All Tools", href: "/tools/" },
+            { label: "More tools", href: "/tools/" },
           ]}
         />
         <h1 className="mt-3 text-3xl font-bold tracking-tight text-foreground">
-          <I18nText id="All {count} Tools" vars={{ count: String(visibleTools.length) }} />
+          <I18nText id="More tools" />
         </h1>
         <p className="mt-4 max-w-3xl leading-7 text-muted-foreground">
           <I18nText id={TOOLS_INDEX_LEAD} />
@@ -140,7 +138,7 @@ export default function ToolsIndex() {
           <div>
             <h3 className="font-semibold text-foreground"><I18nText id="No account required" /></h3>
             <p className="mt-2 text-sm leading-7 text-muted-foreground">
-              <I18nText id="There is no registration. A single job stays free. Larger batches, a downloadable history, and an ad-free page are optional on Pro." />
+              <I18nText id="There is no registration. A single job stays free." />
             </p>
           </div>
           <div>

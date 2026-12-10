@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { visibleTools } from "@/lib/tools-data";
 import { I18nText } from "@/components/i18n-text";
 import I18nLink from "@/components/i18n-link";
 import { languageAlternates } from "@/lib/alternates";
@@ -49,7 +48,7 @@ export default function AboutPage() {
 
       <div className="mt-6 space-y-5 text-sm leading-7 text-muted-foreground">
         <p>
-          <I18nText id="Toolbox Hub is a workshop of {count} browser tools. The front door is PDF, images, and video: merge or compress a PDF, convert or crop a picture, trim or caption a video. Calculators, text tools, and developer utilities stay in the full directory under More tools. The site is not a PDF-only product, and it does not replace a desktop suite." vars={{ count: String(visibleTools.length) }} />
+          <I18nText id="Toolbox Hub is a browser workshop for PDFs, images, and videos: merge or compress a PDF, convert or crop a picture, trim or caption a video. Calculators, text tools, and developer utilities stay in the full directory under More tools. The site is not a PDF-only product, and it does not replace a desktop suite." />
         </p>
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="Where the work happens" /></h2>
@@ -67,7 +66,7 @@ export default function AboutPage() {
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="How the site is funded" /></h2>
         <p>
-          <I18nText id="A single job is free and does not require an account. Pro is described on the pricing page. It does not sit in front of that single job." />
+          <I18nText id="The tools are free to use, and a single job does not require an account. The site may show third-party advertising." />
         </p>
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="How the pages are written" /></h2>

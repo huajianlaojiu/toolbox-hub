@@ -104,9 +104,7 @@ export default function Header() {
       active ? "bg-card text-foreground shadow-[0_1px_2px_rgba(16,18,28,0.04)]" : "text-muted-foreground hover:bg-card hover:text-foreground"
     }`;
 
-  const navItems = NAV.map((item) =>
-    item.href === "/pricing/" && !purchaseAvailable() ? { ...item, key: "Plans" } : item,
-  );
+  const navItems = NAV.filter((item) => purchaseAvailable() || item.href !== "/pricing/");
 
   const renderNav = (block: boolean) =>
     navItems.map((item) => {

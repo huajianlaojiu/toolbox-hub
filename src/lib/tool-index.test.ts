@@ -5,7 +5,7 @@ import { FILE_TOOL_EXAMPLES } from "./file-tool-examples.ts";
 import { getToolContent } from "./tool-content.ts";
 import { getRelatedGuides } from "./related-guides.ts";
 import { DIRECTORY_POST_SLUGS, isDirectoryPost, postPageIndexable } from "./post-index.ts";
-import { posts } from "./posts.ts";
+import { parseLinks, posts } from "./posts.ts";
 import { indexableFileTools, isEmbeddedThirdParty, isIndexableFileTool, noindexUtilityTools, toolPageIndexable } from "./tool-index.ts";
 import { tools, visibleTools } from "./tools-data.ts";
 
@@ -94,6 +94,16 @@ test("directory posts stay reachable and are not indexable", () => {
 
   const diceGuides = getRelatedGuides("dice-roller");
   assert.ok(diceGuides.some((guide) => isDirectoryPost(guide.slug)));
+
+  const blogIndex = readFileSync(new URL("../app/(public)/blog/page.tsx", import.meta.url), "utf8");
+  assert.equal(blogIndex.includes("Which page to open"), false);
+  assert.equal(blogIndex.includes("choosers"), false);
+
+  const moved = parseLinks("Use the [[json-formatter|JSON Formatter]] and the [[json-validator|JSON Validator]].");
+  assert.equal(moved.find((part) => part.text === "JSON Formatter")?.href, "/tools/data-converter/");
+  assert.equal(moved.find((part) => part.text === "JSON Validator")?.href, "/tools/data-converter/");
+  assert.equal(parseLinks("[[blog:base64-is-not-encryption|guide]]")[0]?.href, "/blog/base64-is-not-encryption/");
+  assert.equal(parseLinks("[[base64-encoder|Base64]]")[0]?.href, "/tools/base64-encoder/");
 });
 
 test("visitor pages do not repeat the admin status notes", () => {

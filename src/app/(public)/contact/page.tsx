@@ -66,12 +66,14 @@ export default function ContactPage() {
           <I18nText id="There is no API, white-label, or embedding product. Use the same address for a question about the site." />
         </p>
 
-        <h2 className="text-xl font-semibold text-foreground"><I18nText id={purchaseAvailable() ? "Pro" : "Plans"} /></h2>
-        <p>
-          <I18nText id={purchaseAvailable()
-            ? "Optional Pro billing is described on the pricing page. A staffed priority queue is not open yet. When it is, prefix the subject with Pro and include the order id from the receipt."
-            : "What Pro includes is on the pricing page. Write with the tool name if the question is about a plan."} />
-        </p>
+        {purchaseAvailable() ? (
+          <>
+            <h2 className="text-xl font-semibold text-foreground"><I18nText id="Pro" /></h2>
+            <p>
+              <I18nText id="Optional Pro billing is described on the pricing page. Include the tool name and, if you are writing about a charge, the order id from the receipt." />
+            </p>
+          </>
+        ) : null}
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="Response time" /></h2>
         <p>

@@ -60,11 +60,11 @@ export function licenseActivationAvailable(): boolean {
 }
 
 export const PRICING_TITLE_READY = `Toolbox Hub Pro — $${PRO_MONTHLY_USD}/month or $${PRO_YEARLY_USD}/year`;
-export const PRICING_TITLE_PLANNED = `Toolbox Hub Pro — $${PRO_MONTHLY_USD}/month or $${PRO_YEARLY_USD}/year`;
+export const PRICING_TITLE_PLANNED = "Free use on Toolbox Hub";
 export const PRICING_DESCRIPTION_READY =
   "Optional Pro plan for larger file batches, a JSON export of the job list kept in this browser, and no ads. Single-job use of every tool stays free.";
 export const PRICING_DESCRIPTION_PLANNED =
-  `A typical single job stays free. Pro is $${PRO_MONTHLY_USD} a month or $${PRO_YEARLY_USD} a year for larger batches, a download of the job list saved in this browser, and no ads.`;
+  "A typical job on Toolbox Hub is free and needs no account. PDF, image, and video tools run in the browser. Batch tools include a few files at a time.";
 
 export function pricingTitle(): string {
   return purchaseAvailable() ? PRICING_TITLE_READY : PRICING_TITLE_PLANNED;

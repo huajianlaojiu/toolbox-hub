@@ -75,10 +75,10 @@ test("llms.txt leads with the file front door and lists real English tools", () 
   const specificBlock = llms.slice(llms.indexOf("## Specific tools"), llms.indexOf("## PDF"));
   const specificSlugs = [...specificBlock.matchAll(/\/tools\/([^/]+)\//g)].map((match) => match[1]);
   assert.deepEqual(specificSlugs, [...LLMS_HIGHLIGHT_SLUGS]);
-  assert.match(specificBlock, /0% divides the amount by the months/);
-  assert.match(specificBlock, /split equally/);
-  assert.match(specificBlock, /saves \$40 and leaves \$160/);
-  assert.match(specificBlock, /Other characters become \[\?\]/);
+  assert.match(specificBlock, /Recompress embedded images/);
+  assert.match(specificBlock, /PNG savings are often modest/);
+  assert.match(specificBlock, /free run uses the first three/);
+  assert.match(specificBlock, /snap to a keyframe/);
   assert.match(llms, /## Full catalog/);
   assert.doesNotMatch(llms, /## Optional/);
   for (const tool of visibleTools) {

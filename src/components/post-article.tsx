@@ -2,8 +2,8 @@
 import { useI18n, localizePath, intlLocale } from "@/lib/i18n";
 import { ChevronLeft, Clock, Calendar } from "lucide-react";
 import type { ReactNode } from "react";
-import type { Post } from "@/lib/posts";
-import { posts as allPosts } from "@/lib/posts";
+import { isDirectoryPost, parseLinks, posts as allPosts } from "@/lib/posts";
+import { purchaseAvailable } from "@/lib/billing";
 import { getPostI18n } from "@/i18n/posts";
 import Breadcrumb from "@/components/breadcrumb";
 import AdUnit from "@/components/shared/ad-unit";
@@ -81,21 +81,6 @@ function RichTextInline({ text }: { text: string }) {
   );
 }
 
-/** [[slug|Title]] 渲染前拆分 */
-function parseLinks(text: string): { text: string; href?: string }[] {
-  const out: { text: string; href?: string }[] = [];
-  const re = /\[\[(blog:)?([a-z0-9-]+)\|([^\]]+)\]\]/g;
-  let last = 0;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(text))) {
-    if (m.index > last) out.push({ text: text.slice(last, m.index) });
-    out.push({ text: m[3], href: m[1] ? `/blog/${m[2]}/` : `/tools/${m[2]}/` });
-    last = m.index + m[0].length;
-  }
-  if (last < text.length) out.push({ text: text.slice(last) });
-  return out;
-}
-
 export function PostArticle({ slug }: { slug: string }) {
   const { lang } = useI18n();
   const base = allPosts.find((p) => p.slug === slug);
@@ -109,9 +94,10 @@ export function PostArticle({ slug }: { slug: string }) {
   //  - older roundup posts each point at a different pair of new guides,
   //    so every new guide gets an inbound link from the established pages
   const related = (() => {
-    const latest = allPosts.reduce((max, p) => (p.date > max ? p.date : max), "");
-    const newest = allPosts.filter((p) => p.date === latest);
-    const older = allPosts.filter((p) => p.date !== latest);
+    const catalog = allPosts.filter((entry) => !isDirectoryPost(entry.slug));
+    const latest = catalog.reduce((max, p) => (p.date > max ? p.date : max), "");
+    const newest = catalog.filter((p) => p.date === latest);
+    const older = catalog.filter((p) => p.date !== latest);
     const isNewest = base?.date === latest;
     if (isNewest && newest.length > 2) {
       const i = newest.findIndex((p) => p.slug === slug);
@@ -121,7 +107,7 @@ export function PostArticle({ slug }: { slug: string }) {
       const i = Math.max(0, older.findIndex((p) => p.slug === slug));
       return [newest[(i * 2) % newest.length], newest[(i * 2 + 1) % newest.length]];
     }
-    return allPosts.filter((p) => p.slug !== slug).slice(0, 2);
+    return catalog.filter((p) => p.slug !== slug).slice(0, 2);
   })();
   const headings = post.blocks.filter((b) => b.h).map((b) => b.h) as string[];
 
@@ -231,7 +217,9 @@ export function PostArticle({ slug }: { slug: string }) {
         <section className="mt-14 rounded-xl border bg-muted/40 p-6">
           <h2 className="text-lg font-semibold"><I18nText id="Tools run privately in your browser" /></h2>
           <p className="mt-2 text-sm text-muted-foreground leading-7">
-            <I18nText id="Every tool referenced in this guide processes your input in the browser rather than uploading it to a server we operate, and requires no account. A typical single job stays free. Larger batches, history export, and an ad-free page are optional on Pro. A few tools load a processing engine from a CDN on first use; see the privacy policy for details." />{" "}
+            <I18nText id={purchaseAvailable()
+              ? "Every tool referenced in this guide processes your input in the browser rather than uploading it to a server we operate, and requires no account. A typical single job stays free. Larger batches, history export, and an ad-free page are optional on Pro. A few tools load a processing engine from a CDN on first use; see the privacy policy for details."
+              : "Every tool referenced in this guide processes your input in the browser rather than uploading it to a server we operate, and requires no account. A typical single job stays free. A few tools load a processing engine from a CDN on first use; see the privacy policy for details."} />{" "}
             <a href={localizePath("/", lang)} className="text-primary hover:underline">
               <I18nText id="Browse the full toolbox →" />
             </a>

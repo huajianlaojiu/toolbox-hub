@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { purchaseAvailable } from "../src/lib/billing.ts";
 import { localePathIndexable } from "../src/lib/locale-index.ts";
 import { posts as postRecords } from "../src/lib/posts.ts";
 import { postPageIndexable } from "../src/lib/post-index.ts";
@@ -74,6 +75,7 @@ function blogLangsFor(slug) {
 
 // /tools/ 仍是导航里的完整目录，但清单里大半是 noindex 的通用工具，
 // 所以目录页本身不进 sitemap。PDF、图片、视频三个入口仍收录。
+// 结账未接通时 /pricing/ 不是商品页，和页面上的 noindex 保持一致。
 const STATIC_PAGES = [
   { loc: "/", priority: "1.0", changefreq: "weekly" },
   { loc: "/about/", priority: "0.4", changefreq: "monthly" },
@@ -82,7 +84,7 @@ const STATIC_PAGES = [
   { loc: "/video/", priority: "0.9", changefreq: "weekly" },
   { loc: "/blog/", priority: "0.9", changefreq: "weekly" },
   { loc: "/contact/", priority: "0.4", changefreq: "monthly" },
-  { loc: "/pricing/", priority: "0.5", changefreq: "monthly" },
+  ...(purchaseAvailable() ? [{ loc: "/pricing/", priority: "0.5", changefreq: "monthly" }] : []),
   { loc: "/privacy/", priority: "0.3", changefreq: "yearly" },
   { loc: "/terms/", priority: "0.3", changefreq: "yearly" },
   { loc: "/disclaimer/", priority: "0.3", changefreq: "yearly" },

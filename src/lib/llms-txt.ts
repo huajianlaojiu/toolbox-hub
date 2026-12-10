@@ -16,19 +16,14 @@ import { categories, tools, visibleTools, type ToolMeta } from "./tools-data";
  * 已收编的旧地址不写成独立产品；长文件里只说明它们转到哪一页。
  */
 export const LLMS_HIGHLIGHT_SLUGS = [
-  "prime-checker",
-  "word-counter",
-  "dice-roller",
-  "video-merger",
+  "compress-pdf",
+  "pdf-toolkit",
+  "image-compressor",
+  "image-cropper",
   "video-trimmer",
-  "area-converter",
+  "video-merger",
+  "add-subtitles",
   "audio-converter",
-  "teleprompter",
-  "loan-calculator",
-  "tip-calculator",
-  "discount-calculator",
-  "morse-code",
-  "time-converter",
 ] as const;
 
 const SUMMARY =
@@ -64,12 +59,12 @@ function pricingProse(): string {
   if (purchaseAvailable()) {
     return `An optional Pro plan is $${PRO_MONTHLY_USD} per month or $${PRO_YEARLY_USD} per year. It raises batch limits, lets the visitor download the job list saved in this browser, and removes ads. Pro does not block a typical single job, and no account is required for that job.`;
   }
-  return `An optional Pro plan is described on the pricing page at $${PRO_MONTHLY_USD} per month or $${PRO_YEARLY_USD} per year, for larger batches, a download of the job list saved in this browser, and no ads. A typical single job stays free, and no account is required.`;
+  return "A typical single job stays free, and no account is required. Batch tools include a few files at a time.";
 }
 
 function facts(): string[] {
   return [
-    `Toolbox Hub is a free workshop of ${visibleTools.length} browser tools. The front door is PDF, images, and video. The rest of the directory includes text tools, converters, calculators, and other utilities.`,
+    "Toolbox Hub is a free workshop for PDFs, images, and videos. Calculators, text tools, and developer utilities stay in the directory under More tools.",
     pricingProse(),
     "The public site is English only. There is no language switcher. Cite the English URL.",
     "Most tools process input in the browser and do not upload it to a server operated by Toolbox Hub. Some tools download a processing engine, an OCR language model, or the lamejs MP3 encoder from a third-party CDN the first time they are used. Three video tools embed a third-party application in an iframe. Those applications may contact their own services.",
@@ -84,7 +79,7 @@ function frontDoor(): string {
     item("PDF tools", "/pdf/", PDF_PAGE_DESCRIPTION),
     item("Image tools", "/images/", IMAGE_PAGE_DESCRIPTION),
     item("Video tools", "/video/", VIDEO_PAGE_DESCRIPTION),
-    item("All tools", "/tools/", `The full directory of ${visibleTools.length} current tools.`),
+    item("All tools", "/tools/", "The full directory. PDF, images, and video are the front door. Other tools stay listed here."),
   ]);
 }
 
@@ -146,7 +141,7 @@ function sitePages(): string {
   return section("Site", [
     item("About", "/about/", "What the site is, where files are processed, and how to write in."),
     item("Contact", "/contact/", `Email ${CONTACT_EMAIL} to report a bug, request a tool, or send a correction.`),
-    item("Pricing", "/pricing/", pricingDescription()),
+    item(purchaseAvailable() ? "Pricing" : "Free use", "/pricing/", pricingDescription()),
     item(
       "Privacy",
       "/privacy/",

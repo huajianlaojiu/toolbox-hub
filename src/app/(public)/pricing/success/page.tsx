@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { I18nText } from "@/components/i18n-text";
+import I18nLink from "@/components/i18n-link";
 import HashLink from "@/components/billing/hash-link";
 import { licenseActivationAvailable, purchaseAvailable } from "@/lib/billing";
 
@@ -7,10 +8,10 @@ const ready = purchaseAvailable();
 const canActivate = licenseActivationAvailable();
 
 export const metadata: Metadata = {
-  title: ready ? "Checkout return" : "Plans",
+  title: ready ? "Checkout return" : "Free tools",
   description: ready
     ? "Return page after a Toolbox Hub Pro checkout. Payment is completed on the merchant page, not here."
-    : "A typical Toolbox Hub job stays free. This page does not charge a card.",
+    : "A typical Toolbox Hub job stays free and needs no account.",
   robots: { index: false, follow: true },
   alternates: { canonical: "/pricing/success/" },
 };
@@ -20,16 +21,22 @@ export default function PricingSuccessPage() {
     return (
       <div className="mx-auto max-w-3xl px-4 py-10">
         <h1 className="text-3xl font-bold tracking-tight">
-          <I18nText id="This page does not charge a card" />
+          <I18nText id="Toolbox Hub tools are free" />
         </h1>
         <div className="mt-4 space-y-4 text-sm leading-7 text-muted-foreground">
           <p>
-            <I18nText id="Use any tool for a single job. The plans are on the pricing page." />
+            <I18nText id="A typical single job needs no account. Open the tool that matches the file." />
           </p>
-          <p>
-            <HashLink path="/pricing/" hash="plans" className="font-medium text-foreground underline underline-offset-4">
-              <I18nText id="Read the plans" />
-            </HashLink>
+          <p className="flex flex-wrap gap-x-4 gap-y-2">
+            <I18nLink href="/pdf/" className="font-medium text-foreground underline underline-offset-4">
+              <I18nText id="PDF tools" />
+            </I18nLink>
+            <I18nLink href="/images/" className="font-medium text-foreground underline underline-offset-4">
+              <I18nText id="Image tools" />
+            </I18nLink>
+            <I18nLink href="/video/" className="font-medium text-foreground underline underline-offset-4">
+              <I18nText id="Video tools" />
+            </I18nLink>
           </p>
         </div>
       </div>
@@ -53,7 +60,7 @@ export default function PricingSuccessPage() {
           </p>
         ) : (
           <p>
-            <I18nText id="License activation is not available on this site yet. The free tools keep working." />
+            <I18nText id="A license key is not checked on this page. The free tools keep working." />
           </p>
         )}
       </div>
