@@ -2,9 +2,9 @@
 
 > Longer companion to https://toolbox-hub.io/llms.txt. Free in-browser workshop for PDFs, images, and videos, plus other utilities. Most files are processed in the browser and are not uploaded. No sign-up is required. The public site is English only.
 
-Toolbox Hub is a free workshop of 111 browser tools. The front door is PDF, images, and video. The rest of the directory includes text tools, converters, calculators, and other utilities.
+Toolbox Hub is a free workshop for PDFs, images, and videos. Calculators, text tools, and developer utilities stay in the directory under More tools.
 
-An optional Pro plan is described on the pricing page at $6 per month or $48 per year, for larger batches, a download of the job list saved in this browser, and no ads. A typical single job stays free, and no account is required.
+A typical single job stays free, and no account is required. Batch tools include a few files at a time.
 
 The public site is English only. There is no language switcher. Cite the English URL.
 
@@ -20,25 +20,20 @@ Cite the English HTML URL for a page. This site does not publish a markdown copy
 - [PDF tools](https://toolbox-hub.io/pdf/): Merge, split, compress, rotate, reorder, watermark, number, or password-protect a PDF in your browser. No Word conversion and no unlock. The file is not uploaded.
 - [Image tools](https://toolbox-hub.io/images/): Compress, resize, crop, rotate, watermark, or convert a picture, or read text from a photo. PNG compression is often modest. Files stay in your browser.
 - [Video tools](https://toolbox-hub.io/video/): Merge, trim, resize, crop, convert, compress, or burn subtitles into a video in the browser. Most files stay on your device. Large videos can be slow or run out of memory.
-- [All tools](https://toolbox-hub.io/tools/): The full directory of 111 current tools.
+- [All tools](https://toolbox-hub.io/tools/): The full directory. PDF, images, and video are the front door. Other tools stay listed here.
 
 ## Specific tools
 
 Each link is a current English page.
 
-- [Prime Number Checker](https://toolbox-hub.io/tools/prime-checker/): Trial division. A prime ends with IS prime!. A composite names the smallest divisor. Decimals are truncated
-- [Word Counter](https://toolbox-hub.io/tools/word-counter/): Whitespace-split words, characters, sentences, and a 200 wpm reading time
-- [Dice Roller](https://toolbox-hub.io/tools/dice-roller/): 1 to 20 of d4, d6, d8, d10, d12, d20, or d100. Math.random faces, no modifier box
-- [Video Merger](https://toolbox-hub.io/tools/video-merger/): Join clips into one H.264 MP4 named merged.mp4. The free run uses the first three of up to ten. Each clip needs audio
+- [Compress PDF](https://toolbox-hub.io/tools/compress-pdf/): Recompress embedded images and see the original size, new size, and savings
+- [Merge, Split, and Convert PDF](https://toolbox-hub.io/tools/pdf-toolkit/): Merge PDFs, extract pages, build a PDF from JPG or PNG files, or export pages as PNG images and text
+- [Compress Image](https://toolbox-hub.io/tools/image-compressor/): Shrink a JPEG, PNG, or WebP in the browser and compare the file size. PNG savings are often modest
+- [Crop Image](https://toolbox-hub.io/tools/image-cropper/): Crop a picture to 1:1, 4:5, 16:9, 9:16, or a freeform box
 - [Video Trimmer](https://toolbox-hub.io/tools/video-trimmer/): Copy streams between a start and end, in 0.1s steps, into an MP4. The cut can snap to a keyframe
-- [Area Converter](https://toolbox-hub.io/tools/area-converter/): Eight units, one pair at a time. 1 square meter is 10.763915 square feet. An acre is 4046.86 square meters
+- [Video Merger](https://toolbox-hub.io/tools/video-merger/): Join clips into one H.264 MP4 named merged.mp4. The free run uses the first three of up to ten. Each clip needs audio
+- [Add Subtitles](https://toolbox-hub.io/tools/add-subtitles/): Burn SRT, VTT, or ASS captions into a video and download an MP4
 - [Audio Converter](https://toolbox-hub.io/tools/audio-converter/): WAV, MP3, M4A, or OGG. MP3 uses lamejs and opens at 192 kbps. M4A and OGG use MediaRecorder
-- [Teleprompter](https://toolbox-hub.io/tools/teleprompter/): Scrolls at a constant speed in pixels per second. Reads .txt, .srt, or .vtt. It does not follow your voice
-- [Loan Calculator](https://toolbox-hub.io/tools/loan-calculator/): Fixed monthly payment, total repaid, and total interest from one box: amount, annual rate, years. A blank rate is 5 and a blank term is 30. 0% divides the amount by the months. No schedule, APR, fees, or extra payments
-- [Tip Calculator](https://toolbox-hub.io/tools/tip-calculator/): Tip is bill times the percent. The total, including tip, is split equally. Round-up ceilings the total only. No tax field
-- [Discount Calculator](https://toolbox-hub.io/tools/discount-calculator/): One price and one percent, as in 200, 20, which saves $40 and leaves $160. No fixed amount off, stacked run, or reverse mode
-- [Morse Code Translator](https://toolbox-hub.io/tools/morse-code/): Encodes a to z and 0 to 9, or decodes dots and dashes. Other characters become [?]. A dot or dash in the input decodes
-- [Time Converter](https://toolbox-hub.io/tools/time-converter/): Seconds through years, plus milliseconds and microseconds. A month is 30 days and a year is 365 days
 
 ## PDF
 
@@ -209,7 +204,7 @@ These URLs are not separate tools. Each one forwards to the current page.
 
 - [About](https://toolbox-hub.io/about/): What the site is, where files are processed, and how to write in.
 - [Contact](https://toolbox-hub.io/contact/): Email hello@toolbox-hub.io to report a bug, request a tool, or send a correction.
-- [Pricing](https://toolbox-hub.io/pricing/): A typical single job stays free. Pro is $6 a month or $48 a year for larger batches, a download of the job list saved in this browser, and no ads.
+- [Free use](https://toolbox-hub.io/pricing/): A typical job on Toolbox Hub is free and needs no account. PDF, image, and video tools run in the browser. Batch tools include a few files at a time.
 - [Privacy](https://toolbox-hub.io/privacy/): How Toolbox Hub handles data: browser-based processing, advertising cookies, third-party vendors, and your rights.
 - [Terms](https://toolbox-hub.io/terms/): Terms of use for the site and its tools.
 - [Disclaimer](https://toolbox-hub.io/disclaimer/): Limits on the results these tools produce.
