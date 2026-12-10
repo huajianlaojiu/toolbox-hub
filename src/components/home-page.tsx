@@ -149,7 +149,7 @@ export default function HomePage() {
       <section className="mt-7">
         <SectionHead
           title="Video tools"
-          countLine="{count} tools. Trim, compress, or add subtitles without uploading."
+          countLine="{count} tools. Trim, compress, or add subtitles in the browser."
           count={videoCount}
           href="/video/"
           linkLabel="All {count} video tools"

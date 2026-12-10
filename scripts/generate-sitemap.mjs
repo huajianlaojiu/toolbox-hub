@@ -2,6 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { localePathIndexable } from "../src/lib/locale-index.ts";
 import { posts as postRecords } from "../src/lib/posts.ts";
+import { postPageIndexable } from "../src/lib/post-index.ts";
 import { isIndexableFileTool } from "../src/lib/tool-index.ts";
 import { visibleTools } from "../src/lib/tools-data.ts";
 
@@ -40,9 +41,12 @@ const prefix = (code) => (code === "en" ? "" : `/${code}`);
 
 // redirect 旧地址是 noindex 中转页，visibleTools 已经排除。
 // 骰子、单位换算这类通用工具仍可打开，但不作为可索引内容进 sitemap。
+// 第三方 iframe（OpenReel、Pilko、脚本工坊）同样不进 sitemap。
 const slugs = visibleTools.filter((tool) => isIndexableFileTool(tool.slug)).map((tool) => tool.slug);
 
-const postSlugs = postRecords.map((post) => post.slug);
+// 「该打开哪一页」的目录文主要指向已 noindex 的通用工具，不进 sitemap。
+// 文件指南和较长的专题文章仍收录。
+const postSlugs = postRecords.filter((post) => postPageIndexable("en", post.slug)).map((post) => post.slug);
 
 // 译文完整度按「语言 × 文章」判断，而不是整语言一刀切。
 // 原创英文指南刻意不做机翻。没有译文的语言页是英文壳 + noindex，不能进 sitemap。
@@ -68,10 +72,11 @@ function blogLangsFor(slug) {
   return LANGS_PUB.filter((l) => localePathIndexable(l.code, loc) && hasPostTranslation(l.code, slug));
 }
 
+// /tools/ 仍是导航里的完整目录，但清单里大半是 noindex 的通用工具，
+// 所以目录页本身不进 sitemap。PDF、图片、视频三个入口仍收录。
 const STATIC_PAGES = [
   { loc: "/", priority: "1.0", changefreq: "weekly" },
   { loc: "/about/", priority: "0.4", changefreq: "monthly" },
-  { loc: "/tools/", priority: "0.95", changefreq: "weekly" },
   { loc: "/pdf/", priority: "0.9", changefreq: "weekly" },
   { loc: "/images/", priority: "0.9", changefreq: "weekly" },
   { loc: "/video/", priority: "0.9", changefreq: "weekly" },

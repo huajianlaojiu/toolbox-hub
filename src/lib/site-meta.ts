@@ -16,7 +16,7 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
  */
 export const HOME_TITLE = "Free PDF, Image, and Video Tools | Toolbox Hub";
 export const HOME_DESCRIPTION =
-  "Toolbox Hub is a free English-language workshop. PDF, image, and video tools run in your browser. Files are not uploaded, and no account is required.";
+  "Toolbox Hub is a free English-language workshop. PDF, image, and video tools run in your browser. Most files are processed in your browser and are not uploaded, and no account is required.";
 export const HOME_H1 = "Merge a PDF, convert an image, or trim a video";
 export const HOME_INTRO = HOME_DESCRIPTION;
 
@@ -104,7 +104,7 @@ export function siteJsonLd(lang: string) {
     alternateName: "Toolbox Hub Free Online Tools",
     url: `${SITE_URL}/`,
     description:
-      "Free browser tools for PDFs, images, and videos, plus formatters, calculators, and everyday utilities. The public site is English only. No sign-up; files and other input stay on your device.",
+      "Free browser tools for PDFs, images, and videos, plus formatters, calculators, and everyday utilities. The public site is English only. No sign-up. Most files are processed in the browser and are not uploaded.",
     inLanguage: lang,
     publisher: { "@id": ORGANIZATION_ID },
   };

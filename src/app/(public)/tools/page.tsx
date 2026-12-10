@@ -13,6 +13,8 @@ export const metadata: Metadata = {
   title: `All Tools — ${visibleTools.length} Free Browser-Based Tools`,
   description:
     `The full Toolbox Hub directory: ${visibleTools.length} free tools grouped by what they do — developer, text, design, image, video, audio, unit converters, calculators, web, math and everyday utilities. No sign-up; most tools run locally in your browser.`,
+  // 目录列出全部工具，包括已经 noindex 的通用工具。页面仍可从导航打开，但不作为可索引落地页。
+  robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
   alternates: { canonical: "/tools/", languages: languageAlternates("/tools/") },
   openGraph: {
     title: "All Tools — Toolbox Hub",

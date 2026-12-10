@@ -5,6 +5,7 @@ import { PostArticle } from "@/components/post-article";
 import { languageAlternates } from "@/lib/alternates";
 import { LOCALES } from "@/lib/locales";
 import { isPostTranslated } from "@/i18n/posts";
+import { postPageIndexable } from "@/lib/post-index";
 import { OG_IMAGE, ORGANIZATION_ID } from "@/lib/site-meta";
 
 export const dynamicParams = false;
@@ -43,6 +44,10 @@ export async function generateMetadata({
       modifiedTime: post.updated,
       images: [OG_IMAGE],
     },
+    // 目录式「该打开哪一页」文章主要指向已 noindex 的通用工具。路由保留，follow 保留。
+    ...(!postPageIndexable("en", slug)
+      ? { robots: { index: false, follow: true, googleBot: { index: false, follow: true } } }
+      : {}),
   };
 }
 

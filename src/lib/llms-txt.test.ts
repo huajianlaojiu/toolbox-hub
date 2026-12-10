@@ -15,7 +15,11 @@ function toolUrls(text: string): string[] {
 test("llms.txt leads with the file front door and lists real English tools", () => {
   assert.match(llms, /^# Toolbox Hub\n/);
   assert.match(llms, /Free in-browser workshop for PDFs, images, and videos/);
-  assert.match(llms, /stay on the visitor's device/);
+  assert.match(llms, /Most files are processed in the browser and are not uploaded/);
+  assert.match(llms, /Most files are processed in your browser and are not uploaded, and no account is required/);
+  assert.match(llms, /may contact their own services/);
+  assert.doesNotMatch(llms, /Files are not uploaded/);
+  assert.doesNotMatch(llms, /stay on the visitor's device/);
   assert.match(llms, /No sign-up is required/);
   assert.match(llms, /The public site is English only/);
   assert.match(llms, /no language switcher/);

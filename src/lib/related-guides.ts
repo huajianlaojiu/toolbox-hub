@@ -1,3 +1,4 @@
+import { postPageIndexable } from "@/lib/post-index";
 import { posts } from "@/lib/posts";
 import { tools } from "@/lib/tools-data";
 
@@ -79,5 +80,8 @@ for (const list of index.values()) {
 }
 
 export function getRelatedGuides(toolSlug: string, limit = 3): RelatedGuide[] {
-  return (index.get(toolSlug) ?? []).slice(0, limit);
+  const list = index.get(toolSlug) ?? [];
+  // 可索引工具页优先链到文件指南和专题文章。只有目录文提到这个工具时，才退回目录文。
+  const substantive = list.filter((guide) => postPageIndexable("en", guide.slug));
+  return (substantive.length > 0 ? substantive : list).slice(0, limit);
 }

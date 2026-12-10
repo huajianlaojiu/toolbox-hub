@@ -8,10 +8,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://toolbox-hub.io/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://toolbox-hub.io/about/"/>
   </url>
-  <url><loc>https://toolbox-hub.io/tools/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://toolbox-hub.io/tools/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://toolbox-hub.io/tools/"/>
-  </url>
   <url><loc>https://toolbox-hub.io/pdf/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://toolbox-hub.io/pdf/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://toolbox-hub.io/pdf/"/>
@@ -47,30 +43,6 @@
   <url><loc>https://toolbox-hub.io/disclaimer/</loc><lastmod>2026-12-10</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://toolbox-hub.io/disclaimer/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://toolbox-hub.io/disclaimer/"/>
-  </url>
-  <url><loc>https://toolbox-hub.io/blog/browser-tools-for-developers/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://toolbox-hub.io/blog/browser-tools-for-developers/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://toolbox-hub.io/blog/browser-tools-for-developers/"/>
-  </url>
-  <url><loc>https://toolbox-hub.io/blog/text-tools-for-writers/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://toolbox-hub.io/blog/text-tools-for-writers/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://toolbox-hub.io/blog/text-tools-for-writers/"/>
-  </url>
-  <url><loc>https://toolbox-hub.io/blog/calculators-and-converters-guide/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://toolbox-hub.io/blog/calculators-and-converters-guide/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://toolbox-hub.io/blog/calculators-and-converters-guide/"/>
-  </url>
-  <url><loc>https://toolbox-hub.io/blog/image-and-design-tools/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://toolbox-hub.io/blog/image-and-design-tools/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://toolbox-hub.io/blog/image-and-design-tools/"/>
-  </url>
-  <url><loc>https://toolbox-hub.io/blog/math-tools-for-real-numbers/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://toolbox-hub.io/blog/math-tools-for-real-numbers/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://toolbox-hub.io/blog/math-tools-for-real-numbers/"/>
-  </url>
-  <url><loc>https://toolbox-hub.io/blog/everyday-utility-tools/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://toolbox-hub.io/blog/everyday-utility-tools/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://toolbox-hub.io/blog/everyday-utility-tools/"/>
   </url>
   <url><loc>https://toolbox-hub.io/blog/base64-is-not-encryption/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://toolbox-hub.io/blog/base64-is-not-encryption/"/>
@@ -236,16 +208,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://toolbox-hub.io/tools/audio-trimmer/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://toolbox-hub.io/tools/audio-trimmer/"/>
   </url>
-  <url><loc>https://toolbox-hub.io/tools/pilko-frame-studio/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://toolbox-hub.io/tools/pilko-frame-studio/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://toolbox-hub.io/tools/pilko-frame-studio/"/>
-  </url>
   <url><loc>https://toolbox-hub.io/tools/add-subtitles/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://toolbox-hub.io/tools/add-subtitles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://toolbox-hub.io/tools/add-subtitles/"/>
-  </url>
-  <url><loc>https://toolbox-hub.io/tools/openreel-video-editor/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://toolbox-hub.io/tools/openreel-video-editor/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://toolbox-hub.io/tools/openreel-video-editor/"/>
   </url>
 </urlset>

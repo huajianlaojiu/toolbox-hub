@@ -143,7 +143,7 @@ export const CATEGORY_BLURBS: Record<string, string> = {
   Web: "Page-level helpers: meta tags, Open Graph tags, favicons, URL parsing, email syntax checks and YouTube thumbnails.",
   Math: "Number work: primes, factorials, scientific notation, fractions, greatest common factor and least common multiple, and Roman numerals.",
   Video:
-    "Short-video work that runs locally: compress, convert, resize, crop, merge, trim, speed up, flip and rotate clips, burn in subtitles, pull frames or GIFs, rip audio, and assemble covers and scripts — all processed in your browser with nothing uploaded.",
+    "Compress, convert, resize, crop, merge, trim, speed, flip, subtitles, frames, GIFs, and audio from a video. Most files are processed in the browser and are not uploaded. Three tools embed a third-party application that may contact its own services.",
   Audio:
     "Convert between audio formats and trim tracks with a waveform, entirely on your device.",
   Document:

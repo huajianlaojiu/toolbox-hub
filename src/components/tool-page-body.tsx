@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getTool, tools } from "@/lib/tools-data";
 import ToolRedirect from "@/components/tools/tool-redirect";
-import { toolPageIndexable } from "@/lib/tool-index";
+import { isEmbeddedThirdParty, toolPageIndexable } from "@/lib/tool-index";
 import { BUILD_LOCALE_PAGES, LOCALES } from "@/lib/locales";
 import { languageAlternates } from "@/lib/alternates";
 import { getMeta, getContent } from "@/i18n/content";
@@ -45,7 +45,7 @@ export function generateToolMetadata(lang: string, slug: string): Metadata {
     const targetUrl = lang === "en" ? `/tools/${tool.redirect}/` : `/${lang}/tools/${tool.redirect}/`;
     return {
       title: `${tool.title} - Free Online Tool`,
-      robots: { index: false, follow: true },
+      robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
       alternates: { canonical: targetUrl },
     };
   }
@@ -72,7 +72,7 @@ export function generateToolMetadata(lang: string, slug: string): Metadata {
     },
   };
   // 未发布语言，以及译文对不上当前英文的工具页，都不收录。英文规范地址仍可索引。
-  if (!indexable) m.robots = { index: false, follow: true };
+  if (!indexable) m.robots = { index: false, follow: true, googleBot: { index: false, follow: true } };
   return m;
 }
 
@@ -121,7 +121,15 @@ export default async function ToolPageBody({ lang, slug }: { lang: string; slug:
         />
       </div>
       {/* 传译文 meta（getMeta），不是英文 tool：否则 15 语言版 H1/副标题恒为英文，与 <title> 语言相反 */}
-      <ToolPageContent meta={meta} content={content}>
+      <ToolPageContent
+        meta={meta}
+        content={content}
+        processingNote={
+          isEmbeddedThirdParty(slug)
+            ? "This page embeds a third-party application. It may contact its own services. See the privacy policy."
+            : undefined
+        }
+      >
         <div className="mt-3 rounded-[18px] border bg-card p-4 shadow-[0_1px_2px_rgba(16,18,28,0.04),0_8px_24px_rgba(16,18,28,0.04)] sm:mt-6 sm:p-6">
           <ToolWidget slug={slug} />
         </div>

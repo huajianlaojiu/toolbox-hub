@@ -243,8 +243,8 @@ export const fileGuidePosts: Post[] = [
         l: [
           "[[video-to-gif|Video to GIF]] builds a palette from the clip and refuses anything longer than 30 seconds. The result has no audio. Fast motion and a wide frame make a large file.",
           "[[video-to-audio|Video to Audio]] saves the soundtrack as MP3, AAC, WAV, OGG, Opus, or FLAC. If the file has no audio track, the extract fails instead of writing a silent file.",
-          "[[openreel-video-editor|OpenReel Video Editor]] is the timeline when the job is more than one trim: several tracks, transitions, text, and an audio mix. It relies on WebCodecs, so a current Chromium browser is the comfortable case. It does not add a Toolbox Hub watermark.",
-          "[[video-frame-capture|Video Frame Capture]] saves stills. [[pilko-frame-studio|Video Frame Studio]] adds scene changes, a contact sheet, and frames at subtitle timestamps. Neither one is a downloader.",
+          "[[openreel-video-editor|OpenReel Video Editor]] is the timeline when the job is more than one trim: several tracks, transitions, text, and an audio mix. It relies on WebCodecs, so a current Chromium browser is the comfortable case. It does not add a Toolbox Hub watermark. Unlike the ffmpeg tools above, it is an embedded third-party application and may contact its own services.",
+          "[[video-frame-capture|Video Frame Capture]] saves stills from a file you already have, in this browser. [[pilko-frame-studio|Video Frame Studio]] adds scene changes, a contact sheet, and frames at subtitle timestamps. That studio is an embedded third-party application and may contact its own services. Neither page downloads a video.",
         ],
       },
       { h: "A 12 minute screen recording that should be a short MP4" },
@@ -271,7 +271,7 @@ export const fileGuidePosts: Post[] = [
       { h: "What a tab will not do" },
       {
         p:
-          "It will not fetch a video from a streaming site. It will not invent frames that were never recorded, so slow motion only stretches frames that exist. It will not cut a stream-copy trim on an arbitrary frame. It will not reliably burn Chinese or Arabic into the picture with the bundled font. And a phone may run out of memory on a long file even though nothing was uploaded. Those limits are the reason the pages say them before you click.",
+          "It will not fetch a video from a streaming site. It will not invent frames that were never recorded, so slow motion only stretches frames that exist. It will not cut a stream-copy trim on an arbitrary frame. It will not reliably burn Chinese or Arabic into the picture with the bundled font. And a phone may run out of memory on a long file, because the work uses this device. Those limits are the reason the pages say them before you click.",
       },
     ],
   },
