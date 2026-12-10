@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: ready ? "Checkout return" : "Plans",
   description: ready
     ? "Return page after a Toolbox Hub Pro checkout. Payment is completed on the merchant page, not here."
-    : "Purchase of Toolbox Hub Pro is not available yet. This page does not take payment.",
+    : "A typical Toolbox Hub job stays free. This page does not charge a card.",
   robots: { index: false, follow: true },
   alternates: { canonical: "/pricing/success/" },
 };
@@ -20,11 +20,11 @@ export default function PricingSuccessPage() {
     return (
       <div className="mx-auto max-w-3xl px-4 py-10">
         <h1 className="text-3xl font-bold tracking-tight">
-          <I18nText id="Purchase is not available yet" />
+          <I18nText id="This page does not charge a card" />
         </h1>
         <div className="mt-4 space-y-4 text-sm leading-7 text-muted-foreground">
           <p>
-            <I18nText id="Toolbox Hub is not taking payment for Pro. There is no checkout to return from, and there is no license to activate. The free tools keep working." />
+            <I18nText id="Use any tool for a single job. The plans are on the pricing page." />
           </p>
           <p>
             <HashLink path="/pricing/" hash="plans" className="font-medium text-foreground underline underline-offset-4">

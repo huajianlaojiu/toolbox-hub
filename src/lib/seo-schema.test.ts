@@ -4,6 +4,7 @@ import test from "node:test";
 import { FREE_FILE_BATCH, FREE_FRAME_BATCH, PRO_FILE_BATCH, PRO_FRAME_BATCH, purchaseAvailable } from "./billing.ts";
 import { categoryListingItems } from "./category-listings.ts";
 import { localePathIndexable } from "./locale-index.ts";
+import { isIndexableFileTool } from "./tool-index.ts";
 import { LLMS_HIGHLIGHT_SLUGS } from "./llms-txt.ts";
 import { posts } from "./posts.ts";
 import { getToolContent } from "./tool-content.ts";
@@ -89,13 +90,16 @@ test("homepage FAQ describes the English-only site", () => {
   assert.ok(language);
   assert.match(language.a, /English only/);
   assert.match(language.a, /no language switcher/);
-  assert.match(language.a, /static redirects/);
+  assert.doesNotMatch(language.a, /static redirects/);
+  assert.doesNotMatch(language.a, /\/zh\//);
   assert.doesNotMatch(language.a, /machine-assisted/);
   assert.doesNotMatch(language.a, /other languages/i);
   const about = readFileSync(new URL("../app/(public)/about/page.tsx", import.meta.url), "utf8");
   const contact = readFileSync(new URL("../app/(public)/contact/page.tsx", import.meta.url), "utf8");
   assert.match(about, /English only/);
-  assert.match(about, /static redirects/);
+  assert.doesNotMatch(about, /static redirects/);
+  assert.doesNotMatch(about, /Purchase is not available yet/);
+  assert.doesNotMatch(about, /ad slots are empty/i);
   assert.doesNotMatch(about, /machine-assisted/);
   assert.match(about, /mailto:\$\{CONTACT_EMAIL\}/);
   assert.ok(contact.includes(`mailto:${CONTACT_EMAIL}`));
@@ -141,11 +145,9 @@ test("entity pages name Toolbox Hub without ratings or a search action", () => {
   assert.match(facts, /front door/);
   assert.match(facts, /lamejs/);
   assert.match(facts, new RegExp(CONTACT_EMAIL.replace(/\./g, "\\.")));
-  if (purchaseAvailable()) {
-    assert.doesNotMatch(facts, /Purchase is not available yet/);
-  } else {
-    assert.match(facts, /Purchase is not available yet/);
-  }
+  assert.doesNotMatch(facts, /Purchase is not available yet/);
+  assert.doesNotMatch(facts, /ad slots are empty/i);
+  assert.doesNotMatch(facts, /static redirects/);
   assert.doesNotMatch(facts, /aggregateRating|sameAs|SearchAction/);
   const rows = siteFactRows();
   assert.equal(rows.find((row) => row.term === "Contact")?.detail, CONTACT_EMAIL);
@@ -365,7 +367,8 @@ test("English pages stay indexable and the sitemap lists them", () => {
     assert.ok(locs.includes(`https://toolbox-hub.io${path}`), path);
   }
   for (const tool of visibleTools) {
-    assert.ok(locs.includes(`https://toolbox-hub.io/tools/${tool.slug}/`), tool.slug);
+    const listed = locs.includes(`https://toolbox-hub.io/tools/${tool.slug}/`);
+    assert.equal(listed, isIndexableFileTool(tool.slug), tool.slug);
   }
   for (const tool of tools.filter((entry) => entry.redirect)) {
     assert.equal(locs.includes(`https://toolbox-hub.io/tools/${tool.slug}/`), false, tool.slug);
@@ -541,12 +544,12 @@ test("citation copy matches frame batches, archive batches, and uuid limits", ()
   const frameText = JSON.stringify(frames);
   assert.match(frames.intro, /batch field accepts 1 to 30, and without Pro the run takes up to 8 evenly spaced frames/);
   assert.match(frames.intro, /Asking for more still exports the first 8/);
-  assert.match(frames.intro, /purchase is not available yet/);
+  assert.doesNotMatch(frames.intro, /not available yet/);
   assert.match(frames.howTo.find((step) => step.step === "Or batch capture")?.detail ?? "", /asking for more still exports the first 8/);
   const frameLimit = frames.faq.find((entry) => entry.q === "Is there a batch limit?");
   assert.match(frameLimit?.a ?? "", /field max is 30/);
   assert.match(frameLimit?.a ?? "", /uses up to 8/);
-  assert.match(frameLimit?.a ?? "", /Purchase of a larger batch is not available yet/);
+  assert.doesNotMatch(frameLimit?.a ?? "", /not available yet/);
   assert.doesNotMatch(frameText, /ask for 1 to 30/);
   assert.doesNotMatch(frameText, /how many frames \(1-30\)/);
   const frameCapture = readFileSync(new URL("../components/tools/video-frame-capture.tsx", import.meta.url), "utf8");
@@ -558,12 +561,12 @@ test("citation copy matches frame batches, archive batches, and uuid limits", ()
   const archiveText = JSON.stringify(archive);
   assert.match(archive.intro, /Create accepts up to 50 files/);
   assert.match(archive.intro, /Without Pro the run packs the first 3/);
-  assert.match(archive.intro, /Purchase of a larger batch is not available yet/);
+  assert.doesNotMatch(archive.intro, /not available yet/);
   assert.match(archive.howTo[1].detail, /Four or more on the free tier still pack only the first three/);
   assert.match(archive.howTo[1].detail, /For an existing archive, drop the ZIP or TAR/);
   const packLimit = archive.faq.find((entry) => /how many files I can pack/.test(entry.q));
   assert.match(packLimit?.a ?? "", /first 3 of 5/);
-  assert.match(packLimit?.a ?? "", /not available yet/);
+  assert.doesNotMatch(packLimit?.a ?? "", /not available yet/);
   assert.match(archive.faq.find((entry) => /Which archives/.test(entry.q))?.a ?? "", /ZIP and uncompressed TAR/);
   assert.match(archive.faq.find((entry) => /just one file/.test(entry.q))?.a ?? "", /each one can be downloaded on its own/);
   assert.doesNotMatch(archive.faq.find((entry) => /Which archives/.test(entry.q))?.a ?? "", /first 3/);
@@ -609,12 +612,12 @@ test("citation copy matches frame batches, archive batches, and uuid limits", ()
     assert.equal(marked.includes("ask for 1 to 30"), false, slug);
     if (slug === "video-frame-capture") {
       assert.match(String(howto.description), /exports the first 8/);
-      assert.match(String(app.description), /purchase is not available yet/);
+      assert.doesNotMatch(String(app.description), /not available yet/);
       assert.match(marked, /Is there a batch limit/);
     }
     if (slug === "archive-tool") {
       assert.match(String(howto.description), /packs the first 3/);
-      assert.match(String(app.description), /not available yet/);
+      assert.doesNotMatch(String(app.description), /not available yet/);
       assert.match(marked, /first 3 of 5/);
       assert.match(marked, /ZIP and uncompressed TAR/);
     }

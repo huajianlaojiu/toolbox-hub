@@ -133,7 +133,7 @@ export function siteFactRows(): SiteFactRow[] {
     {
       term: "Language",
       detail:
-        "English only. Older language-prefix URLs are static redirects to the English page, not translated editions.",
+        "English only.",
     },
     {
       term: "Tools",
@@ -148,7 +148,7 @@ export function siteFactRows(): SiteFactRow[] {
       term: "Price",
       detail: purchaseAvailable()
         ? `A typical job is free. Optional Pro is $${PRO_MONTHLY_USD} per month or $${PRO_YEARLY_USD} per year. Pro does not block that single job.`
-        : `A typical job is free. Pro is described at $${PRO_MONTHLY_USD} per month or $${PRO_YEARLY_USD} per year. Purchase is not available yet.`,
+        : `A typical job is free. Pro is described at $${PRO_MONTHLY_USD} per month or $${PRO_YEARLY_USD} per year.`,
     },
     { term: "Contact", detail: CONTACT_EMAIL },
   ];
@@ -246,11 +246,11 @@ export function siteFaqItems(): SiteFaqItem[] {
       q: "Is Toolbox Hub really free?",
       a: purchaseAvailable()
         ? "A typical single job is free: one file, one conversion, or one calculation, with no account. An optional Pro plan ($6 per month or $48 per year) raises batch limits, lets you download the job list saved in this browser, and removes ads. Pro does not block that single-job path."
-        : "A typical single job is free: one file, one conversion, or one calculation, with no account. An optional Pro plan is described on the pricing page. Purchase is not available yet. Pro does not block that single-job path.",
+        : "A typical single job is free: one file, one conversion, or one calculation, with no account. An optional Pro plan is described on the pricing page. Pro does not block that single-job path.",
     },
     {
       q: "Is my data uploaded to a server?",
-      a: "Most tools process your input in the browser and do not upload it to a server. Some tools download a processing engine, an OCR language model, or the lamejs MP3 encoder from a third-party CDN on first use. An AdSense account and ads.txt exist, but the visible ad slots are empty, so pages do not currently show an ad unit. Google Analytics is not configured. See the privacy policy for details.",
+      a: "Most tools process your input in the browser and do not upload it to a server. Some tools download a processing engine, an OCR language model, or the lamejs MP3 encoder from a third-party CDN on first use. See the privacy policy for what else the site may load.",
     },
     {
       q: "Can I use these tools on mobile?",
@@ -266,7 +266,7 @@ export function siteFaqItems(): SiteFaqItem[] {
     },
     {
       q: "Which language version of the site is maintained?",
-      a: "English only. The public site is in English, and these pages are checked against what the tools actually do. There is no language switcher. Older addresses that begin with a former language prefix, such as /zh/ or /pl/, are static redirects to the English page with the same path. They are not translated editions.",
+      a: "English only. The public site is in English, and these pages are checked against what the tools actually do. There is no language switcher.",
     },
   ];
 }

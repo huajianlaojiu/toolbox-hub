@@ -2,6 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { localePathIndexable } from "../src/lib/locale-index.ts";
 import { posts as postRecords } from "../src/lib/posts.ts";
+import { isIndexableFileTool } from "../src/lib/tool-index.ts";
 import { visibleTools } from "../src/lib/tools-data.ts";
 
 const ROOT = process.cwd();
@@ -37,8 +38,9 @@ const PUBLISHED = new Set([
 const LANGS_PUB = LANGS.filter((l) => PUBLISHED.has(l.code));
 const prefix = (code) => (code === "en" ? "" : `/${code}`);
 
-// redirect 旧地址是 noindex 中转页，visibleTools 已经排除，避免它们进 sitemap。
-const slugs = visibleTools.map((tool) => tool.slug);
+// redirect 旧地址是 noindex 中转页，visibleTools 已经排除。
+// 骰子、单位换算这类通用工具仍可打开，但不作为可索引内容进 sitemap。
+const slugs = visibleTools.filter((tool) => isIndexableFileTool(tool.slug)).map((tool) => tool.slug);
 
 const postSlugs = postRecords.map((post) => post.slug);
 

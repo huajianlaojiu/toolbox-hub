@@ -761,7 +761,7 @@ const OVERRIDES: Record<string, Record<string, ToolSeoOverride>> = {
     en: {
       title: "Merge Videos Online — Join Clips into MP4 | Toolbox Hub",
       description:
-        "Join clips into one H.264 MP4 named merged.mp4. The free run uses the first three of up to ten, and each clip needs audio. Purchase is not available yet.",
+        "Join clips into one H.264 MP4 named merged.mp4. The free run uses the first three of up to ten, and each clip needs audio.",
     },
   },
   "video-speed-changer": {

@@ -123,6 +123,17 @@ export function ToolPageSeo({ meta, content }: { meta: ToolPageMeta; content: To
         </ol>
       </section>
 
+      {content.example ? (
+        <section className="mt-8 max-w-3xl">
+          <h2 className="text-xl font-semibold mb-3">{t("Worked example")}</h2>
+          <div className="space-y-4">
+            {content.example.split("\n\n").map((para, i) => (
+              <p key={i} className="text-sm leading-7 text-muted-foreground">{para}</p>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       {content.tips && content.tips.length > 0 && (
         <section className="mt-8 max-w-3xl">
           <h2 className="text-xl font-semibold mb-3">{t("Tips and best practices")}</h2>
