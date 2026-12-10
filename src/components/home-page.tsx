@@ -10,10 +10,10 @@ import {
   HOME_SHORTCUTS,
   featuredImageLinks,
   featuredVideoLinks,
+  indexableVideoTools,
   orderedPdfListings,
   tileDescription,
   tileLabel,
-  videoTools,
 } from "@/lib/file-catalog";
 import { HOME_H1, HOME_INTRO, SITE_URL, homeEntityFacts, informationalPageJsonLd } from "@/lib/site-meta";
 
@@ -59,7 +59,7 @@ export default function HomePage() {
   const pdf = orderedPdfListings();
   const images = featuredImageLinks();
   const videos = featuredVideoLinks();
-  const videoCount = videoTools().length;
+  const videoCount = indexableVideoTools().length;
   const entityFacts = homeEntityFacts();
   const jsonLd = informationalPageJsonLd({
     path: "/",
@@ -172,7 +172,7 @@ export default function HomePage() {
             href="/video/"
             tone="video"
             label="See all {count}"
-            description="Speed, GIF, editor, and more"
+            description="Speed, GIF, stills, and more"
             icon={<CategoryGlyph name="vid-all" />}
             vars={{ count: String(videoCount) }}
           />

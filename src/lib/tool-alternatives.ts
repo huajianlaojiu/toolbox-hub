@@ -359,9 +359,9 @@ export const toolAlternatives: Record<string, ToolAlternative[]> = {
       label: "Add Subtitles",
     },
     {
-      when: "You need a still at each cue, not a change to the text.",
-      href: "/tools/pilko-frame-studio/",
-      label: "Video Frame Studio",
+      when: "You need a still from the video, not a change to the text. Frames are spaced on the clock, not on each cue.",
+      href: "/tools/video-frame-capture/",
+      label: "Video Frame Capture",
     },
   ],
   "video-to-gif": [

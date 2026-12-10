@@ -275,6 +275,23 @@ export function videoTools(): ToolMeta[] {
   return orderTools(VIDEO_FEATURED_SLUGS, "Video");
 }
 
+/**
+ * 首页计数和 /video/ 只列可索引的文件工具。
+ * 第三方 iframe、提词器、字幕文本编辑器和脚本工坊仍在完整目录里，不从这里链出去。
+ * 这份排除名单必须和 isIndexableFileTool 一致，测试会核对。
+ */
+const VIDEO_NOT_ON_FRONT_DOOR = new Set([
+  "pilko-frame-studio",
+  "openreel-video-editor",
+  "viral-video-studio",
+  "teleprompter",
+  "subtitle-editor",
+]);
+
+export function indexableVideoTools(): ToolMeta[] {
+  return videoTools().filter((tool) => !VIDEO_NOT_ON_FRONT_DOOR.has(tool.slug));
+}
+
 export function homeLabel(slug: string, fallback: string): string {
   return HOME_LABELS[slug] ?? fallback;
 }
@@ -523,7 +540,7 @@ export const VIDEO_DECISIONS: FileDecision[] = [
     home: true,
   },
   {
-    when: "Two or more clips should play as one MP4. More than three clips uses the first three until purchase exists.",
+    when: "Two or more clips should play as one MP4. If you add more than three, the free run uses the first three.",
     label: "Video Merger",
     href: "/tools/video-merger/",
   },
@@ -536,11 +553,6 @@ export const VIDEO_DECISIONS: FileDecision[] = [
     when: "A landscape clip needs a 9:16, 1:1, or 4:5 frame.",
     label: "Crop Video",
     href: "/tools/video-cropper/",
-  },
-  {
-    when: "The words or the timing need an edit, and the video itself should stay untouched.",
-    label: "Subtitle Editor",
-    href: "/tools/subtitle-editor/",
   },
 ];
 
