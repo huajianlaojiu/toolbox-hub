@@ -227,7 +227,7 @@ export const fileGuidePosts: Post[] = [
       { h: "Joining clips" },
       {
         p:
-          "[[video-merger|Video Merger]] joins clips in the order you set and re-encodes once to H.264. You can add up to ten. If you add more than three, the free run uses the first three. Mixed resolutions, codecs, or a clip with no audio track are the usual reasons a merge fails. Same camera, same frame size, and same frame rate is the reliable case. Resize the odd clip first.",
+          "[[video-merger|Video Merger]] joins clips in the order you set and re-encodes once to H.264. You can add up to ten. If you add more than three, the run uses the first three. Mixed resolutions, codecs, or a clip with no audio track are the usual reasons a merge fails. Same camera, same frame size, and same frame rate is the reliable case. Resize the odd clip first.",
       },
       { h: "Captions in the picture, or in a file" },
       {

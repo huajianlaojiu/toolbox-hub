@@ -31,7 +31,7 @@ Each link is a current English page.
 - [Compress Image](https://toolbox-hub.io/tools/image-compressor/): Shrink a JPEG, PNG, or WebP in the browser and compare the file size. PNG savings are often modest
 - [Crop Image](https://toolbox-hub.io/tools/image-cropper/): Crop a picture to 1:1, 4:5, 16:9, 9:16, or a freeform box
 - [Video Trimmer](https://toolbox-hub.io/tools/video-trimmer/): Copy streams between a start and end, in 0.1s steps, into an MP4. The cut can snap to a keyframe
-- [Video Merger](https://toolbox-hub.io/tools/video-merger/): Join clips into one H.264 MP4 named merged.mp4. The free run uses the first three of up to ten. Each clip needs audio
+- [Video Merger](https://toolbox-hub.io/tools/video-merger/): Join clips into one H.264 MP4 named merged.mp4. A run uses the first three of up to ten. Each clip needs audio
 - [Add Subtitles](https://toolbox-hub.io/tools/add-subtitles/): Burn SRT, VTT, or ASS captions into a video and download an MP4
 - [Audio Converter](https://toolbox-hub.io/tools/audio-converter/): WAV, MP3, M4A, or OGG. MP3 uses lamejs and opens at 192 kbps. M4A and OGG use MediaRecorder
 
@@ -63,7 +63,7 @@ Each link is a current English page.
 
 ## Video
 
-- [Video Merger](https://toolbox-hub.io/tools/video-merger/): Join clips into one H.264 MP4 named merged.mp4. The free run uses the first three of up to ten. Each clip needs audio
+- [Video Merger](https://toolbox-hub.io/tools/video-merger/): Join clips into one H.264 MP4 named merged.mp4. A run uses the first three of up to ten. Each clip needs audio
 - [Video Trimmer](https://toolbox-hub.io/tools/video-trimmer/): Copy streams between a start and end, in 0.1s steps, into an MP4. The cut can snap to a keyframe
 - [Video Compressor](https://toolbox-hub.io/tools/video-compressor/): Shrink a video locally, then download an MP4
 - [Resize Video](https://toolbox-hub.io/tools/video-resizer/): Change a video's resolution and download an MP4

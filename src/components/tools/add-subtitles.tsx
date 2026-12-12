@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Captions, Download, FileVideo, Loader2, RotateCcw, Upload } from "lucide-react";
 import { downloadBlob, formatBytes } from "@/lib/bytes";
 import { unsupportedCaptionGlyphs } from "@/lib/caption-font";
-import { useI18n, localizePath } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n";
 import { recordJob } from "@/lib/job-history";
 import { parseSubtitles, type CaptionPosition, type Cue } from "@/lib/subtitles";
 
@@ -28,7 +28,7 @@ function clock(ms: number): string {
 }
 
 export default function AddSubtitles() {
-  const { L, tl, lang } = useI18n();
+  const { L, tl } = useI18n();
   const [file, setFile] = useState<File | null>(null);
   const [videoUrl, setVideoUrl] = useState("");
   const [sourceW, setSourceW] = useState(0);
@@ -171,11 +171,7 @@ export default function AddSubtitles() {
       <p className="text-sm leading-6 text-muted-foreground">{L(LIMIT)}</p>
       <p className="text-sm leading-6 text-muted-foreground">{L(FONT_LIMIT)}</p>
       <p className="text-sm leading-6 text-muted-foreground">
-        {L("This burns the words into the picture. The download is an MP4, not a sidecar subtitle file. To edit cues first, use")}{" "}
-        <a href={localizePath("/tools/subtitle-editor/", lang)} className="font-medium text-primary hover:underline">
-          {L("Subtitle Editor")}
-        </a>
-        .
+        {L("This burns the words into the picture. The download is an MP4, not a sidecar subtitle file. If a line is wrong, or every cue is early or late by the same amount, correct the subtitle file before you burn it in.")}
       </p>
 
       <div className="grid gap-4 sm:grid-cols-2">
