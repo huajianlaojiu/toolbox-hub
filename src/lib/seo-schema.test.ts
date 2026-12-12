@@ -539,13 +539,18 @@ test("citation copy matches frame batches, archive batches, and uuid limits", ()
 
   const frames = getToolContent("video-frame-capture");
   const frameText = JSON.stringify(frames);
-  assert.match(frames.intro, /batch field accepts 1 to 30, and without Pro the run takes up to 8 evenly spaced frames/);
+  assert.match(frames.intro, /The batch field accepts 1 to 30\. A run exports up to 8 evenly spaced frames\./);
   assert.match(frames.intro, /Asking for more still exports the first 8/);
+  assert.doesNotMatch(frames.intro, /without Pro/i);
   assert.doesNotMatch(frames.intro, /not available yet/);
+  assert.match(frames.howTo.find((step) => step.step === "Or batch capture")?.detail ?? "", /A run exports up to 8 evenly spaced frames/);
   assert.match(frames.howTo.find((step) => step.step === "Or batch capture")?.detail ?? "", /asking for more still exports the first 8/);
   const frameLimit = frames.faq.find((entry) => entry.q === "Is there a batch limit?");
   assert.match(frameLimit?.a ?? "", /field max is 30/);
-  assert.match(frameLimit?.a ?? "", /uses up to 8/);
+  assert.match(frameLimit?.a ?? "", /exports up to 8/);
+  assert.doesNotMatch(frameLimit?.a ?? "", /without Pro/i);
+  assert.doesNotMatch(frameText, /without Pro/i);
+  assert.doesNotMatch(frameText, /A free run/);
   assert.doesNotMatch(frameLimit?.a ?? "", /not available yet/);
   assert.doesNotMatch(frameText, /ask for 1 to 30/);
   assert.doesNotMatch(frameText, /how many frames \(1-30\)/);

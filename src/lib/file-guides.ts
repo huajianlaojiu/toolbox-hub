@@ -188,7 +188,7 @@ export const fileGuidePosts: Post[] = [
     description:
       "Trim copies the frames. Compress, resize, and burned-in captions re-encode them. This is which Toolbox Hub video page matches the file you have, and the limits of doing it in a browser tab.",
     date: "2026-11-30",
-    updated: "2026-12-10",
+    updated: "2026-12-12",
     readingTime: "9 min read",
     category: "Video",
     blocks: [
@@ -232,7 +232,7 @@ export const fileGuidePosts: Post[] = [
       { h: "Captions in the picture, or in a file" },
       {
         p:
-          "[[subtitle-editor|Subtitle Editor]] changes an SRT, VTT, ASS, SSA, or SBV file. A shift moves the whole track earlier or later. It does not burn the words into the frames. Add Subtitles does that and downloads an MP4. Fix the timing in the editor first if every cue is early or late by the same amount.",
+          "[[add-subtitles|Add Subtitles]] burns an SRT, VTT, ASS, SSA, or SBV file into the picture and downloads an MP4. It does not edit that subtitle file, and it does not hand one back. If every cue is early or late by the same amount, correct the file before you burn it in.",
       },
       {
         p:

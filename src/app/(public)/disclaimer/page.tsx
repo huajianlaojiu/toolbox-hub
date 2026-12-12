@@ -43,7 +43,7 @@ export default function DisclaimerPage() {
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="Streaming sites" /></h2>
         <p>
-          <I18nText id="YouTube Thumbnail URLs turns a link to one video into the image addresses for its thumbnails. It does not download the video or the audio. This site has no page that downloads a video from a streaming site." />
+          <I18nText id="This site has no page that downloads a video or its audio from YouTube or any other streaming site. You need a file you already have." />
         </p>
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="Third-party links" /></h2>

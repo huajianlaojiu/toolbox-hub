@@ -2609,17 +2609,17 @@ const overrides: Record<string, ToolContent> = {
   },
   "video-frame-capture": {
     intro:
-      "Video Frame Capture saves one JPG or PNG, or an even-spread zip. The batch field accepts 1 to 30, and without Pro the run takes up to 8 evenly spaced frames. Asking for more still exports the first 8. Scrub to one moment for a cover image. Use the even spread when you want a contact sheet and do not already know the timestamp.\n\nFrames come from the decoded picture at the video's own resolution. A 1080p file gives a 1080p still. The even spread is not a scene detector: the frames land on the clock, not on the cuts. This page does not look for a hard cut between shots, and it does not read timestamps from a subtitle file. The video is read by the player in this tab. It is not uploaded, and no account is required. This page does not download the ffmpeg engine.",
+      "Video Frame Capture saves one JPG or PNG, or an even-spread zip. The batch field accepts 1 to 30. A run exports up to 8 evenly spaced frames. Asking for more still exports the first 8. Scrub to one moment for a cover image. Use the even spread when you want a contact sheet and do not already know the timestamp.\n\nFrames come from the decoded picture at the video's own resolution. A 1080p file gives a 1080p still. The even spread is not a scene detector: the frames land on the clock, not on the cuts. This page does not look for a hard cut between shots, and it does not read timestamps from a subtitle file. The video is read by the player in this tab. It is not uploaded, and no account is required. This page does not download the ffmpeg engine.",
     howTo: [
       { step: "Add a video", detail: "Drop in a clip. The player and timeline slider appear." },
       { step: "Capture a single frame", detail: "Drag the timestamp slider, choose JPG or PNG, and capture. The frame appears in the grid below." },
-      { step: "Or batch capture", detail: "The field accepts 1 to 30. A free run takes up to 8 evenly spaced frames, and asking for more still exports the first 8." },
+      { step: "Or batch capture", detail: "The field accepts 1 to 30. A run exports up to 8 evenly spaced frames, and asking for more still exports the first 8." },
       { step: "Download", detail: "Save frames individually or download everything as a ZIP." },
     ],
     faq: [
       { q: "What resolution are the frames?", a: "The video's native resolution. A 1080p video yields 1080p frames; the canvas captures the decoded frame at full size." },
       { q: "Why do batch frames land slightly off my expectation?", a: "They are placed at even intervals of the duration, which is ideal for coverage but not for specific moments. Use single-frame mode for precision." },
-      { q: "Is there a batch limit?", a: "The field max is 30. Without Pro the run uses up to 8. Asking for 30 still exports the first 8." },
+      { q: "Is there a batch limit?", a: "The field max is 30. A run exports up to 8 evenly spaced frames. Asking for 30 still exports the first 8." },
       { q: "Can I capture from any video format?", a: "Any format your browser can play: MP4, WebM, MOV and more. If the player shows it, the capture works." },
       { q: "Is the video uploaded?", a: "No. The video element reads the local file directly; frames are drawn on a canvas in your browser." },
     ],
