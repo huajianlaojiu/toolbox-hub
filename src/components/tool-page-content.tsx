@@ -90,12 +90,18 @@ export function ToolPageSeo({ meta, content }: { meta: ToolPageMeta; content: To
           <h2 className="text-xl font-semibold mb-3">{t("Use a different page when")}</h2>
           <ul className="space-y-3">
             {content.instead.map((item) => (
-              <li key={`${item.href}#${item.hash ?? ""}`} className="text-sm leading-6 text-muted-foreground">
-                <I18nLink href={item.href} hash={item.hash} className="font-semibold text-primary">
-                  {item.label}
-                </I18nLink>
-                {" — "}
-                {item.when}
+              <li key={`${item.href ?? "note"}#${item.hash ?? ""}#${item.when}`} className="text-sm leading-6 text-muted-foreground">
+                {item.href && item.label ? (
+                  <>
+                    <I18nLink href={item.href} hash={item.hash} className="font-semibold text-primary">
+                      {item.label}
+                    </I18nLink>
+                    {" — "}
+                    {item.when}
+                  </>
+                ) : (
+                  item.when
+                )}
               </li>
             ))}
           </ul>

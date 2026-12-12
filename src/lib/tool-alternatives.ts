@@ -1,7 +1,8 @@
 import type { ToolAlternative } from "@/lib/tool-content";
 
 /**
- * 英文工具页上的「换一页」。每条都指向已经上线的工具。
+ * 英文工具页上的「换一页」。有链接的条目指向已经上线、并且可索引的工具。
+ * 没有链接的条目只说明这一页做不到的事，不把读者送进 noindex 页。
  * 只挂在 getToolContent 的英文结果上；整篇译文替换时不带这组句子，避免中英混排。
  */
 export const toolAlternatives: Record<string, ToolAlternative[]> = {
@@ -350,6 +351,9 @@ export const toolAlternatives: Record<string, ToolAlternative[]> = {
       when: "A player refused the container, and burning words into the picture is not the job.",
       href: "/tools/video-converter/",
       label: "Video Converter",
+    },
+    {
+      when: "The words are Chinese, Japanese, Korean, Arabic, Hebrew, Thai, or emoji. This page's font will not draw them. Keep them in the subtitle file you already have. This page does not edit that file, and it does not hand one back.",
     },
   ],
   "subtitle-editor": [

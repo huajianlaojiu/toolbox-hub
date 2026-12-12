@@ -26,7 +26,7 @@ function interpolateContent(c: ToolContent, vars: Record<string, string>): ToolC
           instead: c.instead.map((item) => ({
             ...item,
             when: interpolate(item.when, vars),
-            label: interpolate(item.label, vars),
+            ...(item.label ? { label: interpolate(item.label, vars) } : {}),
           })),
         }
       : {}),

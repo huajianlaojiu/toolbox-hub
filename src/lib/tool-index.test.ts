@@ -240,9 +240,18 @@ test("indexable pages do not link to noindex tools", () => {
   const burn = readFileSync(new URL("../components/tools/add-subtitles.tsx", import.meta.url), "utf8");
   assert.equal(burn.includes("/tools/subtitle-editor/"), false);
   assert.equal(
-    toolAlternatives["add-subtitles"].some((item) => item.href.includes("subtitle-editor")),
+    toolAlternatives["add-subtitles"].some((item) => item.href?.includes("subtitle-editor")),
     false,
   );
+  const fontNote = toolAlternatives["add-subtitles"].find((item) => !item.href);
+  assert.match(fontNote?.when ?? "", /Chinese, Japanese, Korean, Arabic, Hebrew, Thai, or emoji/);
+  assert.match(fontNote?.when ?? "", /Keep them in the subtitle file you already have/);
+  assert.match(fontNote?.when ?? "", /does not hand one back/);
+  for (const item of toolAlternatives["add-subtitles"]) {
+    if (!item.href) continue;
+    const slug = item.href.split("/").filter(Boolean).at(-1) ?? "";
+    assert.equal(isIndexableFileTool(slug), true, item.href);
+  }
   const captions = JSON.stringify(getToolContent("add-subtitles"));
   assert.equal(captions.includes("Subtitle Editor"), false);
   const merger = JSON.stringify(getToolContent("video-merger"));

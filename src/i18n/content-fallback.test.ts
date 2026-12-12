@@ -108,6 +108,10 @@ test("file decisions, guides, and tool alternatives point at real pages", async 
     assert.ok(slugs.has(slug), slug);
     assert.ok(alternatives.length >= 2, slug);
     for (const alternative of alternatives) {
+      if (!alternative.href) {
+        assert.ok(alternative.when.length > 40, `${slug} note`);
+        continue;
+      }
       const match = /^\/tools\/([^/]+)\/$/.exec(alternative.href);
       assert.ok(match && slugs.has(match[1]) && match[1] !== slug, `${slug} -> ${alternative.href}`);
       if (alternative.hash) assert.ok(modes.has(alternative.hash), alternative.hash);
