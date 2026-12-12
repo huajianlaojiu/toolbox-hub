@@ -4,10 +4,10 @@ import { toolAlternatives } from "@/lib/tool-alternatives";
 import { tools } from "@/lib/tools-data";
 
 export interface ToolAlternative {
-  /** 另一页才是这个任务。 */
+  /** 另一页才是这个任务，或这一页做不到、也没有可索引的替代页。 */
   when: string;
-  href: string;
-  label: string;
+  href?: string;
+  label?: string;
   hash?: string;
 }
 
