@@ -175,7 +175,8 @@ test("the video front door does not send people to noindex video tools", () => {
     [block.p, block.b, ...(block.l ?? [])].flatMap((text) => (text ? parseLinks(text) : [])),
   );
   assert.equal(guideHrefs.some((part) => part.href === "/tools/video-frame-capture/"), true);
-  assert.equal(guideHrefs.some((part) => part.href === "/tools/subtitle-editor/"), true);
+  assert.equal(guideHrefs.some((part) => part.href === "/tools/add-subtitles/"), true);
+  assert.equal(guideHrefs.some((part) => part.href === "/tools/subtitle-editor/"), false);
   assert.equal(
     toolAlternatives["subtitle-editor"].some((item) => item.href.includes("pilko-frame-studio")),
     false,
@@ -200,7 +201,8 @@ test("the video front door does not send people to noindex video tools", () => {
   assert.equal(terms.includes("The Site displays third-party advertising"), false);
   assert.equal(disclaimer.includes("TikTok"), false);
   assert.equal(disclaimer.includes("Instagram"), false);
-  assert.match(disclaimer, /no page that downloads a video from a streaming site/);
+  assert.equal(disclaimer.includes("YouTube Thumbnail URLs"), false);
+  assert.match(disclaimer, /no page that downloads a video or its audio from YouTube or any other streaming site/);
   for (const needle of ["OpenReel", "Video Frame Studio", "script workshop", "/tools/teleprompter/", "/tools/subtitle-editor/", "until purchase"]) {
     assert.equal(videoPage.includes(needle), false, needle);
   }
