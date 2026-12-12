@@ -2403,17 +2403,17 @@ const overrides: Record<string, ToolContent> = {
   },
   "video-merger": {
     intro:
-      "Video Merger joins two or more clips into one MP4, in the order you set with the up and down arrows. A file is added only when the browser reports it as video, and the list stops at ten. The button stays disabled until there are two clips. With two or three, it reads Merge 2 videos or Merge 3 videos. With four files it reads Merge the first 3 of 4, and with more files the 3 stays while the second number is how many are in the list. A note on the page says the free run uses the first three.\n\nThe join is one re-encode: H.264 video with the veryfast preset, and AAC audio. The download is named merged.mp4. The page does not play that file back. Every clip must have a video stream and an audio stream, because the filter asks for both. A silent clip fails the run. The page does not insert silence, scale a frame, or add a crossfade. Same camera, same frame size, and same frame rate is the reliable case. Different resolutions are a usual reason the alert starts with \"Merge failed.\"\n\nThe clips stay on this device. They are not sent to a Toolbox Hub server. No account is required. The first run downloads the ffmpeg engine from the unpkg CDN, and later runs in the same tab reuse it. Keep the tab open while the encode runs.",
+      "Video Merger joins two or more clips into one MP4, in the order you set with the up and down arrows. A file is added only when the browser reports it as video, and the list stops at ten. The button stays disabled until there are two clips. With two or three, it reads Merge 2 videos or Merge 3 videos. With four files it reads Merge the first 3 of 4, and with more files the 3 stays while the second number is how many are in the list. The drop zone says a run merges the first 3.\n\nThe join is one re-encode: H.264 video with the veryfast preset, and AAC audio. The download is named merged.mp4. The page does not play that file back. Every clip must have a video stream and an audio stream, because the filter asks for both. A silent clip fails the run. The page does not insert silence, scale a frame, or add a crossfade. Same camera, same frame size, and same frame rate is the reliable case. Different resolutions are a usual reason the alert starts with \"Merge failed.\"\n\nThe clips stay on this device. They are not sent to a Toolbox Hub server. No account is required. The first run downloads the ffmpeg engine from the unpkg CDN, and later runs in the same tab reuse it. Keep the tab open while the encode runs.",
     howTo: [
       { step: "Add clips in order", detail: "Select video files. They appear in a numbered list, up to ten. Use the arrows to reorder before merging. A file the browser does not call video is left off the list." },
-      { step: "Check the batch and the tracks", detail: "Two or three clips run as selected. Four or more run as the first three on the free tier. Each clip needs a video stream and an audio stream, and matching frame size is the reliable case." },
+      { step: "Check the batch and the tracks", detail: "Two or three clips run as selected. Four or more run as the first three. Each clip needs a video stream and an audio stream, and matching frame size is the reliable case." },
       { step: "Merge", detail: "The button names the count it will actually encode. The pass is H.264, veryfast, with AAC audio. Keep the tab open." },
       { step: "Download merged.mp4", detail: "The page shows the file size and a download. It does not preview the joined file." },
     ],
     faq: [
       { q: "Are the clips uploaded?", a: "No. ffmpeg runs in this browser. The first run downloads the ffmpeg engine from the unpkg CDN. Later runs in the same tab reuse it. The clips are not sent to a Toolbox Hub server." },
       { q: "Why did my merge fail?", a: "The filter asks every clip for a video stream and an audio stream, and it does not scale the picture. Different resolutions, a silent clip, or a missing audio track fail the run. The alert starts with \"Merge failed.\" Convert the odd clip to a matching MP4 first, or resize it, then merge again." },
-      { q: "Is there a limit on how many clips?", a: "The list accepts up to ten. Without Pro, the run uses the first three. Four files make the button read Merge the first 3 of 4. Ten is also a practical limit for memory and encoding time. One clip cannot be merged: the button stays disabled until there are two." },
+      { q: "Is there a limit on how many clips?", a: "The list accepts up to ten. The run uses the first three. Four files make the button read Merge the first 3 of 4. Ten is also a practical limit for memory and encoding time. One clip cannot be merged: the button stays disabled until there are two." },
       { q: "How long does it take?", a: "Roughly as long as the kept clips take to re-encode, plus the setup. The page does not show a preview when it finishes. It offers merged.mp4." },
       { q: "Does merging lose quality?", a: "Yes, some. The clips are re-encoded once to H.264 with the veryfast preset, and the audio is AAC. It is one generation of loss, not a lossless join. There is no quality slider. Keep the source clips if you may need to cut again." },
       { q: "Can it add a transition or join a silent clip?", a: "No. There is no crossfade and no title card. A clip with no audio track fails, because the page does not pad silence. Match the frame size before you merge." },
@@ -2424,7 +2424,7 @@ const overrides: Record<string, ToolContent> = {
       "Putting several short clips in order with the arrows before one encode.",
     ],
     tips: [
-      "Put the clips in play order with the arrows before you merge. The free run keeps the first three.",
+      "Put the clips in play order with the arrows before you merge. The run keeps the first three.",
       "Give every clip an audio track and the same frame size. The filter does not fix either gap.",
     ],
   },
@@ -2791,7 +2791,7 @@ const overrides: Record<string, ToolContent> = {
   },
   "add-subtitles": {
     intro:
-      "Add Subtitles is for a player that will not load a separate caption file. It burns the cues into the picture and downloads an MP4. You provide a video plus an SRT, VTT, ASS, SSA, or SBV file. The preview shows roughly when each line appears, with the size, color, and position you picked: top, center, or bottom. The export is not a sidecar subtitle. Subtitle Editor is the page that only changes the text file.\n\nThe download uses the bundled Noto Sans Regular font. Latin, common accented European letters, Greek, and Cyrillic are covered. Chinese, Japanese, Korean, Arabic, Hebrew, Thai, and emoji are not in that font. The preview can still show those characters with a font on your device, and they can be missing or drawn as boxes in the MP4. The page lists the characters it cannot draw before you export.\n\nNothing is uploaded, and no account is required. The first run downloads the ffmpeg engine. A long video can be slow, and a phone may run out of memory. Styling is one size, one color, and one position. It will not match a captioning suite that styles each cue differently.",
+      "Add Subtitles is for a player that will not load a separate caption file. It burns the cues into the picture and downloads an MP4. You provide a video plus an SRT, VTT, ASS, SSA, or SBV file. The preview shows roughly when each line appears, with the size, color, and position you picked: top, center, or bottom. The export is not a sidecar subtitle. This page does not edit the subtitle file. If a line is wrong, or every cue is early or late by the same amount, correct that file before you burn it in.\n\nThe download uses the bundled Noto Sans Regular font. Latin, common accented European letters, Greek, and Cyrillic are covered. Chinese, Japanese, Korean, Arabic, Hebrew, Thai, and emoji are not in that font. The preview can still show those characters with a font on your device, and they can be missing or drawn as boxes in the MP4. The page lists the characters it cannot draw before you export.\n\nNothing is uploaded, and no account is required. The first run downloads the ffmpeg engine. A long video can be slow, and a phone may run out of memory. Styling is one size, one color, and one position. It will not match a captioning suite that styles each cue differently.",
     howTo: [
       { step: "Add a video and a subtitle file", detail: "SRT, VTT, ASS, SSA, and SBV are read in the browser. The cue count is shown when the file parses." },
       { step: "Set size, color, and position", detail: "Bottom, center, or top. Play the preview to see roughly when each line appears." },
@@ -2799,13 +2799,13 @@ const overrides: Record<string, ToolContent> = {
       { step: "Burn and download", detail: "Keep the tab open. The result is an MP4 with the words drawn into the frames." },
     ],
     faq: [
-      { q: "Is this the subtitle editor?", a: "No. Subtitle Editor changes the SRT, VTT, or ASS file. This page burns those cues into the video." },
+      { q: "Does this page edit the subtitle file?", a: "No. This page burns the cues into the video and downloads an MP4. It does not change the subtitle file." },
       { q: "Will Chinese or Arabic show up in the MP4?", a: "Not reliably. The bundled font does not include those scripts. The preview may still show them from your device, and the export can miss them." },
       { q: "Is the video uploaded?", a: "No. ffmpeg runs in this browser. The first run downloads the engine, about 25 MB." },
       { q: "Can a phone burn a long video?", a: "Sometimes. Large or long videos can be slow or run out of memory. A short clip on a desktop is the comfortable case." },
     ],
     useCases: ["Hardcoding English captions onto a short clip.", "Burning a VTT file when a player will not load a sidecar.", "Checking that a cue lands near the right moment before you export."],
-    tips: ["Edit timing in Subtitle Editor first if the cues are early or late.", "White text at the bottom is the most readable default."],
+    tips: ["Correct the subtitle file first if the cues are early or late.", "White text at the bottom is the most readable default."],
   },
   "openreel-video-editor": {
     intro:

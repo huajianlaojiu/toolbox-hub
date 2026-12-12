@@ -4,7 +4,8 @@ import test from "node:test";
 import { categoryListingItems } from "./category-listings.ts";
 import { toolAlternatives } from "./tool-alternatives.ts";
 import { FILE_TOOL_EXAMPLES } from "./file-tool-examples.ts";
-import { VIDEO_DECISIONS, indexableVideoTools, videoTools } from "./file-catalog.ts";
+import { MORE_LINKS, VIDEO_DECISIONS, indexableVideoTools, videoTools } from "./file-catalog.ts";
+import { hrefAllowedOnIndexablePost } from "./indexable-file-tools.ts";
 import { getToolContent } from "./tool-content.ts";
 import { getRelatedGuides } from "./related-guides.ts";
 import { DIRECTORY_POST_SLUGS, isDirectoryPost, postPageIndexable } from "./post-index.ts";
@@ -206,4 +207,46 @@ test("the video front door does not send people to noindex video tools", () => {
   for (const needle of ["OpenReel", "Video Frame Studio", "script workshop", "/tools/teleprompter/", "/tools/subtitle-editor/", "until purchase"]) {
     assert.equal(videoPage.includes(needle), false, needle);
   }
+});
+
+test("indexable pages do not link to noindex tools", () => {
+  for (const link of MORE_LINKS) {
+    const slug = link.href.split("/").filter(Boolean).at(-1) ?? "";
+    assert.equal(isIndexableFileTool(slug), true, link.href);
+  }
+  assert.equal(hrefAllowedOnIndexablePost("/tools/subtitle-editor/"), false);
+  assert.equal(hrefAllowedOnIndexablePost("/tools/md5-generator/"), false);
+  assert.equal(hrefAllowedOnIndexablePost("/tools/add-subtitles/"), true);
+  assert.equal(hrefAllowedOnIndexablePost("/blog/base64-is-not-encryption/"), true);
+  assert.equal(hrefAllowedOnIndexablePost("/blog/everyday-utility-tools/"), false);
+
+  for (const post of posts) {
+    if (isDirectoryPost(post.slug)) continue;
+    for (const block of post.blocks) {
+      for (const text of [block.p, block.b, block.s, ...(block.l ?? [])]) {
+        if (!text) continue;
+        for (const part of parseLinks(text)) {
+          if (!part.href || hrefAllowedOnIndexablePost(part.href)) continue;
+          const slug = part.href.split("/").filter(Boolean).at(-1) ?? "";
+          const blocked = part.href.startsWith("/blog/") ? isDirectoryPost(slug) : !isIndexableFileTool(slug);
+          assert.equal(blocked, true, `${post.slug} ${part.href}`);
+        }
+      }
+    }
+  }
+
+  const article = readFileSync(new URL("../components/post-article.tsx", import.meta.url), "utf8");
+  assert.match(article, /hrefAllowedOnIndexablePost/);
+  const burn = readFileSync(new URL("../components/tools/add-subtitles.tsx", import.meta.url), "utf8");
+  assert.equal(burn.includes("/tools/subtitle-editor/"), false);
+  assert.equal(
+    toolAlternatives["add-subtitles"].some((item) => item.href.includes("subtitle-editor")),
+    false,
+  );
+  const captions = JSON.stringify(getToolContent("add-subtitles"));
+  assert.equal(captions.includes("Subtitle Editor"), false);
+  const merger = JSON.stringify(getToolContent("video-merger"));
+  assert.doesNotMatch(merger, /without Pro/i);
+  assert.doesNotMatch(merger, /free tier/i);
+  assert.doesNotMatch(merger, /free run/i);
 });

@@ -83,7 +83,7 @@ export default function VideoMerger() {
     <div className="space-y-4">
       <label className="flex flex-col items-center gap-4 rounded-xl border-2 border-dashed p-8 cursor-pointer hover:border-primary hover:bg-muted/30 transition-all">
         <Upload className="h-8 w-8 text-muted-foreground" />
-        <p className="text-sm text-muted-foreground">{L("Add videos (2-10, same resolution recommended). Free merges 3 at a time.")}</p>
+        <p className="text-sm text-muted-foreground">{L("Add videos (2-10, same resolution recommended). A run merges the first 3.")}</p>
         <input type="file" accept="video/*" multiple className="hidden" onChange={(e) => addFiles(e.target.files)} />
       </label>
 

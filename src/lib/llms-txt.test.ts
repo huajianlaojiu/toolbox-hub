@@ -30,7 +30,7 @@ test("llms.txt leads with the file front door and lists real English tools", () 
   assert.match(llms, /not its own address/);
   assert.match(llms, /does not publish a markdown copy/);
   assert.match(llms, /lamejs MP3 encoder/);
-  assert.match(llms, /free run uses the first three/);
+  assert.match(llms, /A run uses the first three/);
   assert.match(llms, /10\.763915/);
   assert.match(llms, /4046\.86/);
   assert.match(llms, /3\.78541/);
@@ -77,7 +77,7 @@ test("llms.txt leads with the file front door and lists real English tools", () 
   assert.deepEqual(specificSlugs, [...LLMS_HIGHLIGHT_SLUGS]);
   assert.match(specificBlock, /Recompress embedded images/);
   assert.match(specificBlock, /PNG savings are often modest/);
-  assert.match(specificBlock, /free run uses the first three/);
+  assert.match(specificBlock, /A run uses the first three/);
   assert.match(specificBlock, /snap to a keyframe/);
   assert.match(llms, /## Full catalog/);
   assert.doesNotMatch(llms, /## Optional/);

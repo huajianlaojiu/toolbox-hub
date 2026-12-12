@@ -342,14 +342,14 @@ export const toolAlternatives: Record<string, ToolAlternative[]> = {
   ],
   "add-subtitles": [
     {
-      when: "A line is wrong, or every cue is early or late by the same amount. Fix the file before you burn it in.",
-      href: "/tools/subtitle-editor/",
-      label: "Subtitle Editor",
+      when: "You need a shorter clip, and the words are not the problem.",
+      href: "/tools/video-trimmer/",
+      label: "Video Trimmer",
     },
     {
-      when: "The words are Chinese, Japanese, Korean, Arabic, Hebrew, Thai, or emoji. This page's font will not draw them. Keep them in a subtitle file instead.",
-      href: "/tools/subtitle-editor/",
-      label: "Subtitle Editor",
+      when: "A player refused the container, and burning words into the picture is not the job.",
+      href: "/tools/video-converter/",
+      label: "Video Converter",
     },
   ],
   "subtitle-editor": [

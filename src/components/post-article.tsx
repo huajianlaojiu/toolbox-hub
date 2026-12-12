@@ -2,6 +2,7 @@
 import { useI18n, localizePath, intlLocale } from "@/lib/i18n";
 import { ChevronLeft, Clock, Calendar } from "lucide-react";
 import type { ReactNode } from "react";
+import { hrefAllowedOnIndexablePost } from "@/lib/indexable-file-tools";
 import { isDirectoryPost, parseLinks, posts as allPosts } from "@/lib/posts";
 import { purchaseAvailable } from "@/lib/billing";
 import { getPostI18n } from "@/i18n/posts";
@@ -9,8 +10,14 @@ import Breadcrumb from "@/components/breadcrumb";
 import AdUnit from "@/components/shared/ad-unit";
 import { I18nText, ReadingTime } from "@/components/i18n-text";
 
+function linkedHref(href: string | undefined, indexable: boolean): string | undefined {
+  if (!href) return undefined;
+  if (indexable && !hrefAllowedOnIndexablePost(href)) return undefined;
+  return href;
+}
+
 /** 渲染段落：处理 **bold** 与 [[slug|Title]] 内链 */
-function RichText({ text }: { text: string }) {
+function RichText({ text, indexable }: { text: string; indexable: boolean }) {
   const { lang } = useI18n();
   const paragraphs = text.split("\n\n");
   return (
@@ -19,9 +26,10 @@ function RichText({ text }: { text: string }) {
         const parts: ReactNode[] = [];
         const segments = parseLinks(para);
         segments.forEach((seg) => {
-          if (seg.href) {
+          const href = linkedHref(seg.href, indexable);
+          if (href) {
             parts.push(
-              <a key={parts.length} href={localizePath(seg.href, lang)} className="font-medium text-primary hover:underline">
+              <a key={parts.length} href={localizePath(href, lang)} className="font-medium text-primary hover:underline">
                 {seg.text}
               </a>
             );
@@ -52,15 +60,16 @@ function RichText({ text }: { text: string }) {
 }
 
 /** 单行渲染（列表项/提示框）：**bold** + [[slug|Title]] */
-function RichTextInline({ text }: { text: string }) {
+function RichTextInline({ text, indexable }: { text: string; indexable: boolean }) {
   const { lang } = useI18n();
   const segments = parseLinks(text);
   return (
     <>
       {segments.map((seg, si) => {
-        if (seg.href) {
+        const href = linkedHref(seg.href, indexable);
+        if (href) {
           return (
-            <a key={si} href={localizePath(seg.href, lang)} className="font-medium text-primary hover:underline">
+            <a key={si} href={localizePath(href, lang)} className="font-medium text-primary hover:underline">
               {seg.text}
             </a>
           );
@@ -86,6 +95,7 @@ export function PostArticle({ slug }: { slug: string }) {
   const base = allPosts.find((p) => p.slug === slug);
   const post = (base && getPostI18n(lang, slug)) || base;
   if (!post) return null;
+  const indexable = !isDirectoryPost(slug);
 
   // Rotate related posts instead of always showing the first two entries.
   // The previous `.slice(0, 2)` meant the nine in-depth guides had zero
@@ -176,7 +186,7 @@ export function PostArticle({ slug }: { slug: string }) {
             if (block.p) {
               return (
                 <div key={i} className="space-y-4">
-                  <RichText text={block.p} />
+                  <RichText text={block.p} indexable={indexable} />
                 </div>
               );
             }
@@ -194,7 +204,7 @@ export function PostArticle({ slug }: { slug: string }) {
                     <li key={j} className="flex gap-3">
                       <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60" />
                       <span className="text-sm leading-7 text-muted-foreground">
-                        <RichTextInline text={item} />
+                        <RichTextInline text={item} indexable={indexable} />
                       </span>
                     </li>
                   ))}
@@ -205,7 +215,7 @@ export function PostArticle({ slug }: { slug: string }) {
               return (
                 <aside key={i} className="rounded-lg border-l-4 border-primary bg-primary/5 p-5">
                   <p className="text-sm font-medium leading-7 text-primary">
-                    <RichTextInline text={block.b} />
+                    <RichTextInline text={block.b} indexable={indexable} />
                   </p>
                 </aside>
               );

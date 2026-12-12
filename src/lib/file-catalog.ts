@@ -237,7 +237,7 @@ const HOME_DESCRIPTIONS: Record<string, string> = {
   "image-rotator": "Rotate in 90° steps or flip, then download.",
   "image-watermark": "Stamp text or a picture, with size, opacity, and position.",
   "add-subtitles": "Burn captions into the picture and download an MP4.",
-  "video-merger": "Join clips into one MP4. The free run uses the first three of up to ten.",
+  "video-merger": "Join clips into one MP4. A run uses the first three of up to ten.",
   "video-trimmer": "Cut a clip to a start and end time, then keep only that part.",
   "video-compressor": "Shrink a video into a smaller MP4 file.",
   "video-resizer": "Change the resolution. Upscaling does not add real detail.",
@@ -371,7 +371,7 @@ export const START_ITEMS: HomeLink[] = [
   },
   {
     label: "Video Merger",
-    description: "Join clips into one MP4. The free run uses the first three of up to ten.",
+    description: "Join clips into one MP4. A run uses the first three of up to ten.",
     icon: "combine",
     href: `/tools/${toolOrThrow("video-merger").slug}/`,
   },
@@ -540,7 +540,7 @@ export const VIDEO_DECISIONS: FileDecision[] = [
     home: true,
   },
   {
-    when: "Two or more clips should play as one MP4. If you add more than three, the free run uses the first three.",
+    when: "Two or more clips should play as one MP4. If you add more than three, the run uses the first three.",
     label: "Video Merger",
     href: "/tools/video-merger/",
   },
@@ -579,12 +579,9 @@ export const FILE_GUIDES: { href: string; title: string; detail: string; topic: 
 
 /** 首页底部只留文件相关的常用工具，计算器和随机工具仍在完整目录里。 */
 export const MORE_LINKS: HomeLink[] = [
-  "data-converter",
-  "qr-code-generator",
-  "password-generator",
-  "archive-tool",
-  "excel-converter",
   "audio-converter",
+  "audio-trimmer",
+  "favicon-generator",
 ].map((slug) => {
   const tool = toolOrThrow(slug);
   return { label: homeLabel(slug, tool.title), href: `/tools/${slug}/` };
