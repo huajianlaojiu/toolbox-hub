@@ -213,6 +213,12 @@ test("the video front door does not send people to noindex video tools", () => {
   const privacy = readFileSync(new URL("../app/(public)/privacy/page.tsx", import.meta.url), "utf8");
   assert.equal(privacy.includes("Pro flag"), false);
   assert.match(privacy, /does not offer a paid plan/);
+  const directory = readFileSync(new URL("../app/(public)/tools/page.tsx", import.meta.url), "utf8");
+  assert.equal(directory.includes("A single job stays free"), false);
+  assert.match(directory, /The tools are free, and there is no paid plan/);
+  const pricing = readFileSync(new URL("../app/(public)/pricing/page.tsx", import.meta.url), "utf8");
+  assert.equal(pricing.includes("What is included in a free job?"), false);
+  assert.match(pricing, /What does a job include\?/);
   for (const needle of ["OpenReel", "Video Frame Studio", "script workshop", "/tools/teleprompter/", "/tools/subtitle-editor/", "until purchase"]) {
     assert.equal(videoPage.includes(needle), false, needle);
   }
