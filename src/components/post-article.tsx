@@ -229,7 +229,7 @@ export function PostArticle({ slug }: { slug: string }) {
           <p className="mt-2 text-sm text-muted-foreground leading-7">
             <I18nText id={purchaseAvailable()
               ? "Every tool referenced in this guide processes your input in the browser rather than uploading it to a server we operate, and requires no account. A typical single job stays free. Larger batches, history export, and an ad-free page are optional on Pro. A few tools load a processing engine from a CDN on first use; see the privacy policy for details."
-              : "Every tool referenced in this guide processes your input in the browser rather than uploading it to a server we operate, and requires no account. A typical single job stays free. A few tools load a processing engine from a CDN on first use; see the privacy policy for details."} />{" "}
+              : "Every tool referenced in this guide processes your input in the browser rather than uploading it to a server we operate, and requires no account. The tools are free, and there is no paid plan. A few tools load a processing engine from a CDN on first use; see the privacy policy for details."} />{" "}
             <a href={localizePath("/", lang)} className="text-primary hover:underline">
               <I18nText id="Browse the full toolbox →" />
             </a>

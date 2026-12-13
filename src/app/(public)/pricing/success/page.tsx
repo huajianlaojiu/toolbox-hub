@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: ready ? "Checkout return" : "Free tools",
   description: ready
     ? "Return page after a Toolbox Hub Pro checkout. Payment is completed on the merchant page, not here."
-    : "A typical Toolbox Hub job stays free and needs no account.",
+    : "The tools are free and need no account. There is no paid plan.",
   robots: { index: false, follow: true },
   alternates: { canonical: "/pricing/success/" },
 };
@@ -25,7 +25,7 @@ export default function PricingSuccessPage() {
         </h1>
         <div className="mt-4 space-y-4 text-sm leading-7 text-muted-foreground">
           <p>
-            <I18nText id="A typical single job needs no account. Open the tool that matches the file." />
+            <I18nText id="A job needs no account. Open the tool that matches the file." />
           </p>
           <p className="flex flex-wrap gap-x-4 gap-y-2">
             <I18nLink href="/pdf/" className="font-medium text-foreground underline underline-offset-4">

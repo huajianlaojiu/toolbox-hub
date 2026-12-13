@@ -2,6 +2,7 @@
 import type { ReactNode } from "react";
 import I18nLink from "@/components/i18n-link";
 import type { ToolContent } from "@/lib/tool-content";
+import { aboutHeading, howHeading, whereHeading } from "@/lib/tool-headings";
 import { useI18n } from "@/lib/i18n";
 
 /**
@@ -77,7 +78,7 @@ export function ToolPageSeo({ meta, content }: { meta: ToolPageMeta; content: To
   return (
     <>
       <section className="mt-10 max-w-3xl">
-        <h2 className="text-xl font-semibold mb-3">{tl("About the {title}", { title: meta.title })}</h2>
+        <h2 className="text-xl font-semibold mb-3">{aboutHeading(meta.title) ?? tl("About the {title}", { title: meta.title })}</h2>
         <div className="space-y-4">
           {content.intro.split("\n\n").map((para, i) => (
             <p key={i} className="text-sm leading-7 text-muted-foreground">{para}</p>
@@ -110,7 +111,7 @@ export function ToolPageSeo({ meta, content }: { meta: ToolPageMeta; content: To
 
       {content.useCases && content.useCases.length > 0 && (
         <section className="mt-8 max-w-3xl">
-          <h2 className="text-xl font-semibold mb-3">{tl("Where people use the {title}", { title: meta.title })}</h2>
+          <h2 className="text-xl font-semibold mb-3">{whereHeading(meta.title) ?? tl("Where people use the {title}", { title: meta.title })}</h2>
           <ul className="list-disc pl-5 space-y-2 text-sm text-muted-foreground leading-6">
             {content.useCases.map((u, i) => (<li key={i}>{u}</li>))}
           </ul>
@@ -118,7 +119,7 @@ export function ToolPageSeo({ meta, content }: { meta: ToolPageMeta; content: To
       )}
 
       <section className="mt-8 max-w-3xl">
-        <h2 className="text-xl font-semibold mb-3">{tl("How to use the {title}", { title: meta.title })}</h2>
+        <h2 className="text-xl font-semibold mb-3">{howHeading(meta.title) ?? tl("How to use the {title}", { title: meta.title })}</h2>
         <ol className="space-y-4">
           {content.howTo.map((h, i) => (
             <li key={i} className="flex gap-3">

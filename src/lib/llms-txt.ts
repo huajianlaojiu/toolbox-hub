@@ -59,7 +59,7 @@ function pricingProse(): string {
   if (purchaseAvailable()) {
     return `An optional Pro plan is $${PRO_MONTHLY_USD} per month or $${PRO_YEARLY_USD} per year. It raises batch limits, lets the visitor download the job list saved in this browser, and removes ads. Pro does not block a typical single job, and no account is required for that job.`;
   }
-  return "A typical single job stays free, and no account is required. Batch tools include a few files at a time.";
+  return "The tools are free, and there is no paid plan. No account is required. Batch tools include a few files at a time.";
 }
 
 function facts(): string[] {

@@ -64,7 +64,7 @@ export const PRICING_TITLE_PLANNED = "Free use on Toolbox Hub";
 export const PRICING_DESCRIPTION_READY =
   "Optional Pro plan for larger file batches, a JSON export of the job list kept in this browser, and no ads. Single-job use of every tool stays free.";
 export const PRICING_DESCRIPTION_PLANNED =
-  "A typical job on Toolbox Hub is free and needs no account. PDF, image, and video tools run in the browser. Batch tools include a few files at a time.";
+  "The tools are free and need no account. There is no paid plan. PDF, image, and video tools run in the browser. Batch tools include a few files at a time.";
 
 export function pricingTitle(): string {
   return purchaseAvailable() ? PRICING_TITLE_READY : PRICING_TITLE_PLANNED;

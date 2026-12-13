@@ -25,7 +25,7 @@ export default function TermsPage() {
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="1. The service" /></h2>
         <p>
-          <I18nText id="Toolbox Hub provides browser tools for PDFs, images, videos, and other jobs. A typical single job is free and does not require an account. We may add, change, or remove tools and features at any time. A tool may be changed or withdrawn if it becomes unmaintainable, insecure, or subject to a third-party limitation." />
+          <I18nText id="Toolbox Hub provides browser tools for PDFs, images, videos, and other jobs. The tools are free and do not require an account. There is no paid plan. We may add, change, or remove tools and features at any time. A tool may be changed or withdrawn if it becomes unmaintainable, insecure, or subject to a third-party limitation." />
         </p>
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="2. Acceptable use" /></h2>

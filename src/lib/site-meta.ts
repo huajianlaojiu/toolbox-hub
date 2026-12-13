@@ -148,7 +148,7 @@ export function siteFactRows(): SiteFactRow[] {
       term: "Price",
       detail: purchaseAvailable()
         ? `A typical job is free. Optional Pro is $${PRO_MONTHLY_USD} per month or $${PRO_YEARLY_USD} per year. Pro does not block that single job.`
-        : "A typical job is free.",
+        : "The tools are free. There is no paid plan.",
     },
     { term: "Contact", detail: CONTACT_EMAIL },
   ];
@@ -246,7 +246,7 @@ export function siteFaqItems(): SiteFaqItem[] {
       q: "Is Toolbox Hub really free?",
       a: purchaseAvailable()
         ? "A typical single job is free: one file, one conversion, or one calculation, with no account. An optional Pro plan ($6 per month or $48 per year) raises batch limits, lets you download the job list saved in this browser, and removes ads. Pro does not block that single-job path."
-        : "Yes. A typical single job is free: one file, one conversion, or one calculation, with no account.",
+        : "Yes. The tools are free: one file, one conversion, or one calculation, with no account. There is no paid plan.",
     },
     {
       q: "Is my data uploaded to a server?",
