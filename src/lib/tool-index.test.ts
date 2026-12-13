@@ -5,7 +5,7 @@ import { categoryListingItems } from "./category-listings.ts";
 import { toolAlternatives } from "./tool-alternatives.ts";
 import { FILE_TOOL_EXAMPLES } from "./file-tool-examples.ts";
 import { MORE_LINKS, VIDEO_DECISIONS, indexableVideoTools, videoTools } from "./file-catalog.ts";
-import { hrefAllowedOnIndexablePost } from "./indexable-file-tools.ts";
+import { hrefAllowedOnIndexablePost, relatedToolSlugs } from "./indexable-file-tools.ts";
 import { getToolContent } from "./tool-content.ts";
 import { getRelatedGuides } from "./related-guides.ts";
 import { DIRECTORY_POST_SLUGS, isDirectoryPost, postPageIndexable } from "./post-index.ts";
@@ -251,6 +251,27 @@ test("indexable pages do not link to noindex tools", () => {
     if (!item.href) continue;
     const slug = item.href.split("/").filter(Boolean).at(-1) ?? "";
     assert.equal(isIndexableFileTool(slug), true, item.href);
+  }
+
+  assert.deepEqual(relatedToolSlugs("favicon-generator"), [
+    "image-cropper",
+    "image-format-converter",
+    "image-resizer",
+  ]);
+  for (const slug of indexableFileTools().map((tool) => tool.slug)) {
+    for (const related of relatedToolSlugs(slug)) {
+      assert.equal(isIndexableFileTool(related), true, `${slug} -> ${related}`);
+      assert.equal(["color-converter", "gradient-generator", "box-shadow-generator"].includes(related), false, related);
+    }
+  }
+  assert.equal(relatedToolSlugs("audio-converter").includes("audio-trimmer"), true);
+  assert.equal(relatedToolSlugs("image-compressor").includes("image-resizer"), true);
+  for (const tool of indexableFileTools()) {
+    for (const alternative of toolAlternatives[tool.slug] ?? []) {
+      if (!alternative.href) continue;
+      const target = alternative.href.split("/").filter(Boolean).at(-1) ?? "";
+      assert.equal(isIndexableFileTool(target), true, `${tool.slug} -> ${alternative.href}`);
+    }
   }
   const captions = JSON.stringify(getToolContent("add-subtitles"));
   assert.equal(captions.includes("Subtitle Editor"), false);
