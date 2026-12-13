@@ -146,8 +146,8 @@ test("the video front door does not send people to noindex video tools", () => {
     "teleprompter",
     "subtitle-editor",
   ];
-  assert.equal(videoTools().length, 17);
-  assert.equal(indexableVideoTools().length, 12);
+  assert.equal(videoTools().length, 18);
+  assert.equal(indexableVideoTools().length, 13);
   for (const tool of videoTools()) {
     const listed = indexableVideoTools().some((item) => item.slug === tool.slug);
     assert.equal(listed, isIndexableFileTool(tool.slug), tool.slug);

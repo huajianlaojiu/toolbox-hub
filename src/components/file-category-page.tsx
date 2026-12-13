@@ -33,9 +33,9 @@ const COPY: Record<
     title: "PDF tools",
     countLine: "{count} tools. Merge, compress, or protect a file in your browser.",
     lead: [
-      "Toolbox Hub's PDF tools are this English page. A job that is not listed below is not offered. Merge PDF is a mode of the PDF toolkit, not its own address.",
+      "Toolbox Hub's PDF tools are this English page. A job that is not listed below is not offered. Merge PDF has its own page.",
       "These pages do a specific PDF job in your browser. You choose a file on this device, the page builds the download, and the PDF is not uploaded to Toolbox Hub. No account is required.",
-      "The tiles are the whole PDF inventory. Merge, split, images to PDF, PDF to images, and PDF to text are tabs in one toolkit. Compress, rotate, organize, watermark, page numbers, and password protection each have their own page. There is no PDF-to-Word conversion, no tool that removes a password, and no editor for rewriting the words already on a page.",
+      "The tiles are the whole PDF inventory. Merge, split, images to PDF, PDF to images, PDF to text, compress, rotate, organize, watermark, page numbers, and password protection each have their own page. There is no PDF-to-Word conversion, no tool that removes a password, and no editor for rewriting the words already on a page.",
     ],
     sections: [
       {

@@ -197,8 +197,8 @@ test("entity pages name Toolbox Hub without ratings or a search action", () => {
 
 test("front-door lists cite real pages and keep merge on the toolkit", () => {
   const pdf = categoryListingItems("pdf");
-  assert.ok(pdf.some((item) => item.url === "https://toolbox-hub.io/tools/pdf-toolkit/#merge"));
-  assert.equal(pdf.some((item) => item.url.includes("/tools/merge-pdf")), false);
+  assert.ok(pdf.some((item) => item.url === "https://toolbox-hub.io/tools/merge-pdf/"));
+  assert.equal(pdf.some((item) => item.url.includes("/tools/merge-pdf")), true);
   const page = collectionPageJsonLd({
     path: "/pdf/",
     name: "PDF tools",
@@ -386,10 +386,10 @@ test("English pages stay indexable and the sitemap lists them", () => {
   for (const slug of DIRECTORY_POST_SLUGS) {
     assert.equal(locs.includes(`https://toolbox-hub.io/blog/${slug}/`), false, slug);
   }
-  assert.equal(locs.length, 52);
+  assert.equal(locs.length, 58);
   assert.equal(xml.includes("/zh/"), false);
   assert.equal(xml.includes('hreflang="zh"'), false);
-  assert.equal(xml.includes("/tools/merge-pdf/"), false);
+  assert.equal(xml.includes("/tools/merge-pdf/"), true);
   const head = readFileSync(new URL("../components/document.tsx", import.meta.url), "utf8");
   assert.match(head, /rel="describedby" href=\{`\$\{SITE_URL\}\/llms\.txt`\}/);
   const footer = readFileSync(new URL("../components/footer.tsx", import.meta.url), "utf8");
@@ -646,7 +646,7 @@ test("every public English tool can be listed, and merge is not its own URL", ()
   const slugs = visibleTools.map((tool) => tool.slug);
   assert.ok(slugs.includes("compress-pdf"));
   assert.ok(slugs.includes("pdf-toolkit"));
-  assert.equal(slugs.includes("merge-pdf"), false);
+  assert.equal(slugs.includes("merge-pdf"), true);
   assert.equal(slugs.includes("json-formatter"), false);
   assert.equal(new Set(slugs).size, slugs.length);
 });

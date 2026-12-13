@@ -99,4 +99,22 @@ export const FILE_TOOL_EXAMPLES: Record<string, string> = {
 
   "audio-trimmer":
     "Drop a voice memo, wait for the waveform, and drag the start marker past the silence at the head. Play the selection before you export. The cut is on the decoded audio buffer, so the boundary is the sample you dropped, not a video keyframe.\n\nExport WAV when the trim feeds another edit, or MP3 at 192 kbps for a file you will send. MP3 export downloads the lamejs script from the unpkg CDN the first time. There is no fade control on this page. The audio file is not uploaded.",
+
+  "merge-pdf":
+    "Add chapter 2, then chapter 1. The list shows the files in that order, and Move up or Move down changes it before the merge. Add files appends more PDFs instead of replacing the list. Remove drops one file from the list only. The download is one PDF named merged.pdf, with the pages in list order.\n\nThe button stays disabled until at least two files are in the list. One run can merge up to 50 PDFs; only then does the page keep the first 50 and say so. The files stay in this browser and are not uploaded.",
+
+  "split-pdf":
+    "Open a longer PDF and type a range such as 1-3, 5. The download is a new PDF with those pages, and the original file on your computer is not changed. Turn on the option that writes every page as its own file when you want a zip of separate pages instead.\n\nA range outside the page count is ignored for the pages that do not exist. This page does not join files. If the pages you want are in different PDFs, merge them first.",
+
+  "images-to-pdf":
+    "Choose JPG or PNG files in the order they should appear. Each picture becomes one page. A max width of 0 keeps each picture at its own width. A smaller max width shrinks wide photos before they are placed on the page.\n\nThe download is one PDF. Other image types are not the job of this page. The pictures stay in this browser.",
+
+  "pdf-to-images":
+    "Choose one PDF and pick a resolution scale from 1x to 3x. Every page is rendered as a PNG, and the download is a zip of those pictures.\n\nUse this when the next step needs a picture rather than a document. It does not edit the PDF, and it does not read the text.",
+
+  "pdf-to-text":
+    "Choose one PDF that already has a text layer. The words appear in the box and download as a .txt file.\n\nA scan with no text layer comes back empty. This page does not run OCR. Use Image to Text when the words are inside a picture.",
+
+  "video-download":
+    "Paste a Douyin, Kuaishou, Bilibili, or Xiaohongshu link, or paste the share text that contains the link. Get download link asks the Toolbox Hub parser proxy for the video. When a link comes back, Download video opens it. An image post shows the original pictures instead.\n\nA link from another site is rejected before the request. YouTube is not supported on this page.",
 };

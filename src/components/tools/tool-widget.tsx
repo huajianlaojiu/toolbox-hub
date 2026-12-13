@@ -81,6 +81,13 @@ const TOOLS: Record<string, ComponentType> = {
   "password-strength": lazyTool(() => import("./password-strength")),
   "pdf-page-numbers": lazyTool(() => import("./pdf-page-numbers")),
   "pdf-toolkit": lazyTool(() => import("./pdf-toolkit")),
+  "merge-pdf": lazyTool(() => import("./pdf-toolkit").then((mod) => ({ default: mod.MergePdfTool }))),
+  "split-pdf": lazyTool(() => import("./pdf-toolkit").then((mod) => ({ default: mod.SplitPdfTool }))),
+  "images-to-pdf": lazyTool(() => import("./pdf-toolkit").then((mod) => ({ default: mod.ImagesToPdfTool }))),
+  "pdf-to-images": lazyTool(() => import("./pdf-toolkit").then((mod) => ({ default: mod.PdfToImagesTool }))),
+  "pdf-to-text": lazyTool(() => import("./pdf-toolkit").then((mod) => ({ default: mod.PdfToTextTool }))),
+  "video-download": lazyTool(() => import("./video-download")),
+
   "protect-pdf": lazyTool(() => import("./protect-pdf")),
   "phone-formatter": lazyTool(() => import("./phone-formatter")),
   "pomodoro-timer": lazyTool(() => import("./pomodoro-timer")),

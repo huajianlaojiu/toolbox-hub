@@ -5,17 +5,17 @@ import { Upload, Copy, Download, Loader2, Check, X } from "lucide-react";
 /** 语言代码遵循 tessdata 命名规范 */
 const LANGS = [
   { code: "eng", label: "English" },
-  { code: "chi_sim", label: "简体中文 (Chinese Simplified)" },
-  { code: "chi_tra", label: "繁體中文 (Chinese Traditional)" },
-  { code: "jpn", label: "日本語 (Japanese)" },
-  { code: "kor", label: "한국어 (Korean)" },
-  { code: "spa", label: "Español (Spanish)" },
-  { code: "fra", label: "Français (French)" },
-  { code: "deu", label: "Deutsch (German)" },
-  { code: "ita", label: "Italiano (Italian)" },
-  { code: "por", label: "Português (Portuguese)" },
-  { code: "rus", label: "Русский (Russian)" },
-  { code: "ara", label: "العربية (Arabic)" },
+  { code: "spa", label: "Spanish" },
+  { code: "fra", label: "French" },
+  { code: "deu", label: "German" },
+  { code: "ita", label: "Italian" },
+  { code: "por", label: "Portuguese" },
+  { code: "rus", label: "Russian" },
+  { code: "ara", label: "Arabic" },
+  { code: "jpn", label: "Japanese" },
+  { code: "kor", label: "Korean" },
+  { code: "chi_sim", label: "Chinese (Simplified)" },
+  { code: "chi_tra", label: "Chinese (Traditional)" },
 ];
 
 function downloadText(text: string, filename: string) {

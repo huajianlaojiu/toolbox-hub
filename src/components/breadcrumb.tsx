@@ -24,7 +24,7 @@ export default function Breadcrumb({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
       />
       <nav aria-label={t("Breadcrumb")} className="text-sm text-muted-foreground">
-        <ol className="flex flex-wrap items-center gap-x-1.5">
+        <ol className="tool-crumb flex flex-wrap items-center gap-x-1.5">
           {trail.map((item, index) => {
             const last = index === trail.length - 1;
             return (

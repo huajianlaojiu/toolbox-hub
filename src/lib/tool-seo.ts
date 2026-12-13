@@ -598,9 +598,9 @@ const OVERRIDES: Record<string, Record<string, ToolSeoOverride>> = {
   },
   "world-clock": {
     en: {
-      title: "World Clock — UTC, New York, London, Tokyo | Toolbox Hub",
+      title: "World Clock — UTC, New York, London, Paris | Toolbox Hub",
       description:
-        "Compare the current time where you are with UTC, New York, London, and Tokyo. The clocks follow your device, not a remote server.",
+        "Compare the current time where you are with UTC, New York, Los Angeles, London, Paris, and other major cities. The clocks follow your device, not a remote server.",
     },
   },
   "caesar-cipher": {

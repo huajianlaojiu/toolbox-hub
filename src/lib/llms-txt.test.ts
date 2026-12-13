@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { PDF_MODE_IDS } from "./pdf-modes.ts";
+import { PDF_STANDALONE_PATH } from "./file-catalog.ts";
 import { LLMS_HIGHLIGHT_SLUGS, renderLlmsFullTxt, renderLlmsTxt } from "./llms-txt.ts";
 import { tools, visibleTools } from "./tools-data.ts";
 
@@ -27,7 +28,7 @@ test("llms.txt leads with the file front door and lists real English tools", () 
   assert.doesNotMatch(llms, /ad slots are empty/i);
   assert.doesNotMatch(llms, /Purchase is not available yet/);
   assert.match(llms, /no PDF-to-Word conversion/);
-  assert.match(llms, /not its own address/);
+  assert.match(llms, /each have their own page/);
   assert.match(llms, /does not publish a markdown copy/);
   assert.match(llms, /lamejs MP3 encoder/);
   assert.match(llms, /A run uses the first three/);
@@ -57,7 +58,8 @@ test("llms.txt leads with the file front door and lists real English tools", () 
   assert.match(llms, /hello@toolbox-hub\.io/);
   assert.doesNotMatch(llms, /twitter\.com|facebook\.com|linkedin\.com|instagram\.com|github\.com/i);
   assert.doesNotMatch(llms, /aggregateRating|reviewCount|5-star/);
-  assert.doesNotMatch(llms, /\/tools\/merge-pdf|\/tools\/pdf-to-word/);
+  assert.doesNotMatch(llms, /\/tools\/pdf-to-word/);
+  assert.match(llms, /\/tools\/merge-pdf\//);
 
   const front = llms.indexOf("## Front door");
   const specific = llms.indexOf("## Specific tools");
@@ -100,7 +102,7 @@ test("llms-full.txt adds toolkit modes and retired addresses without new product
     assert.ok(full.includes(`https://toolbox-hub.io/tools/${tool.slug}/`), tool.slug);
   }
   for (const id of PDF_MODE_IDS) {
-    assert.ok(full.includes(`https://toolbox-hub.io/tools/pdf-toolkit/#${id}`), id);
+    assert.ok(full.includes(`https://toolbox-hub.io${PDF_STANDALONE_PATH[id]}`), id);
   }
   for (const tool of tools.filter((entry) => entry.redirect)) {
     assert.equal(full.includes(`https://toolbox-hub.io/tools/${tool.slug}/`), false, tool.slug);

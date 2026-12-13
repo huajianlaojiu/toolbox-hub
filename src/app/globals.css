@@ -38,7 +38,7 @@
   --foreground: #12141a;
   --card: #ffffff;
   --card-foreground: #12141a;
-  --primary: #1e3a8a;
+  --primary: #e63946;
   --primary-foreground: #ffffff;
   --muted: #e4e8f0;
   --muted-foreground: #5c6370;
@@ -61,7 +61,7 @@
   --foreground: #f4f6fb;
   --card: #1c1f29;
   --card-foreground: #f4f6fb;
-  --primary: #3b82f6;
+  --primary: #e63946;
   --primary-foreground: #ffffff;
   --muted: #262a36;
   --muted-foreground: #a3a9b6;
@@ -341,4 +341,82 @@ html.tbh-pro .adsbygoogle {
   .consent-summary {
     display: none;
   }
+}
+
+/* Standalone tool pages: one centered job, large red file button. */
+.tool-stage {
+  margin-top: 2rem;
+}
+.tool-stage label:has(input[type="file"].hidden),
+.tool-stage label:has(input[type="file"][class*="hidden"]) {
+  display: flex;
+  width: min(520px, 100%);
+  min-height: 88px;
+  margin-left: auto;
+  margin-right: auto;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 16px;
+  background: #e63946;
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(230, 57, 70, 0.28);
+  padding: 1.25rem 1.5rem;
+}
+.tool-stage label:has(input[type="file"]) p,
+.tool-stage label:has(input[type="file"]) svg {
+  color: #fff;
+}
+.tool-stage .tool-btn-primary {
+  border-radius: 16px;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(230, 57, 70, 0.28);
+}
+.tool-page-standalone h1,
+.tool-page-standalone .tool-page-desc,
+.tool-page-standalone .tool-page-note {
+  text-align: center;
+}
+.tool-page-standalone .tool-crumb {
+  justify-content: center;
+}
+
+.tool-stage [data-testid="pdf-run"] {
+  display: flex;
+  margin-left: auto;
+  margin-right: auto;
+}
+.tool-stage > div > .flex.flex-wrap {
+  justify-content: center;
+}
+.tool-stage > div > p.text-xs {
+  text-align: center;
+}
+.tool-stage nav[aria-label] {
+  justify-content: center;
+}
+
+.tool-stage label:has(> input[type="checkbox"]) {
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.tool-stage .space-y-3 > button.tool-btn-primary {
+  display: flex;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.tool-stage label.tool-add-files:has(input[type="file"]) {
+  display: block;
+  width: auto;
+  min-height: 0;
+  margin-top: 1rem;
+  padding: 0.25rem 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #e63946;
+  box-shadow: none;
 }

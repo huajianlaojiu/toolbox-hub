@@ -113,7 +113,7 @@ export default async function ToolPageBody({ lang, slug }: { lang: string; slug:
   });
 
   return (
-    <div className={`${pageWrap} py-4 sm:py-8`}>
+    <div className={`${pageWrap} tool-page-standalone py-6 sm:py-8`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <div className="mb-1 sm:mb-6">
         <Breadcrumb
@@ -129,12 +129,14 @@ export default async function ToolPageBody({ lang, slug }: { lang: string; slug:
         meta={meta}
         content={content}
         processingNote={
-          isEmbeddedThirdParty(slug)
+          slug === "video-download"
+            ? "The link is sent to a parser to get the download. The video file is not processed in this browser."
+            : isEmbeddedThirdParty(slug)
             ? "This page embeds a third-party application. It may contact its own services. See the privacy policy."
             : undefined
         }
       >
-        <div className="mt-3 rounded-[18px] border bg-card p-4 shadow-[0_1px_2px_rgba(16,18,28,0.04),0_8px_24px_rgba(16,18,28,0.04)] sm:mt-6 sm:p-6">
+        <div className="tool-stage mx-auto mt-8 w-full max-w-3xl sm:mt-10">
           <ToolWidget slug={slug} />
         </div>
         <div className="mt-8"><AdUnit placement="tool" /></div>

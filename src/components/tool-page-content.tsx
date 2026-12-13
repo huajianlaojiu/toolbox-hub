@@ -65,9 +65,9 @@ export function ToolPageHeader({ meta, processingNote }: { meta: ToolPageMeta; p
 
   return (
     <>
-      <h1 className="text-3xl font-bold leading-tight tracking-tight">{title}</h1>
-      <p className="mt-2 text-sm leading-6 text-muted-foreground">{desc}</p>
-      <p className="mt-1 text-xs leading-5 text-muted-foreground">{t(processingNote ?? "Runs locally in your browser")}</p>
+      <h1 className="text-center text-[36px] font-bold leading-tight tracking-[-0.03em] sm:text-[52px]">{title}</h1>
+      <p className="tool-page-desc mx-auto mt-4 max-w-lg text-center text-base leading-relaxed text-muted-foreground sm:mt-5 sm:text-lg">{desc}</p>
+      <p className="tool-page-note mt-3 text-center text-sm leading-5 text-muted-foreground">{t(processingNote ?? "Runs locally in your browser")}</p>
     </>
   );
 }

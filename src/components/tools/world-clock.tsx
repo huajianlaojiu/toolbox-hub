@@ -6,20 +6,22 @@ interface City {
   zone: string;
 }
 
+/** US and European cities first; Asia-Pacific after. Matches Western visitor defaults. */
 const CITIES: City[] = [
   { name: "Your local time", zone: "" },
   { name: "UTC", zone: "UTC" },
   { name: "New York", zone: "America/New_York" },
+  { name: "Los Angeles", zone: "America/Los_Angeles" },
+  { name: "Chicago", zone: "America/Chicago" },
   { name: "London", zone: "Europe/London" },
   { name: "Paris", zone: "Europe/Paris" },
   { name: "Berlin", zone: "Europe/Berlin" },
+  { name: "São Paulo", zone: "America/Sao_Paulo" },
   { name: "Dubai", zone: "Asia/Dubai" },
-  { name: "Beijing", zone: "Asia/Shanghai" },
   { name: "Tokyo", zone: "Asia/Tokyo" },
   { name: "Singapore", zone: "Asia/Singapore" },
   { name: "Sydney", zone: "Australia/Sydney" },
-  { name: "Los Angeles", zone: "America/Los_Angeles" },
-  { name: "Sao Paulo", zone: "America/Sao_Paulo" },
+  { name: "Beijing", zone: "Asia/Shanghai" },
 ];
 
 function timeIn(zone: string, now: Date): string {
