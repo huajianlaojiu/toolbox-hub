@@ -40,7 +40,7 @@ const freeFaqs = [
     a: "No. The tools are free: one file, one conversion, or one calculation, with no account. There is no paid plan.",
   },
   {
-    q: "What is included in a free job?",
+    q: "What does a job include?",
     a: "PDF merge, images combined into a PDF, ZIP or TAR packing, and video merge include 3 files at a time. Frame capture includes one frame or a batch of 8. You can read the job list on this browser. The button on the tool runs that portion.",
   },
   {

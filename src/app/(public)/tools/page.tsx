@@ -138,7 +138,7 @@ export default function ToolsIndex() {
           <div>
             <h3 className="font-semibold text-foreground"><I18nText id="No account required" /></h3>
             <p className="mt-2 text-sm leading-7 text-muted-foreground">
-              <I18nText id="There is no registration. A single job stays free." />
+              <I18nText id="There is no registration. The tools are free, and there is no paid plan." />
             </p>
           </div>
           <div>
