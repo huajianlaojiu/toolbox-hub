@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getTool, tools } from "@/lib/tools-data";
 import ToolRedirect from "@/components/tools/tool-redirect";
+import { relatedToolSlugs } from "@/lib/indexable-file-tools";
 import { isEmbeddedThirdParty, toolPageIndexable } from "@/lib/tool-index";
 import { BUILD_LOCALE_PAGES, LOCALES } from "@/lib/locales";
 import { languageAlternates } from "@/lib/alternates";
@@ -91,7 +92,10 @@ export default async function ToolPageBody({ lang, slug }: { lang: string; slug:
       </div>
     );
   }
-  const relatedTools = tools.filter((t) => t.category === tool.category && t.slug !== tool.slug && !t.redirect).slice(0, 3);
+  const relatedTools = relatedToolSlugs(slug).flatMap((related) => {
+    const match = getTool(related);
+    return match ? [match] : [];
+  });
   // English-only: the in-depth guides are not translated, and English cards on
   // a localised page would be mixed-language filler.
   const relatedGuides = lang === "en" ? getRelatedGuides(slug) : [];

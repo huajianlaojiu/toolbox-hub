@@ -51,6 +51,24 @@ export function noindexUtilityTools() {
  * 可索引文章可以链到可索引的文件工具和其他可索引文章。
  * 不再从这些文章把读者送进 noindex 的通用工具或目录文。
  */
+/**
+ * Favicon 是 Design 里唯一可索引的工具。同分类的前三个是 noindex 的 CSS 工具。
+ * 相关工具改指真正处理图片的可索引页面：方形裁切、写成 ICO、改像素大小。
+ */
+const FAVICON_RELATED = ["image-cropper", "image-format-converter", "image-resizer"] as const;
+
+/** 工具页底部 Related Tools。可索引页只列出可索引的文件工具。 */
+export function relatedToolSlugs(slug: string): string[] {
+  const tool = getTool(slug);
+  if (!tool) return [];
+  const sameCategory = visibleTools.filter((item) => item.category === tool.category && item.slug !== slug);
+  if (!isIndexableFileTool(slug)) return sameCategory.slice(0, 3).map((item) => item.slug);
+  const indexableSame = sameCategory.filter((item) => isIndexableFileTool(item.slug)).slice(0, 3);
+  if (indexableSame.length > 0) return indexableSame.map((item) => item.slug);
+  if (slug === "favicon-generator") return [...FAVICON_RELATED];
+  return [];
+}
+
 export function hrefAllowedOnIndexablePost(href: string): boolean {
   const blog = /^\/blog\/([^/#]+)\/?/.exec(href);
   if (blog) return !isDirectoryPost(blog[1]);
