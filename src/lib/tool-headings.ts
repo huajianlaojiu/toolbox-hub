@@ -1,5 +1,6 @@
 /**
- * 工具名是动词短语时，「About the Compress Image」读起来不像英文。
+ * 工具名是动词短语，或 “Image to Base64” 这种不能加 the 的名字时，
+ * 「About the Compress Image」读起来不像英文。
  * 名词名（Video Compressor）仍走原来的 “the {title}” 模板，这里返回 null。
  */
 const VERB_HEADINGS: Record<string, { about: string; how: string; where: string }> = {
@@ -82,6 +83,26 @@ const VERB_HEADINGS: Record<string, { about: string; how: string; where: string 
     about: "About flipping, rotating, or reversing a video",
     how: "How to flip, rotate, or reverse a video",
     where: "Where people flip, rotate, or reverse a video",
+  },
+  "Image to Base64": {
+    about: "About converting an image to Base64",
+    how: "How to convert an image to Base64",
+    where: "Where people convert an image to Base64",
+  },
+  "Image to Text OCR": {
+    about: "About reading text from an image",
+    how: "How to read text from an image",
+    where: "Where people read text from an image",
+  },
+  "Video to GIF": {
+    about: "About turning a video into a GIF",
+    how: "How to turn a video into a GIF",
+    where: "Where people turn a video into a GIF",
+  },
+  "Video to Audio": {
+    about: "About saving audio from a video",
+    how: "How to save audio from a video",
+    where: "Where people save audio from a video",
   },
 };
 

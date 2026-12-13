@@ -297,6 +297,10 @@ test("verb-phrase tool headings stay grammatical and noun titles keep the articl
   assert.equal(aboutHeading("Add Subtitles"), "About adding subtitles");
   assert.equal(howHeading("Add Page Numbers to a PDF"), "How to add page numbers to a PDF");
   assert.equal(aboutHeading("Organize PDF"), "About organizing a PDF");
+  assert.equal(aboutHeading("Image to Base64"), "About converting an image to Base64");
+  assert.equal(howHeading("Image to Text OCR"), "How to read text from an image");
+  assert.equal(whereHeading("Video to GIF"), "Where people turn a video into a GIF");
+  assert.equal(aboutHeading("Video to Audio"), "About saving audio from a video");
   assert.equal(aboutHeading("Video Compressor"), null);
   assert.equal(howHeading("Audio Trimmer"), null);
   assert.match(getToolContent("audio-trimmer").intro, /for an edit/);
