@@ -18,27 +18,22 @@ export default function DisclaimerPage() {
 
       <div className="mt-6 space-y-5 text-sm leading-7 text-muted-foreground">
         <p>
-          <I18nText id="Toolbox Hub provides general-purpose utilities for convenience. The results they produce are informational and should be independently verified before you rely on them." />
+          <I18nText id="Toolbox Hub is a browser workshop for PDFs, images, and videos. Other utilities stay in the full directory. Check a result before you rely on it." />
         </p>
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="No professional advice" /></h2>
         <p>
-          <I18nText id="Nothing on this Site constitutes legal, financial, medical, tax, accounting, engineering, or safety advice. The calculators, converters and generators are reference tools. Consult a qualified professional before making a decision that depends on a specific result." />
+          <I18nText id="Nothing on this Site is legal, financial, medical, tax, accounting, engineering, or safety advice. Consult a qualified professional before a decision that depends on a specific result." />
         </p>
 
-        <h2 className="text-xl font-semibold text-foreground"><I18nText id="Medical and health tools" /></h2>
+        <h2 className="text-xl font-semibold text-foreground"><I18nText id="Files from these pages" /></h2>
         <p>
-          <I18nText id="Tools such as the BMI calculator and the age calculator are estimates for general information only. They are not a diagnosis, and they do not replace advice from a qualified clinician." />
+          <I18nText id="A PDF, a picture, or a video from these pages is only the file that tool produced. It can be the wrong size, the wrong format, or missing letters the font cannot draw. Open the download before you send it." />
         </p>
 
-        <h2 className="text-xl font-semibold text-foreground"><I18nText id="Financial tools" /></h2>
+        <h2 className="text-xl font-semibold text-foreground"><I18nText id="Utilities in the directory" /></h2>
         <p>
-          <I18nText id="Loan, discount, tip, percentage and interest figures are simple mathematical estimates. They exclude taxes, fees, compounding effects, and lender-specific terms. Always confirm the real numbers with your lender or provider." />
-        </p>
-
-        <h2 className="text-xl font-semibold text-foreground"><I18nText id="Encryption and hashing tools" /></h2>
-        <p>
-          <I18nText id="The MD5, SHA hash, Base64, Caesar cipher, and ROT13 tools are for encoding, formatting, and educational purposes. MD5 and ROT13 are not secure for protecting passwords or data. Never use them to store credentials." />
+          <I18nText id="Calculators and encoders in the full directory are estimates or reversible encodings. They are not a diagnosis, a loan offer, or a way to protect a password." />
         </p>
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="Streaming sites" /></h2>
