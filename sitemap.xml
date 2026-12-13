@@ -124,6 +124,30 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://toolbox-hub.io/tools/pdf-toolkit/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://toolbox-hub.io/tools/pdf-toolkit/"/>
   </url>
+  <url><loc>https://toolbox-hub.io/tools/merge-pdf/</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://toolbox-hub.io/tools/merge-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://toolbox-hub.io/tools/merge-pdf/"/>
+  </url>
+  <url><loc>https://toolbox-hub.io/tools/split-pdf/</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://toolbox-hub.io/tools/split-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://toolbox-hub.io/tools/split-pdf/"/>
+  </url>
+  <url><loc>https://toolbox-hub.io/tools/images-to-pdf/</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://toolbox-hub.io/tools/images-to-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://toolbox-hub.io/tools/images-to-pdf/"/>
+  </url>
+  <url><loc>https://toolbox-hub.io/tools/pdf-to-images/</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://toolbox-hub.io/tools/pdf-to-images/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://toolbox-hub.io/tools/pdf-to-images/"/>
+  </url>
+  <url><loc>https://toolbox-hub.io/tools/pdf-to-text/</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://toolbox-hub.io/tools/pdf-to-text/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://toolbox-hub.io/tools/pdf-to-text/"/>
+  </url>
+  <url><loc>https://toolbox-hub.io/tools/video-download/</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://toolbox-hub.io/tools/video-download/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://toolbox-hub.io/tools/video-download/"/>
+  </url>
   <url><loc>https://toolbox-hub.io/tools/compress-pdf/</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://toolbox-hub.io/tools/compress-pdf/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://toolbox-hub.io/tools/compress-pdf/"/>
