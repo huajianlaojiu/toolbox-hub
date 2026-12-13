@@ -10,6 +10,14 @@ export interface PdfAction {
 
 export const PDF_TOOL_PATH = "/tools/pdf-toolkit/";
 
+export const PDF_STANDALONE_PATH: Record<PdfModeId, string> = {
+  merge: "/tools/merge-pdf/",
+  split: "/tools/split-pdf/",
+  img2pdf: "/tools/images-to-pdf/",
+  pdf2img: "/tools/pdf-to-images/",
+  pdf2text: "/tools/pdf-to-text/",
+};
+
 export const PDF_ACTIONS: PdfAction[] = [
   {
     id: "merge",
@@ -93,8 +101,7 @@ export const PDF_LISTINGS: PdfListing[] = [
     id: action.id,
     label: action.label,
     description: action.description,
-    href: PDF_TOOL_PATH,
-    hash: action.id,
+    href: PDF_STANDALONE_PATH[action.id],
   })),
   ...PDF_STANDALONE.map((item) => ({
     id: item.href,
@@ -353,15 +360,13 @@ export const START_ITEMS: HomeLink[] = [
     label: "Merge PDF",
     description: "Combine PDFs in the order you add them, in your browser.",
     icon: "file-text",
-    href: PDF_TOOL_PATH,
-    hash: "merge",
+    href: "/tools/merge-pdf/",
   },
   {
     label: "Split PDF",
     description: "Pull out a page range and download it as a new file.",
     icon: "file-text",
-    href: PDF_TOOL_PATH,
-    hash: "split",
+    href: "/tools/split-pdf/",
   },
   {
     label: "Image Converter",
@@ -409,15 +414,13 @@ export const PDF_DECISIONS: FileDecision[] = [
   {
     when: "Several PDFs should be one file, in the order you select them.",
     label: "Merge PDF",
-    href: PDF_TOOL_PATH,
-    hash: "merge",
+    href: "/tools/merge-pdf/",
     home: true,
   },
   {
     when: "You only need a page range, or every page as its own file.",
     label: "Split PDF",
-    href: PDF_TOOL_PATH,
-    hash: "split",
+    href: "/tools/split-pdf/",
     home: true,
   },
   {
@@ -439,20 +442,17 @@ export const PDF_DECISIONS: FileDecision[] = [
   {
     when: "JPG or PNG files should become one PDF.",
     label: "Images to PDF",
-    href: PDF_TOOL_PATH,
-    hash: "img2pdf",
+    href: "/tools/images-to-pdf/",
   },
   {
     when: "You need every page as a PNG.",
     label: "PDF to Images",
-    href: PDF_TOOL_PATH,
-    hash: "pdf2img",
+    href: "/tools/pdf-to-images/",
   },
   {
     when: "You need the words, and the PDF already has a text layer. A scan will come back empty.",
     label: "PDF to Text",
-    href: PDF_TOOL_PATH,
-    hash: "pdf2text",
+    href: "/tools/pdf-to-text/",
   },
   {
     when: "Every page should carry DRAFT, or a small PNG or JPG logo.",

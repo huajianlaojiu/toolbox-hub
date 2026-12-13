@@ -145,7 +145,7 @@ export function CategoryGlyph({ name, className }: { name: string; className?: s
 
 export function BrandMark() {
   return (
-    <span className="grid h-7 w-7 place-items-center rounded-lg bg-[#1e3a8a] text-white">
+    <span className="grid h-7 w-7 place-items-center rounded-lg bg-[#e63946] text-white">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" className="h-4 w-4" aria-hidden>
         <path d="M4 2.5h5.2L12 5.3V13.5H4V2.5Z" />
         <path d="M9.1 2.5V5.3H12" />

@@ -3,6 +3,7 @@ import {
   IMAGE_PAGE_DESCRIPTION,
   PDF_ACTIONS,
   PDF_PAGE_DESCRIPTION,
+  PDF_STANDALONE_PATH,
   VIDEO_PAGE_DESCRIPTION,
   imageTools,
   videoTools,
@@ -68,7 +69,7 @@ function facts(): string[] {
     pricingProse(),
     "The public site is English only. There is no language switcher. Cite the English URL.",
     "Most tools process input in the browser and do not upload it to a server operated by Toolbox Hub. Some tools download a processing engine, an OCR language model, or the lamejs MP3 encoder from a third-party CDN the first time they are used. Three video tools embed a third-party application in an iframe. Those applications may contact their own services.",
-    "There is no PDF-to-Word conversion, no tool that removes a PDF password, and no editor that rewrites text already drawn on a PDF page. Merge PDF is a mode of the PDF toolkit, not its own address.",
+    "There is no PDF-to-Word conversion, no tool that removes a PDF password, and no editor that rewrites text already drawn on a PDF page. Merge PDF, Split PDF, Images to PDF, PDF to Images, and PDF to Text each have their own page.",
     "Cite the English HTML URL for a page. This site does not publish a markdown copy of each page.",
   ];
 }
@@ -126,8 +127,8 @@ function categorySections(includeModes: boolean): string[] {
           lines.push(
             item(
               action.label,
-              `/tools/pdf-toolkit/#${action.id}`,
-              `${action.description} This is a mode of the PDF toolkit, not a separate page.`,
+              PDF_STANDALONE_PATH[action.id],
+              `${action.description} This is its own page.`,
             ),
           );
         }
@@ -187,7 +188,7 @@ export function renderLlmsTxt(): string {
       item(
         "Full catalog",
         "/llms-full.txt",
-        "Every current tool, the PDF toolkit modes, and older addresses that forward to a current tool.",
+        "Every current tool, the standalone PDF pages, and older addresses that forward to a current tool.",
       ),
     ]),
   ]);

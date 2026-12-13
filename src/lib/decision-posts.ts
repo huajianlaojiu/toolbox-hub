@@ -352,7 +352,7 @@ export const decisionPosts: Post[] = [
       { h: "A clock or a timer" },
       {
         p:
-          "[[world-clock|World Clock]] shows the current time in a fixed list: your local zone, UTC, New York, London, Paris, Berlin, Dubai, Beijing, Tokyo, Singapore, Sydney, Los Angeles, and Sao Paulo. The zones come from the browser, so daylight saving is included. You cannot add a city. Look at the two clocks. Do not subtract an offset from memory.",
+          "[[world-clock|World Clock]] shows the current time in a fixed list: your local zone, UTC, New York, Los Angeles, Chicago, London, Paris, Berlin, São Paulo, Dubai, Tokyo, Singapore, Sydney, and Beijing. The zones come from the browser, so daylight saving is included. You cannot add a city. Look at the two clocks. Do not subtract an offset from memory.",
       },
       {
         p:

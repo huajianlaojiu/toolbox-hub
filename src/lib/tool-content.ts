@@ -663,7 +663,7 @@ const overrides: Record<string, ToolContent> = {
       "The World Clock shows the current time in your own timezone alongside UTC, New York, London and Tokyo, computed from your device clock and rendered in the target timezone. The point of having UTC in the list is that it is the unambiguous reference: when you arrange a meeting across three cities, agreeing on a UTC time and converting from there avoids the confusion of everyone naming their own local time. Daylight saving shifts are applied automatically, because the conversion uses the browser's timezone database rather than a fixed offset.",
     howTo: [
       { step: "Open the tool", detail: "It reads your device clock and updates every second, so make sure your own system time is correct first." },
-      { step: "Read the cities you need", detail: "Your local time, UTC, New York, London, Paris, Berlin, Dubai, Beijing, Tokyo, Singapore, Sydney, Los Angeles and Sao Paulo are shown at once, each with its date and UTC offset." },
+      { step: "Read the cities you need", detail: "Your local time, UTC, New York, Los Angeles, Chicago, London, Paris, Berlin, São Paulo, Dubai, Tokyo, Singapore, Sydney, and Beijing are shown at once, each with its date and UTC offset. US and European cities are listed first." },
       { step: "Show or hide cities", detail: "Click any city button to hide it, and click again to bring it back. Useful when you only care about three of them." },
       { step: "Use UTC as the reference", detail: "When agreeing a time with people in several timezones, write down the UTC value and let everyone convert from that." },
       { step: "Re-read it when planning ahead", detail: "The clock shows the current time. For a future date, work out the offset from today and check it again closer to the day, because daylight saving may have shifted in between." },
@@ -673,7 +673,7 @@ const overrides: Record<string, ToolContent> = {
       { q: "Why is the time wrong?", a: "Because your own device clock is wrong. The tool has no independent time source; if your laptop is five minutes fast, every city shown will be five minutes fast." },
       { q: "Does it handle daylight saving automatically?", a: "Yes. New York and London move between standard and daylight time on their own schedules, and the conversion reflects that. This is exactly why a fixed offset such as UTC-5 is unreliable for future dates." },
       { q: "Why is Tokyo sometimes a day ahead?", a: "Because when it is Monday evening in London it is already Tuesday morning in Tokyo. Compare the date as well as the hour when scheduling across the Pacific." },
-      { q: "Can I see a city that is not listed?", a: "Not here. The five shown cover the most commonly needed reference points; anything else needs a converter that accepts an arbitrary timezone." },
+      { q: "Can I see a city that is not listed?", a: "Not here. The listed cities cover common US, European, and Asia-Pacific reference points; anything else needs a converter that accepts an arbitrary timezone." },
     ],
     useCases: [
       "Scheduling a call across Europe, North America and Asia.",
@@ -2886,16 +2886,16 @@ const overrides: Record<string, ToolContent> = {
   },
   "pdf-toolkit": {
     intro:
-      "This page is five PDF jobs, each on its own tab, because they start from different files and finish as different downloads. Merge joins PDFs in the order you select them. Split keeps a page range, or writes every page as its own PDF inside a zip. Images to PDF stacks JPG or PNG files into one document. PDF to images renders every page as a PNG in a zip. PDF to text reads the text layer and leaves the words on the page as well as in a .txt file.\n\nUse the tab that matches the file you have. A report that is already a PDF does not need Images to PDF. A scan with no text layer will not yield words from PDF to text. There is no PDF-to-Word conversion here, and this page does not unlock a password or rewrite sentences inside a page. The files stay in this browser. No account is required. If you select more than three PDFs, or more than three images, the button uses the first three.",
+      "This page links to five PDF jobs. Each job has its own page, because they start from different files and finish as different downloads. Merge joins PDFs in the order of the list, and you can move a file up or down before you merge. Split keeps a page range, or writes every page as its own PDF inside a zip. Images to PDF stacks JPG or PNG files into one document. PDF to images renders every page as a PNG in a zip. PDF to text reads the text layer and leaves the words on the page as well as in a .txt file.\n\nOpen the link that matches the file you have. A report that is already a PDF does not need Images to PDF. A scan with no text layer will not yield words from PDF to text. There is no PDF-to-Word conversion here, and this page does not unlock a password or rewrite sentences inside a page. The files stay in this browser. No account is required. If you select more than three PDFs, or more than three images, the button uses the first three.",
     howTo: [
-      { step: "Open the tab for that job", detail: "Merge, Split, Images to PDF, PDF to Images, or PDF to Text. A link ending in #split opens Split directly." },
-      { step: "Add the files in the order you want", detail: "Merge needs at least two PDFs. Images to PDF takes JPG or PNG. The other tabs take one PDF." },
+      { step: "Open the page for that job", detail: "Merge, Split, Images to PDF, PDF to Images, or PDF to Text. An old link ending in #split opens the Split PDF page." },
+      { step: "Add the files in the order you want", detail: "Merge needs at least two PDFs. Images to PDF takes JPG or PNG. The other pages take one PDF." },
       { step: "Set the option that job actually has", detail: "Split uses a range such as 1-3, 5, 8-10, unless you tick the box that writes every page as its own file. Images to PDF can cap the width in pixels; 0 keeps the original width. PDF to images has a scale from 1x to 3x." },
       { step: "Download and open the result", detail: "A merge, a page-range extract, or an image PDF is one PDF. Splitting every page, and PDF to images, is a zip. PDF to text also fills the box on the page." },
     ],
     faq: [
-      { q: "Does merge follow the order I selected?", a: "Yes. Pages are copied in that file order. Arrange the selection before you run it. The page does not offer a drag-and-drop reorder; Organize PDF is the page for moving pages inside one file." },
-      { q: "Why did PDF to text come back empty?", a: "It reads the text layer. A scan, or a page made only of pictures, has no characters to extract. This tab does not recognize text from the image. Export a page as PNG and use Image to Text if you need OCR." },
+      { q: "Does merge follow the order I selected?", a: "Yes. Pages are copied in the list order. Use Move up and Move down on the Merge PDF page before you merge. Organize PDF is the page for moving pages inside one file." },
+      { q: "Why did PDF to text come back empty?", a: "It reads the text layer. A scan, or a page made only of pictures, has no characters to extract. That page does not recognize text from the image. Export a page as PNG and use Image to Text if you need OCR." },
       { q: "Can I add a WebP or a GIF to Images to PDF?", a: "No. The PDF embeds PNG and JPG. Other image types are not written into the file." },
       { q: "What happens if I select ten files?", a: "The button uses the first three." },
       { q: "Is the PDF uploaded?", a: "No. Merging, splitting, and building a PDF from images use pdf-lib in this browser. Rendering pages and reading text use PDF.js, also in this browser." },
@@ -2907,8 +2907,36 @@ const overrides: Record<string, ToolContent> = {
       "Saving each page as a PNG when the next step needs a picture rather than a document.",
     ],
     tips: [
-      "Bookmark the hash you use: #merge, #split, #img2pdf, #pdf2img, or #pdf2text.",
-      "If PDF to text is empty, the file is probably a scan. Do not keep re-running the same tab.",
+      "Bookmark the standalone page for the job you use: Merge PDF, Split PDF, Images to PDF, PDF to Images, or PDF to Text.",
+      "If PDF to text is empty, the file is probably a scan. Do not keep re-running the same page.",
+    ],
+  },
+  "video-download": {
+    intro:
+      "Video Download is for a share link from Douyin, Kuaishou, Bilibili, or Xiaohongshu. Paste the link, or the share text that contains it, and ask for the download link. A video result can be opened or saved. An image post shows the original pictures.\n\nThis page does not process the video in your browser. The pasted link is sent through Toolbox Hub's parser proxy, which returns the download address. Links from other sites are rejected. YouTube and other Western platforms are not supported on this page.",
+    howTo: [
+      { step: "Paste the link", detail: "Use a Douyin, Kuaishou, Bilibili, or Xiaohongshu share link." },
+      { step: "Get the download link", detail: "The parser returns a video address or the pictures from an image post." },
+      { step: "Download", detail: "Open the video download, or open each picture." },
+    ],
+    faq: [
+      { q: "Which sites work?", a: "Douyin, Kuaishou, Bilibili, and Xiaohongshu only. YouTube is not supported here." },
+      { q: "Does this page keep a daily limit?", a: "No." },
+      { q: "Is the link kept in this browser only?", a: "No. Getting the download sends the pasted link to the parser proxy." },
+    ],
+  },
+  "merge-pdf": {
+    intro:
+      "Merge PDF combines two or more PDF files into one download. Add the files, then move them up or down so the list order is the page order. Add files appends more PDFs. Remove drops a file from the list only. One run can merge up to 50 PDFs. The merge runs in this browser, and the files are not uploaded.\n\nThe old address /tools/pdf-toolkit/#merge opens this page.",
+    howTo: [
+      { step: "Select PDF files", detail: "Choose two or more PDFs, or drop them on the page. You can add more after the first selection." },
+      { step: "Set the order", detail: "Use Move up and Move down. Add files if you need another PDF." },
+      { step: "Merge PDFs", detail: "The combined file downloads as merged.pdf." },
+    ],
+    faq: [
+      { q: "Can I change the order?", a: "Yes. Move up and Move down change the list before you merge." },
+      { q: "How many PDFs can I merge?", a: "Up to 50 in one run. That is the browser limit this page uses, not a free-tier cut." },
+      { q: "Are the files uploaded?", a: "No. Merging runs in your browser." },
     ],
   },
   "compress-pdf": {

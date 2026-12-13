@@ -119,7 +119,7 @@ test("the new tools are real catalog entries", () => {
   assert.equal(imageTools().some((item) => item.slug === "image-to-base64"), true);
   assert.equal(videoTools().some((item) => item.slug === "subtitle-editor"), true);
   assert.equal(videoTools().some((item) => item.slug === "add-subtitles"), true);
-  assert.equal(videoTools().length, 17);
+  assert.equal(videoTools().length, 18);
   assert.equal(imageTools().length, 8);
   assert.equal(featuredImageLinks().length, 8);
   assert.equal(featuredImageLinks().length, imageTools().length);

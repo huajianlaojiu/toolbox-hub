@@ -31,8 +31,7 @@ export const toolAlternatives: Record<string, ToolAlternative[]> = {
   "compress-pdf": [
     {
       when: "You need fewer pages, not a smaller picture of the same pages.",
-      href: "/tools/pdf-toolkit/",
-      hash: "split",
+      href: "/tools/split-pdf/",
       label: "Split PDF",
     },
     {
@@ -59,16 +58,14 @@ export const toolAlternatives: Record<string, ToolAlternative[]> = {
     },
     {
       when: "You need one page out of the file, not a turn.",
-      href: "/tools/pdf-toolkit/",
-      hash: "split",
+      href: "/tools/split-pdf/",
       label: "Split PDF",
     },
   ],
   "organize-pdf": [
     {
       when: "The pages you want are still in different PDFs.",
-      href: "/tools/pdf-toolkit/",
-      hash: "merge",
+      href: "/tools/merge-pdf/",
       label: "Merge PDF",
     },
     {
@@ -78,8 +75,7 @@ export const toolAlternatives: Record<string, ToolAlternative[]> = {
     },
     {
       when: "You want a copy of a range and the original file should stay complete.",
-      href: "/tools/pdf-toolkit/",
-      hash: "split",
+      href: "/tools/split-pdf/",
       label: "Split PDF",
     },
   ],
@@ -108,8 +104,7 @@ export const toolAlternatives: Record<string, ToolAlternative[]> = {
     },
     {
       when: "The packet is still several files, so the count cannot run across all of them yet.",
-      href: "/tools/pdf-toolkit/",
-      hash: "merge",
+      href: "/tools/merge-pdf/",
       label: "Merge PDF",
     },
     {
@@ -126,8 +121,7 @@ export const toolAlternatives: Record<string, ToolAlternative[]> = {
     },
     {
       when: "You need the words out of a PDF that is not already protected. This page does not unlock a file.",
-      href: "/tools/pdf-toolkit/",
-      hash: "pdf2text",
+      href: "/tools/pdf-to-text/",
       label: "PDF to Text",
     },
   ],
@@ -226,14 +220,12 @@ export const toolAlternatives: Record<string, ToolAlternative[]> = {
   "image-to-text": [
     {
       when: "The PDF already has a text layer. Reading the picture is the wrong job.",
-      href: "/tools/pdf-toolkit/",
-      hash: "pdf2text",
+      href: "/tools/pdf-to-text/",
       label: "PDF to Text",
     },
     {
       when: "You need a PNG of the page before this page can read it.",
-      href: "/tools/pdf-toolkit/",
-      hash: "pdf2img",
+      href: "/tools/pdf-to-images/",
       label: "PDF to Images",
     },
     {

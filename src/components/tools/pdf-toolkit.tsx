@@ -79,27 +79,58 @@ function modeFromLocation(): Mode | null {
   return isPdfModeId(id) ? id : null;
 }
 
-export default function PdfToolkit() {
+const STANDALONE_PATH: Record<Mode, string> = {
+  merge: "/tools/merge-pdf/",
+  split: "/tools/split-pdf/",
+  img2pdf: "/tools/images-to-pdf/",
+  pdf2img: "/tools/pdf-to-images/",
+  pdf2text: "/tools/pdf-to-text/",
+};
+
+export function MergePdfTool() {
+  return <PdfToolkit forcedMode="merge" />;
+}
+export function SplitPdfTool() {
+  return <PdfToolkit forcedMode="split" />;
+}
+export function ImagesToPdfTool() {
+  return <PdfToolkit forcedMode="img2pdf" />;
+}
+export function PdfToImagesTool() {
+  return <PdfToolkit forcedMode="pdf2img" />;
+}
+export function PdfToTextTool() {
+  return <PdfToolkit forcedMode="pdf2text" />;
+}
+
+export default function PdfToolkit({ forcedMode }: { forcedMode?: Mode } = {}) {
   const { t } = useI18n();
+  const standalone = Boolean(forcedMode);
   // 静态 HTML 里就要有表单。mode 先按 merge 输出，hash 由样式选中，
   // 水合之后再收成当前操作。不要先渲染一块空白卡片。
-  const [mode, setMode] = useState<Mode>("merge");
-  const [hashReady, setHashReady] = useState(false);
+  const [mode, setMode] = useState<Mode>(forcedMode ?? "merge");
+  const [hashReady, setHashReady] = useState(Boolean(forcedMode));
 
-  // /tools/pdf-toolkit/#split 这类链接直接打开对应操作，而不是总停在合并。
+  // Old /tools/pdf-toolkit/#split links go to the standalone page for that job.
   useEffect(() => {
-    const apply = () => {
-      const next = modeFromLocation() ?? "merge";
-      setMode(next);
+    if (forcedMode) {
+      setMode(forcedMode);
       setHashReady(true);
-      requestAnimationFrame(() => {
-        document.getElementById(`pdf-mode-${next}`)?.scrollIntoView({ block: "nearest" });
-      });
+      return;
+    }
+    const apply = () => {
+      const next = modeFromLocation();
+      if (next) {
+        window.location.replace(STANDALONE_PATH[next]);
+        return;
+      }
+      setMode("merge");
+      setHashReady(true);
     };
     apply();
     window.addEventListener("hashchange", apply);
     return () => window.removeEventListener("hashchange", apply);
-  }, []);
+  }, [forcedMode]);
 
   const selectMode = (id: Mode) => {
     setMode(id);
@@ -250,19 +281,21 @@ export default function PdfToolkit() {
           </I18nLink>
         ))}
       </nav>
-      <div className="flex gap-2 overflow-x-auto pb-1 min-[380px]:flex-wrap min-[380px]:overflow-visible">
-        {MODES.map((m) => (
-          <button key={m.id} id={`pdf-mode-${m.id}`} type="button" data-pdf-tab={m.id} aria-pressed={mode === m.id} onClick={() => selectMode(m.id)} className={`tool-btn scroll-mt-28 shrink-0 ${mode === m.id ? "tool-btn-primary" : "tool-btn-secondary"}`}>
-            {m.icon}{m.label}
-          </button>
-        ))}
-      </div>
+      {!standalone && (
+        <div className="flex gap-2 overflow-x-auto pb-1 min-[380px]:flex-wrap min-[380px]:overflow-visible">
+          {MODES.map((m) => (
+            <a key={m.id} id={`pdf-mode-${m.id}`} href={STANDALONE_PATH[m.id]} data-pdf-tab={m.id} className="tool-btn tool-btn-secondary scroll-mt-28 shrink-0">
+              {m.icon}{m.label}
+            </a>
+          ))}
+        </div>
+      )}
 
-      {showPanel("merge") && <div data-pdf-panel="merge"><MergePanel busy={busyMode === "merge"} onRun={merge} /></div>}
-      {showPanel("split") && <div data-pdf-panel="split"><SplitPanel busy={busyMode === "split"} onRun={split} /></div>}
-      {showPanel("img2pdf") && <div data-pdf-panel="img2pdf"><Img2PdfPanel busy={busyMode === "img2pdf"} onRun={img2pdf} /></div>}
-      {showPanel("pdf2img") && <div data-pdf-panel="pdf2img"><Pdf2ImgPanel busy={busyMode === "pdf2img"} onRun={pdf2img} /></div>}
-      {showPanel("pdf2text") && <div data-pdf-panel="pdf2text"><Pdf2TextPanel busy={busyMode === "pdf2text"} onRun={pdf2text} /></div>}
+      {standalone && showPanel("merge") && <div data-pdf-panel="merge"><MergePanel busy={busyMode === "merge"} onRun={merge} /></div>}
+      {standalone && showPanel("split") && <div data-pdf-panel="split"><SplitPanel busy={busyMode === "split"} onRun={split} /></div>}
+      {standalone && showPanel("img2pdf") && <div data-pdf-panel="img2pdf"><Img2PdfPanel busy={busyMode === "img2pdf"} onRun={img2pdf} /></div>}
+      {standalone && showPanel("pdf2img") && <div data-pdf-panel="pdf2img"><Pdf2ImgPanel busy={busyMode === "pdf2img"} onRun={pdf2img} /></div>}
+      {standalone && showPanel("pdf2text") && <div data-pdf-panel="pdf2text"><Pdf2TextPanel busy={busyMode === "pdf2text"} onRun={pdf2text} /></div>}
 
       {msg && <p className="text-sm text-muted-foreground">{msg}</p>}
       {mode === "pdf2text" && text && (
@@ -298,25 +331,68 @@ function FileDrop({ accept, multiple, onFiles, label }: { accept: string; multip
 function MergePanel({ busy, onRun }: { busy: boolean; onRun: (f: File[]) => void }) {
   const [files, setFiles] = useState<File[]>([]);
   const [trimmed, setTrimmed] = useState(false);
-  const isPro = usePro();
-  const decision = decideBatch(files.length, isPro, FREE_FILE_BATCH, PRO_FILE_BATCH);
-  const label = decision.status === "ok" ? `Merge ${files.length} PDFs` : `Merge the first ${decision.take} of ${files.length}`;
+  // Merge uses the technical browser cap for everyone; the free 3-file cut does not apply here.
+  const decision = decideBatch(files.length, false, PRO_FILE_BATCH, PRO_FILE_BATCH);
+  const move = (index: number, delta: number) => {
+    const next = index + delta;
+    if (next < 0 || next >= files.length) return;
+    const copy = files.slice();
+    [copy[index], copy[next]] = [copy[next], copy[index]];
+    setFiles(copy);
+  };
   return (
-    <div className="space-y-3">
-      <FileDrop
-        accept="application/pdf"
-        multiple
-        label="Select two or more PDF files to merge"
-        onFiles={(picked) => {
-          setTrimmed(picked.length > PRO_FILE_BATCH);
-          setFiles(picked.slice(0, PRO_FILE_BATCH));
-        }}
-      />
+    <div className="space-y-5">
+      {files.length === 0 ? (
+        <FileDrop
+          accept="application/pdf"
+          multiple
+          label="Select PDF files"
+          onFiles={(picked) => {
+            const pdfs = picked.filter((file) => file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf"));
+            setTrimmed(pdfs.length > PRO_FILE_BATCH);
+            setFiles(pdfs.slice(0, PRO_FILE_BATCH));
+          }}
+        />
+      ) : (
+        <div className="space-y-1">
+          {files.map((file, index) => (
+            <div key={`${file.name}-${file.size}-${index}`} className="flex items-center gap-3 py-1.5">
+              <span className="min-w-0 flex-1 truncate text-base">{index + 1}. {file.name}</span>
+              <button type="button" className="text-sm text-muted-foreground" onClick={() => move(index, -1)}>Move up</button>
+              <button type="button" className="text-sm text-muted-foreground" onClick={() => move(index, 1)}>Move down</button>
+              <button type="button" className="text-sm text-muted-foreground" onClick={() => setFiles(files.filter((_, i) => i !== index))}>Remove</button>
+            </div>
+          ))}
+          <label className="tool-add-files mt-4 block cursor-pointer text-center text-[15px] font-semibold text-primary">
+            Add files
+            <input
+              type="file"
+              accept="application/pdf,.pdf"
+              multiple
+              className="hidden"
+              onChange={(event) => {
+                const picked = Array.from(event.target.files || []).filter((file) => file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf"));
+                if (!picked.length) return;
+                setFiles((current) => {
+                  const next = [...current, ...picked];
+                  setTrimmed(next.length > PRO_FILE_BATCH);
+                  return next.slice(0, PRO_FILE_BATCH);
+                });
+                event.target.value = "";
+              }}
+            />
+          </label>
+        </div>
+      )}
+      {files.length === 0 && <p className="text-center text-[15px] leading-relaxed text-muted-foreground">You can also drop multiple PDF files here. They are merged in list order.</p>}
       {trimmed && <p className="text-sm text-muted-foreground">Kept the first {PRO_FILE_BATCH} files. That is the maximum for one run.</p>}
       <BatchNote decision={decision} noun="PDFs" proLimit={PRO_FILE_BATCH} />
-      <button disabled={busy || files.length < 2} onClick={() => onRun(files.slice(0, decision.take))} className="tool-btn tool-btn-primary">
-        {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Merge className="h-4 w-4" />}{label}
-      </button>
+      {files.length > 0 && (
+        <button disabled={busy || files.length < 2} onClick={() => onRun(files.slice(0, decision.take))} className="tool-btn tool-btn-primary w-full justify-center">
+          {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Merge className="h-4 w-4" />}{files.length >= 2 ? `Merge ${Math.min(files.length, decision.take)} PDFs` : "Merge PDFs"}
+        </button>
+      )}
+      <p className="text-center text-[13px] leading-relaxed text-muted-foreground">Merging runs in your browser. PDF files are not uploaded.</p>
     </div>
   );
 }
