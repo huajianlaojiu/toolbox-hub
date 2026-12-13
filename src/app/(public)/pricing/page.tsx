@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 const freeFaqs = [
   {
     q: "Do I have to pay to use a tool?",
-    a: "No. A typical single job stays free: one file, one conversion, or one calculation, with no account.",
+    a: "No. The tools are free: one file, one conversion, or one calculation, with no account. There is no paid plan.",
   },
   {
     q: "What is included in a free job?",
@@ -147,12 +147,12 @@ export default function PricingPage() {
           <I18nText id="Free use on Toolbox Hub" />
         </h1>
         <p className="mt-3 text-sm leading-7 text-muted-foreground hyphens-none">
-          <I18nText id="A typical single job is free and needs no account. PDF, image, and video tools run in this browser. Most files are processed in your browser and are not uploaded." />
+          <I18nText id="The tools are free and need no account. There is no paid plan. PDF, image, and video tools run in this browser. Most files are processed in your browser and are not uploaded." />
         </p>
 
         <section className="mt-8 rounded-2xl border bg-card p-6">
           <h2 className="text-lg font-semibold text-foreground">
-            <I18nText id="What a free job includes" />
+            <I18nText id="What a job includes" />
           </h2>
           <ul className="mt-4 space-y-2 text-sm leading-6 text-muted-foreground">
             <li>

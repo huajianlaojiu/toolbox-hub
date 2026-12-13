@@ -6,10 +6,12 @@ import { toolAlternatives } from "./tool-alternatives.ts";
 import { FILE_TOOL_EXAMPLES } from "./file-tool-examples.ts";
 import { MORE_LINKS, VIDEO_DECISIONS, indexableVideoTools, videoTools } from "./file-catalog.ts";
 import { hrefAllowedOnIndexablePost, relatedToolSlugs } from "./indexable-file-tools.ts";
+import { aboutHeading, howHeading, whereHeading } from "./tool-headings.ts";
 import { getToolContent } from "./tool-content.ts";
 import { getRelatedGuides } from "./related-guides.ts";
 import { DIRECTORY_POST_SLUGS, isDirectoryPost, postPageIndexable } from "./post-index.ts";
 import { parseLinks, posts } from "./posts.ts";
+import { siteFactRows, siteFaqItems } from "./site-meta.ts";
 import { indexableFileTools, isEmbeddedThirdParty, isIndexableFileTool, noindexUtilityTools, toolPageIndexable } from "./tool-index.ts";
 import { tools, visibleTools } from "./tools-data.ts";
 
@@ -286,4 +288,23 @@ test("indexable pages do not link to noindex tools", () => {
   assert.doesNotMatch(merger, /without Pro/i);
   assert.doesNotMatch(merger, /free tier/i);
   assert.doesNotMatch(merger, /free run/i);
+});
+
+test("verb-phrase tool headings stay grammatical and noun titles keep the article", () => {
+  assert.equal(aboutHeading("Compress Image"), "About the image compressor");
+  assert.equal(howHeading("Crop Video"), "How to use the video cropper");
+  assert.equal(whereHeading("Resize Image"), "Where people use the image resizer");
+  assert.equal(aboutHeading("Add Subtitles"), "About adding subtitles");
+  assert.equal(howHeading("Add Page Numbers to a PDF"), "How to add page numbers to a PDF");
+  assert.equal(aboutHeading("Organize PDF"), "About organizing a PDF");
+  assert.equal(aboutHeading("Video Compressor"), null);
+  assert.equal(howHeading("Audio Trimmer"), null);
+  assert.match(getToolContent("audio-trimmer").intro, /for an edit/);
+  assert.doesNotMatch(getToolContent("audio-trimmer").intro, /for a edit/);
+  const price = siteFactRows().find((row) => row.term === "Price")?.detail ?? "";
+  assert.match(price, /The tools are free\. There is no paid plan\./);
+  assert.doesNotMatch(price, /typical/i);
+  const free = siteFaqItems().find((item) => item.q === "Is Toolbox Hub really free?")?.a ?? "";
+  assert.match(free, /There is no paid plan/);
+  assert.doesNotMatch(free, /typical/i);
 });

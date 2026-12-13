@@ -50,7 +50,7 @@ const generic = (): ToolContent => ({
       q: `Is this {title} free to use?`,
       a: purchaseAvailable()
         ? "Yes for a typical single use. There is no account and no watermark. An optional Pro plan raises batch limits, lets you export the job list saved in this browser, and removes ads. A one-at-a-time job is not held back by the paid plan."
-        : "Yes. A typical single use is free. There is no account and no watermark.",
+        : "Yes. This tool is free. There is no account, no watermark, and no paid plan.",
     },
     { q: "Is my data uploaded to a server?", a: "For most tools, no — the computation runs in your browser and your input is not sent to a server we operate. Some tools download a processing engine or language model from a third-party CDN on first use. See the privacy policy for the full list of third-party services." },
     { q: "Does it work on a phone or tablet?", a: "Yes. The layout is responsive and adapts to phones, tablets and desktops. On a small screen the controls stack vertically so the input stays readable." },
@@ -2663,7 +2663,7 @@ const overrides: Record<string, ToolContent> = {
 
   "audio-trimmer": {
     intro:
-      "The Audio Trimmer cuts any audio file down to the segment you need, in your browser, with a waveform so you can see what you are cutting. Drag the start and end markers, preview the selection, and export as MP3 or lossless WAV.\n\nEditing happens on the decoded audio buffer, so cuts are sample-accurate rather than snapped to keyframes like video trims. Decoding uses the Web Audio API. MP3 export downloads the lamejs script from the unpkg CDN on first use. The audio file is not uploaded.\n\nIt is the fastest way to make a ringtone, strip silence from a recording, or pull one track section out of a long file for a edit.",
+      "The Audio Trimmer cuts any audio file down to the segment you need, in your browser, with a waveform so you can see what you are cutting. Drag the start and end markers, preview the selection, and export as MP3 or lossless WAV.\n\nEditing happens on the decoded audio buffer, so cuts are sample-accurate rather than snapped to keyframes like video trims. Decoding uses the Web Audio API. MP3 export downloads the lamejs script from the unpkg CDN on first use. The audio file is not uploaded.\n\nIt is the fastest way to make a ringtone, strip silence from a recording, or pull one section out of a long file for an edit.",
     howTo: [
       { step: "Add an audio file", detail: "Drop in a track; the waveform renders as soon as it decodes." },
       { step: "Set the cut", detail: "Drag start and end on the timeline sliders; the selected length updates live." },
@@ -3037,17 +3037,17 @@ const overrides: Record<string, ToolContent> = {
   },
   "archive-tool": {
     intro:
-      "Create a ZIP or a TAR from files on your computer, or open a ZIP or TAR and download what is inside. Create accepts up to 50 files. Without Pro the run packs the first 3. The create tab lets you pick the format before you pack the files. The extract tab reads the archive and lists the entries so you can save them.\n\nZIP is handled by JSZip. TAR is read and written in the page. 7z and RAR are not supported, because those formats need a different decoder. Nothing is uploaded: the archive is built or unpacked in the browser.",
+      "Create a ZIP or a TAR from files on your computer, or open a ZIP or TAR and download what is inside. Create accepts up to 50 files. The run packs the first 3. The create tab lets you pick the format before you pack the files. The extract tab reads the archive and lists the entries so you can save them.\n\nZIP is handled by JSZip. TAR is read and written in the page. 7z and RAR are not supported, because those formats need a different decoder. Nothing is uploaded: the archive is built or unpacked in the browser.",
     howTo: [
       { step: "Choose create or extract", detail: "Create packs files you select. Extract opens an archive you already have." },
-      { step: "Add the files", detail: "For a new archive, drop the files and choose ZIP or TAR. Four or more on the free tier still pack only the first three. For an existing archive, drop the ZIP or TAR." },
+      { step: "Add the files", detail: "For a new archive, drop the files and choose ZIP or TAR. Four or more still pack only the first three. For an existing archive, drop the ZIP or TAR." },
       { step: "Run it", detail: "Create downloads the archive. Extract lists the entries inside." },
       { step: "Save what you need", detail: "Download individual extracted files, or the new archive, from the page." },
     ],
     faq: [
       { q: "Which archives open here?", a: "ZIP and uncompressed TAR. 7z and RAR do not. A .tar.gz still has to be gunzipped before this page can read the TAR inside." },
       { q: "Is the archive uploaded?", a: "No. ZIP uses JSZip in this browser. TAR is read and written on the page." },
-      { q: "Is there a limit on how many files I can pack?", a: "Create accepts up to 50 files. Without Pro the run packs the first 3. With ZIP selected, five files make the button read Create ZIP from the first 3 of 5." },
+      { q: "Is there a limit on how many files I can pack?", a: "Create accepts up to 50 files. The run packs the first 3. With ZIP selected, five files make the button read Create ZIP from the first 3 of 5." },
       { q: "Can I save just one file from a ZIP?", a: "Yes. Extract lists the entries, and each one can be downloaded on its own." },
     ],
     useCases: [

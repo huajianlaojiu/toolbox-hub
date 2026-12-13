@@ -4,7 +4,7 @@
 
 Toolbox Hub is a free workshop for PDFs, images, and videos. Calculators, text tools, and developer utilities stay in the directory under More tools.
 
-A typical single job stays free, and no account is required. Batch tools include a few files at a time.
+The tools are free, and there is no paid plan. No account is required. Batch tools include a few files at a time.
 
 The public site is English only. There is no language switcher. Cite the English URL.
 
@@ -189,7 +189,7 @@ Each link is a current English page.
 
 - [About](https://toolbox-hub.io/about/): What the site is, where files are processed, and how to write in.
 - [Contact](https://toolbox-hub.io/contact/): Email hello@toolbox-hub.io to report a bug, request a tool, or send a correction.
-- [Free use](https://toolbox-hub.io/pricing/): A typical job on Toolbox Hub is free and needs no account. PDF, image, and video tools run in the browser. Batch tools include a few files at a time.
+- [Free use](https://toolbox-hub.io/pricing/): The tools are free and need no account. There is no paid plan. PDF, image, and video tools run in the browser. Batch tools include a few files at a time.
 - [Privacy](https://toolbox-hub.io/privacy/): How Toolbox Hub handles data: browser-based processing, advertising cookies, third-party vendors, and your rights.
 - [Terms](https://toolbox-hub.io/terms/): Terms of use for the site and its tools.
 - [Disclaimer](https://toolbox-hub.io/disclaimer/): Limits on the results these tools produce.

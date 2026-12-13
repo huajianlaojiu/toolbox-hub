@@ -562,9 +562,11 @@ test("citation copy matches frame batches, archive batches, and uuid limits", ()
   const archive = getToolContent("archive-tool");
   const archiveText = JSON.stringify(archive);
   assert.match(archive.intro, /Create accepts up to 50 files/);
-  assert.match(archive.intro, /Without Pro the run packs the first 3/);
+  assert.match(archive.intro, /The run packs the first 3/);
+  assert.doesNotMatch(archive.intro, /Without Pro/);
   assert.doesNotMatch(archive.intro, /not available yet/);
-  assert.match(archive.howTo[1].detail, /Four or more on the free tier still pack only the first three/);
+  assert.match(archive.howTo[1].detail, /Four or more still pack only the first three/);
+  assert.doesNotMatch(archive.howTo[1].detail, /free tier/);
   assert.match(archive.howTo[1].detail, /For an existing archive, drop the ZIP or TAR/);
   const packLimit = archive.faq.find((entry) => /how many files I can pack/.test(entry.q));
   assert.match(packLimit?.a ?? "", /first 3 of 5/);
