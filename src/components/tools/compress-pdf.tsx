@@ -43,8 +43,13 @@ export default function CompressPdf() {
     try {
       const { compressPdf } = await import("@/lib/pdf-compress");
       const bytes = new Uint8Array(await file.arrayBuffer());
-      const next = await compressPdf(bytes, level, (done, total) => {
-        if (total > 0) setProgress(t("Recompressing embedded images…") + ` ${done}/${total}`);
+      const next = await compressPdf(bytes, level, (done, total, stage) => {
+        if (total <= 0) return;
+        if (stage === "pages") {
+          setProgress(t("Rendering pages as pictures…") + ` ${done}/${total}`);
+        } else {
+          setProgress(t("Recompressing embedded images…") + ` ${done}/${total}`);
+        }
       });
       setResult(next);
       setProgress("");
@@ -65,7 +70,7 @@ export default function CompressPdf() {
     <div className="space-y-4">
       <PdfMemoryNote />
       <p className="text-sm leading-6 text-muted-foreground">
-        {t("This recompresses embedded images and can downsample them. It does not rewrite fonts or text streams, so it will not always beat a server-side compressor. Text-only PDFs often barely shrink.")}
+        {t("This recompresses embedded images when that shrinks the file. If it does not, the pages are rendered as JPEG pictures and rebuilt into a smaller PDF when that helps. Rendering pages as pictures means text can no longer be selected.")}
       </p>
       <PdfDrop
         label={t("Select a PDF to compress")}
@@ -122,9 +127,12 @@ export default function CompressPdf() {
             </div>
           </dl>
           <PdfMessage tone="status">
-            {saved < 5
-              ? t("This file barely shrank. Text-only pages, and pictures that were already compressed, often stay about the same size. The download is the smaller file when one was produced, and the original when it was not. A server-side compressor can sometimes go further.")
-              : t("Saved by recompressing embedded images in your browser. A server-side compressor can sometimes shrink the file more by rewriting fonts and streams.")}
+            {result.pagesRasterized > 0
+              ? t("Saved by turning the pages into pictures in your browser. Text can no longer be selected or copied from this download. A server-side compressor can sometimes shrink the file more without flattening the pages.")
+              : saved < 5
+                ? t("This file barely shrank. Text-only pages, and pictures that were already compressed, often stay about the same size. The download is the smaller file when one was produced, and the original when it was not. A server-side compressor can sometimes go further.")
+                : t("Saved by recompressing embedded images in your browser. A server-side compressor can sometimes shrink the file more by rewriting fonts and streams.")}
+            {result.pagesRasterized > 0 ? ` ${t("Pages turned into pictures")}: ${result.pagesRasterized}.` : ""}
             {result.imagesRecompressed > 0 ? ` ${t("Images recompressed")}: ${result.imagesRecompressed}.` : ""}
             {result.imagesAlreadySmall > 0 ? ` ${t("Images left as they were")}: ${result.imagesAlreadySmall}.` : ""}
             {result.imagesSkipped > 0 ? ` ${t("Images skipped")}: ${result.imagesSkipped}.` : ""}

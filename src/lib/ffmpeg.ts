@@ -23,8 +23,32 @@
 const FFMPEG_VERSION = "0.12.10";
 const UTIL_VERSION = "0.12.1";
 const CORE_VERSION = "0.12.6";
-const CORE_URL = `https://unpkg.com/@ffmpeg/core@${CORE_VERSION}/dist/esm/ffmpeg-core.js`;
-const WASM_URL = `https://unpkg.com/@ffmpeg/core@${CORE_VERSION}/dist/esm/ffmpeg-core.wasm`;
+/** CDNs tried in order. unpkg first (as before); jsdelivr is the fallback. */
+const CDN_BASES = [
+  "https://unpkg.com",
+  "https://cdn.jsdelivr.net/npm",
+];
+
+function cdnUrls(base: string) {
+  return {
+    ffmpeg: `${base}/@ffmpeg/ffmpeg@${FFMPEG_VERSION}/dist/esm/index.js`,
+    util: `${base}/@ffmpeg/util@${UTIL_VERSION}/dist/esm/index.js`,
+    core: `${base}/@ffmpeg/core@${CORE_VERSION}/dist/esm/ffmpeg-core.js`,
+    wasm: `${base}/@ffmpeg/core@${CORE_VERSION}/dist/esm/ffmpeg-core.wasm`,
+  };
+}
+
+/** Thrown when the ffmpeg engine could not be downloaded or started. */
+export class EngineLoadError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "EngineLoadError";
+  }
+}
+
+export function isEngineLoadError(e: unknown): boolean {
+  return e instanceof EngineLoadError || (e as { name?: unknown } | null)?.name === "EngineLoadError";
+}
 
 /** 内联化的官方 worker（module worker，无 import 语句） */
 const WORKER_SOURCE = `
@@ -126,11 +150,20 @@ export function loadFFmpeg(): Promise<FFmpegBundle> {
   cached = (async () => {
     const blob = new Blob([WORKER_SOURCE], { type: "text/javascript" });
     const classWorkerURL = URL.createObjectURL(blob);
-    const ffmpegMod = await import(/* webpackIgnore: true */ `https://unpkg.com/@ffmpeg/ffmpeg@${FFMPEG_VERSION}/dist/esm/index.js`);
-    const utilMod = await import(/* webpackIgnore: true */ `https://unpkg.com/@ffmpeg/util@${UTIL_VERSION}/dist/esm/index.js`);
-    const ffmpeg = new ffmpegMod.FFmpeg();
-    await ffmpeg.load({ classWorkerURL, coreURL: CORE_URL, wasmURL: WASM_URL });
-    return { ffmpeg, fetchFile: utilMod.fetchFile };
+    const failures: string[] = [];
+    for (const base of CDN_BASES) {
+      const urls = cdnUrls(base);
+      try {
+        const ffmpegMod = await import(/* webpackIgnore: true */ urls.ffmpeg);
+        const utilMod = await import(/* webpackIgnore: true */ urls.util);
+        const ffmpeg = new ffmpegMod.FFmpeg();
+        await ffmpeg.load({ classWorkerURL, coreURL: urls.core, wasmURL: urls.wasm });
+        return { ffmpeg, fetchFile: utilMod.fetchFile };
+      } catch (e) {
+        failures.push(`${base}: ${e instanceof Error ? e.message : String(e)}`);
+      }
+    }
+    throw new EngineLoadError(failures.join("; "));
   })();
   cached.catch(() => { cached = null; });
   return cached;
