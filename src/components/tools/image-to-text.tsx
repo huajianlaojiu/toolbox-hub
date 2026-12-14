@@ -135,7 +135,7 @@ export default function ImageToText() {
               onChange={(e) => setText(e.target.value)}
               rows={16}
               placeholder="Recognized text will appear here — you can edit it before copying."
-              className="tool-input w-full resize-y text-xs leading-relaxed"
+              className="tool-input w-full resize-y text-xs leading-relaxed" style={{ fontFamily: 'var(--font-jakarta), ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif' }}
             />
             <div className="flex flex-wrap gap-2">
               <button disabled={!text} onClick={copy} className="tool-btn tool-btn-primary">
