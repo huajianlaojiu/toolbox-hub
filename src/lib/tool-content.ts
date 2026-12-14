@@ -2403,20 +2403,20 @@ const overrides: Record<string, ToolContent> = {
   },
   "video-merger": {
     intro:
-      "Video Merger joins two or more clips into one MP4, in the order you set with the up and down arrows. A file is added only when the browser reports it as video, and the list stops at ten. The button stays disabled until there are two clips. With two or three, it reads Merge 2 videos or Merge 3 videos. With four files it reads Merge the first 3 of 4, and with more files the 3 stays while the second number is how many are in the list. The drop zone says a run merges the first 3.\n\nThe join is one re-encode: H.264 video with the veryfast preset, and AAC audio. The download is named merged.mp4. The page does not play that file back. Every clip must have a video stream and an audio stream, because the filter asks for both. A silent clip fails the run. The page does not insert silence, scale a frame, or add a crossfade. Same camera, same frame size, and same frame rate is the reliable case. Different resolutions are a usual reason the alert starts with \"Merge failed.\"\n\nThe clips stay on this device. They are not sent to a Toolbox Hub server. No account is required. The first run downloads the ffmpeg engine from the unpkg CDN, and later runs in the same tab reuse it. Keep the tab open while the encode runs.",
+      "Video Merger joins two or more clips into one MP4, in the order you set with the up and down arrows. A file is added only when the browser reports it as video, and the list stops at ten. The button stays disabled until there are two clips. With two or three, it reads Merge 2 videos or Merge 3 videos. With four files it reads Merge the first 3 of 4, and with more files the 3 stays while the second number is how many are in the list. The drop zone says a run merges the first 3.\n\nThe join is one re-encode: H.264 video with the veryfast preset, and AAC audio. The download is named merged.mp4. The page does not play that file back. Clips do not need the same frame size: each clip is scaled to fit the largest width and height among the clips, padded with black bars, and given square pixels and a common frame rate before they are joined. A clip with no audio track gets silence for its length. A silent clip, or a missing audio track, no longer fails the run. There is no crossfade. If the encode fails or produces an empty file, the page shows an error instead of a download. If the ffmpeg engine itself cannot be downloaded, the page says the engine failed to load.\n\nThe clips stay on this device. They are not sent to a Toolbox Hub server. No account is required. The first run downloads the ffmpeg engine from the unpkg CDN, and later runs in the same tab reuse it. Keep the tab open while the encode runs.",
     howTo: [
       { step: "Add clips in order", detail: "Select video files. They appear in a numbered list, up to ten. Use the arrows to reorder before merging. A file the browser does not call video is left off the list." },
-      { step: "Check the batch and the tracks", detail: "Two or three clips run as selected. Four or more run as the first three. Each clip needs a video stream and an audio stream, and matching frame size is the reliable case." },
+      { step: "Check the batch and the tracks", detail: "Two or three clips run as selected. Four or more run as the first three. Each clip needs a readable video stream. Different frame sizes and clips with no audio are handled automatically." },
       { step: "Merge", detail: "The button names the count it will actually encode. The pass is H.264, veryfast, with AAC audio. Keep the tab open." },
       { step: "Download merged.mp4", detail: "The page shows the file size and a download. It does not preview the joined file." },
     ],
     faq: [
       { q: "Are the clips uploaded?", a: "No. ffmpeg runs in this browser. The first run downloads the ffmpeg engine from the unpkg CDN. Later runs in the same tab reuse it. The clips are not sent to a Toolbox Hub server." },
-      { q: "Why did my merge fail?", a: "The filter asks every clip for a video stream and an audio stream, and it does not scale the picture. Different resolutions, a silent clip, or a missing audio track fail the run. The alert starts with \"Merge failed.\" Convert the odd clip to a matching MP4 first, or resize it, then merge again." },
+      { q: "Why did my merge fail?", a: "Every clip needs a readable video stream. Different frame sizes, frame rates, and silent clips are handled automatically. If the message says the video engine could not load, the download of ffmpeg from the CDN failed; check the connection or anything that blocks downloads and try again. Otherwise the message starts with \"Merge failed:\" and includes the encoder error." },
       { q: "Is there a limit on how many clips?", a: "The list accepts up to ten. The run uses the first three. Four files make the button read Merge the first 3 of 4. Ten is also a practical limit for memory and encoding time. One clip cannot be merged: the button stays disabled until there are two." },
       { q: "How long does it take?", a: "Roughly as long as the kept clips take to re-encode, plus the setup. The page does not show a preview when it finishes. It offers merged.mp4." },
       { q: "Does merging lose quality?", a: "Yes, some. The clips are re-encoded once to H.264 with the veryfast preset, and the audio is AAC. It is one generation of loss, not a lossless join. There is no quality slider. Keep the source clips if you may need to cut again." },
-      { q: "Can it add a transition or join a silent clip?", a: "No. There is no crossfade and no title card. A clip with no audio track fails, because the page does not pad silence. Match the frame size before you merge." },
+      { q: "Can it add a transition or join a silent clip?", a: "There is no crossfade and no title card. A silent clip can be joined: a clip with no audio track gets silence for its length. Clips with different frame sizes are scaled and padded to match." },
     ],
     useCases: [
       "Joining an intro and a talk that share a frame size and both have audio.",
@@ -2941,21 +2941,21 @@ const overrides: Record<string, ToolContent> = {
   },
   "compress-pdf": {
     intro:
-      "Compress PDF is for a file that is large because of its pictures: a photo essay, a scan of ordinary JPEG pages, or a report you need to email. It recompresses the images embedded in the PDF. Regular keeps those pictures closer to the original. Strong uses a lower JPEG quality and a smaller maximum edge, so the pictures get softer. You see the original size, the new size, and the percentage saved before you rely on the download. The work happens in this browser. The file is not uploaded, and no account is required.\n\nA text-only PDF often barely shrinks, because there are no pictures to recompress. Fax images, JPEG 2000, and some CMYK pictures are left as they are when the browser cannot decode them. The tool does not subset fonts or rebuild content streams. If the rewritten file is not smaller, the download is the file you started with.",
+      "Compress PDF is for a file that is large because of its pictures: a photo essay, a scan of ordinary JPEG pages, or a report you need to email. It first recompresses the images embedded in the PDF. Regular keeps those pictures closer to the original. Strong uses a lower JPEG quality and a smaller maximum edge, so the pictures get softer. When that path does not shrink the file, the pages are rendered as JPEG pictures and rebuilt into a new PDF, but only when that rebuild is smaller. You see the original size, the new size, and the percentage saved before you rely on the download. The work happens in this browser. The file is not uploaded, and no account is required.\n\nFax images, JPEG 2000, and some CMYK pictures are left as they are when the browser cannot decode them during the image pass. If neither the image pass nor the page-picture rebuild is smaller, the download is the file you started with.",
     howTo: [
       { step: "Choose a PDF", detail: "Drop one PDF. The original size is shown next to the file name." },
       { step: "Pick Regular or Strong", detail: "Regular keeps pictures closer to the original. Strong uses a lower JPEG quality and a smaller maximum edge." },
       { step: "Compress", detail: "The page reports the new size and the percentage saved, then downloads the PDF." },
     ],
     faq: [
-      { q: "Will every PDF get smaller?", a: "No. Text-only files and pictures that are already compressed often stay about the same size. The page says so when the savings are under 5 percent." },
-      { q: "Is this as small as a desktop compressor?", a: "Not always. This tool recompresses embedded images. It does not subset fonts or rebuild content streams the way a server-side compressor can." },
-      { q: "Does the text stay selectable?", a: "Yes, when the original had a text layer. The tool does not flatten pages into pictures. It only replaces embedded images it can decode." },
+      { q: "Will every PDF get smaller?", a: "No. Pictures that are already compressed may stay about the same size. When neither method shrinks the file, the download is the original. The page says so when the savings are under 5 percent." },
+      { q: "Is this as small as a desktop compressor?", a: "Not always. A server-side compressor can sometimes shrink further by rewriting fonts and streams without flattening pages." },
+      { q: "Does the text stay selectable?", a: "Yes when the image recompression path shrinks the file, because that path only replaces embedded images. When the page instead rebuilds the PDF from page pictures, text can no longer be selected or copied. The result message says so." },
       { q: "Is the file uploaded?", a: "No. Compression runs in your browser. A very large PDF can still run out of memory, especially on a phone." },
     ],
     useCases: [
       "Shrinking a photo-heavy PDF before emailing it.",
-      "Checking whether a report is mostly text and will not get much smaller.",
+      "Making a text-heavy notice lighter when you can accept pages as pictures.",
       "Making a scan of ordinary JPEG pages lighter without sending it to a server.",
     ],
     tips: [

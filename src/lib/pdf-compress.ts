@@ -1,6 +1,7 @@
 import {
   PDFArray,
   PDFDict,
+  PDFDocument,
   PDFName,
   PDFNumber,
   PDFRawStream,
@@ -11,6 +12,8 @@ import { assertPages, loadPdf } from "./pdf-load";
 
 export type CompressLevel = "regular" | "strong";
 
+export type CompressProgressStage = "images" | "pages";
+
 export type CompressResult = {
   bytes: Uint8Array;
   originalSize: number;
@@ -18,6 +21,8 @@ export type CompressResult = {
   imagesRecompressed: number;
   imagesAlreadySmall: number;
   imagesSkipped: number;
+  /** Set when the download is a PDF rebuilt from JPEG page pictures. */
+  pagesRasterized: number;
   keptOriginal: boolean;
 };
 
@@ -26,9 +31,18 @@ const LEVELS: Record<CompressLevel, { quality: number; maxEdge: number }> = {
   strong: { quality: 0.42, maxEdge: 1200 },
 };
 
+/** When embedded-image recompression does not shrink the file, pages are rendered to JPEG. */
+const RASTER_LEVELS: Record<CompressLevel, { quality: number; dpi: number }> = {
+  // Tuned so a text-only A4 notice (~325 KB) gets smaller while staying readable.
+  regular: { quality: 0.52, dpi: 72 },
+  strong: { quality: 0.42, dpi: 60 },
+};
+
 const MAX_PIXELS = 16_000_000;
 
 type ImageJob = { ref: PDFRef; stream: PDFRawStream };
+
+type ProgressFn = (done: number, total: number, stage?: CompressProgressStage) => void;
 
 function singleFilter(dict: PDFDict): "DCTDecode" | "FlateDecode" | null {
   const filter = dict.lookup(PDFName.of("Filter"));
@@ -191,19 +205,78 @@ function colorCount(dict: PDFDict): number | null {
   return null;
 }
 
+function originalResult(
+  original: Uint8Array,
+  counts: Pick<CompressResult, "imagesRecompressed" | "imagesAlreadySmall" | "imagesSkipped">,
+): CompressResult {
+  return {
+    bytes: original,
+    originalSize: original.length,
+    newSize: original.length,
+    imagesRecompressed: counts.imagesRecompressed,
+    imagesAlreadySmall: counts.imagesAlreadySmall,
+    imagesSkipped: counts.imagesSkipped,
+    pagesRasterized: 0,
+    keptOriginal: true,
+  };
+}
+
+/**
+ * Rebuild the PDF from JPEG renders of each page. Used only when embedded-image
+ * recompression did not shrink the file. Selectable text is lost.
+ */
+async function rasterizePages(
+  bytes: Uint8Array,
+  level: CompressLevel,
+  onProgress?: ProgressFn,
+): Promise<{ bytes: Uint8Array; pages: number } | null> {
+  const pdfjs = await import("pdfjs-dist");
+  pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+  const settings = RASTER_LEVELS[level];
+  const scale = settings.dpi / 72;
+  const src = await pdfjs.getDocument({ data: bytes }).promise;
+  const out = await PDFDocument.create();
+  const pageCount = src.numPages;
+  assertPages(pageCount);
+
+  for (let pageNumber = 1; pageNumber <= pageCount; pageNumber++) {
+    onProgress?.(pageNumber - 1, pageCount, "pages");
+    const page = await src.getPage(pageNumber);
+    const base = page.getViewport({ scale: 1 });
+    const viewport = page.getViewport({ scale });
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.floor(viewport.width));
+    canvas.height = Math.max(1, Math.floor(viewport.height));
+    // White backdrop so transparent PDF content does not become black JPEG.
+    await page.render({ canvas, viewport, background: "#ffffff" }).promise;
+    const jpeg = await canvasJpeg(canvas, settings.quality);
+    page.cleanup();
+    if (!jpeg) return null;
+    const image = await out.embedJpg(jpeg);
+    const pdfPage = out.addPage([base.width, base.height]);
+    pdfPage.drawImage(image, { x: 0, y: 0, width: base.width, height: base.height });
+  }
+  onProgress?.(pageCount, pageCount, "pages");
+  const saved = await out.save({ useObjectStreams: true, updateFieldAppearances: false });
+  return { bytes: saved, pages: pageCount };
+}
+
 /**
  * Recompress embedded images inside the PDF. Text, fonts, and images this
  * browser cannot decode (fax, JPEG 2000, CMYK) are left untouched.
- * If the rewritten file is not smaller, the original bytes are returned.
+ * When that path does not shrink the file, pages are rendered to JPEG and a
+ * new PDF is built from those pictures, but only when the rebuild is smaller.
+ * If neither method shrinks the file, the original bytes are returned.
  */
 export async function compressPdf(
   bytes: Uint8Array,
   level: CompressLevel,
-  onProgress?: (done: number, total: number) => void,
+  onProgress?: ProgressFn,
 ): Promise<CompressResult> {
   if (typeof document === "undefined") throw new Error("Compress PDF runs in the browser.");
-  const original = new Uint8Array(bytes);
-  const doc = await loadPdf(original);
+  // Keep an intact copy. pdf-lib may detach the ArrayBuffer it loads.
+  const original = bytes.slice();
+  const doc = await loadPdf(original.slice());
   assertPages(doc.getPageCount());
   const settings = LEVELS[level];
   const jobs: ImageJob[] = [];
@@ -218,7 +291,7 @@ export async function compressPdf(
   let imagesSkipped = 0;
 
   for (let index = 0; index < jobs.length; index++) {
-    onProgress?.(index, jobs.length);
+    onProgress?.(index, jobs.length, "images");
     const { ref, stream } = jobs[index];
     const dict = stream.dict;
     const width = numberOf(dict, "Width");
@@ -241,7 +314,7 @@ export async function compressPdf(
       if (filter === "DCTDecode") {
         const jpegBytes = new Uint8Array(stream.contents.byteLength);
         jpegBytes.set(stream.contents);
-        encoded = await jpegFromBitmap(new Blob([jpegBytes.buffer]), width, height, settings.quality, maxEdge);
+        encoded = await jpegFromBitmap(new Blob([jpegBytes]), width, height, settings.quality, maxEdge);
       } else if (colors) {
         const samples = samplesFromFlate(stream, width, height, colors);
         if (!samples) {
@@ -269,39 +342,54 @@ export async function compressPdf(
     doc.context.assign(ref, PDFRawStream.of(dict, encoded.bytes));
     imagesRecompressed += 1;
   }
-  onProgress?.(jobs.length, jobs.length);
+  onProgress?.(jobs.length, jobs.length, "images");
 
-  if (imagesRecompressed === 0) {
+  const counts = { imagesRecompressed, imagesAlreadySmall, imagesSkipped };
+  let imageBytes: Uint8Array | null = null;
+  let imageSize = original.length;
+
+  if (imagesRecompressed > 0) {
+    const saved = await doc.save({ useObjectStreams: true, updateFieldAppearances: false });
+    if (saved.length < original.length) {
+      imageBytes = saved;
+      imageSize = saved.length;
+    }
+  }
+
+  // Prefer the image path when it already shrank the file (keeps selectable text).
+  if (imageBytes && imageSize < original.length) {
     return {
-      bytes: original,
+      bytes: imageBytes,
       originalSize: original.length,
-      newSize: original.length,
-      imagesRecompressed,
-      imagesAlreadySmall,
-      imagesSkipped,
-      keptOriginal: true,
+      newSize: imageSize,
+      ...counts,
+      pagesRasterized: 0,
+      keptOriginal: false,
     };
   }
 
-  const saved = await doc.save({ useObjectStreams: true, updateFieldAppearances: false });
-  if (saved.length >= original.length) {
+  // Text-only (or already-small) PDFs: try rendering pages to JPEG.
+  let raster: { bytes: Uint8Array; pages: number } | null = null;
+  try {
+    raster = await rasterizePages(original.slice(), level, onProgress);
+  } catch {
+    raster = null;
+  }
+
+  if (
+    raster &&
+    raster.bytes.length < original.length &&
+    raster.bytes.length < imageSize
+  ) {
     return {
-      bytes: original,
+      bytes: raster.bytes,
       originalSize: original.length,
-      newSize: original.length,
-      imagesRecompressed,
-      imagesAlreadySmall,
-      imagesSkipped,
-      keptOriginal: true,
+      newSize: raster.bytes.length,
+      ...counts,
+      pagesRasterized: raster.pages,
+      keptOriginal: false,
     };
   }
-  return {
-    bytes: saved,
-    originalSize: original.length,
-    newSize: saved.length,
-    imagesRecompressed,
-    imagesAlreadySmall,
-    imagesSkipped,
-    keptOriginal: false,
-  };
+
+  return originalResult(original, counts);
 }
