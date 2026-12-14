@@ -259,8 +259,8 @@ test("indexable pages do not link to noindex tools", () => {
     false,
   );
   const fontNote = toolAlternatives["add-subtitles"].find((item) => !item.href);
-  assert.match(fontNote?.when ?? "", /Chinese, Japanese, Korean, Arabic, Hebrew, Thai, or emoji/);
-  assert.match(fontNote?.when ?? "", /Keep them in the subtitle file you already have/);
+  assert.match(fontNote?.when ?? "", /Japanese, Korean, Arabic, Hebrew, Thai, or emoji/);
+  assert.match(fontNote?.when ?? "", /Keep unsupported words in the subtitle file you already have/);
   assert.match(fontNote?.when ?? "", /does not hand one back/);
   for (const item of toolAlternatives["add-subtitles"]) {
     if (!item.href) continue;

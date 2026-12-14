@@ -236,7 +236,7 @@ export const fileGuidePosts: Post[] = [
       },
       {
         p:
-          "The burned-in font is Noto Sans Regular. Latin, common accented European letters, Greek, and Cyrillic are covered. Chinese, Japanese, Korean, Arabic, Hebrew, Thai, and emoji are not in that font. The preview can still show those characters with a font on your device, and they can be missing or drawn as boxes in the MP4. If the words are in one of those scripts, leave them in the subtitle file. A player that loads captions can use its own fonts. This page cannot.",
+          "Latin, common accented European letters, Greek, and Cyrillic use Noto Sans Regular. When the subtitle needs Simplified Chinese, a Noto Sans CJK subset loads on demand. Japanese, Korean, Arabic, Hebrew, Thai, and emoji are still outside those fonts. If the page lists characters before you export, leave those in the subtitle file. A player that loads captions can use its own fonts for scripts this page cannot burn.",
       },
       { h: "A GIF, a soundtrack, and stills" },
       {
@@ -270,7 +270,7 @@ export const fileGuidePosts: Post[] = [
       { h: "What a tab will not do" },
       {
         p:
-          "It will not fetch a video from a streaming site. It will not invent frames that were never recorded, so slow motion only stretches frames that exist. It will not cut a stream-copy trim on an arbitrary frame. The jobs above each do one thing: none of them is a multi-track timeline with transitions or a separate text track. It will not reliably burn Chinese or Arabic into the picture with the bundled font. And a phone may run out of memory on a long file, because the work uses this device. Those limits are the reason the pages say them before you click.",
+          "It will not fetch a video from a streaming site. It will not invent frames that were never recorded, so slow motion only stretches frames that exist. It will not cut a stream-copy trim on an arbitrary frame. The jobs above each do one thing: none of them is a multi-track timeline with transitions or a separate text track. It will not burn Japanese, Korean, Arabic, Hebrew, Thai, or emoji with the bundled fonts; Simplified Chinese uses an on-demand subset. And a phone may run out of memory on a long file, because the work uses this device. Those limits are the reason the pages say them before you click.",
       },
     ],
   },

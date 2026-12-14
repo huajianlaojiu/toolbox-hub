@@ -1,23 +1,39 @@
 import { mp4Args } from "@/lib/video-geometry";
-import { buildAss, drawtextFilter, type CaptionStyle, type Cue } from "@/lib/subtitles";
+import {
+  CAPTION_CJK_PATH,
+  CAPTION_CJK_URL,
+  CAPTION_LATIN_PATH,
+  CAPTION_LATIN_URL,
+  needsCjkCaptionFont,
+} from "@/lib/caption-font";
+import { drawtextFilter, type CaptionStyle, type Cue } from "@/lib/subtitles";
 
-const FONT_URL = "/fonts/NotoSans-Regular.ttf";
-const FONT_PATH = "/fonts/NotoSans-Regular.ttf";
+let latinFontBytes: Promise<Uint8Array> | null = null;
+let cjkFontBytes: Promise<Uint8Array> | null = null;
 
-let fontBytes: Promise<Uint8Array> | null = null;
-
-function loadCaptionFont(): Promise<Uint8Array> {
+function loadFontBytes(url: string, get: () => Promise<Uint8Array> | null, set: (p: Promise<Uint8Array> | null) => void): Promise<Uint8Array> {
   if (typeof window === "undefined") return Promise.reject(new Error("caption font requires a browser"));
-  if (!fontBytes) {
-    fontBytes = fetch(FONT_URL).then(async (response) => {
-      if (!response.ok) throw new Error("caption font failed to load");
-      return new Uint8Array(await response.arrayBuffer());
-    });
-    fontBytes.catch(() => {
-      fontBytes = null;
-    });
-  }
-  return fontBytes;
+  const existing = get();
+  if (existing) return existing;
+  const pending = fetch(url).then(async (response) => {
+    if (!response.ok) throw new Error("caption font failed to load");
+    return new Uint8Array(await response.arrayBuffer());
+  });
+  pending.catch(() => set(null));
+  set(pending);
+  return pending;
+}
+
+function loadLatinFont(): Promise<Uint8Array> {
+  return loadFontBytes(CAPTION_LATIN_URL, () => latinFontBytes, (p) => {
+    latinFontBytes = p;
+  });
+}
+
+function loadCjkFont(): Promise<Uint8Array> {
+  return loadFontBytes(CAPTION_CJK_URL, () => cjkFontBytes, (p) => {
+    cjkFontBytes = p;
+  });
 }
 
 async function ignore(run: () => Promise<unknown>) {
@@ -40,8 +56,9 @@ function tail(logs: string[]): string {
 
 /**
  * Burn cues into the picture and return an MP4.
- * libass is tried first, with the bundled font. If that build cannot load the font,
- * the same cues are drawn with drawtext and fontfile, which does not need fontconfig.
+ * Cues are drawn with drawtext and an explicit fontfile, which does not need fontconfig.
+ * Each line comes from wrapCaption, the same wrapping the preview uses.
+ * When captions need Simplified Chinese glyphs, NotoSansSC-Caption.ttf is loaded on demand.
  */
 export async function burnSubtitles(
   file: File,
@@ -51,7 +68,10 @@ export async function burnSubtitles(
   onProgress: (percent: number) => void,
 ): Promise<Blob> {
   if (cues.length === 0) throw new Error("no subtitle cues");
-  const drawn = drawtextFilter(cues, style, videoSize.width);
+  const cueText = cues.map((cue) => cue.text).join("\n");
+  const useCjk = needsCjkCaptionFont(cueText);
+  const fontPath = useCjk ? CAPTION_CJK_PATH : CAPTION_LATIN_PATH;
+  const drawn = drawtextFilter(cues, style, videoSize.width, fontPath, videoSize.height);
   if (!drawn.filter || drawn.files.length === 0) throw new Error("no subtitle text");
   if (drawn.files.length > 500) {
     throw new Error("too many caption lines for this browser. Shorten the subtitle file and try again");
@@ -59,7 +79,8 @@ export async function burnSubtitles(
 
   const { loadFFmpeg } = await import("@/lib/ffmpeg");
   const { ffmpeg, fetchFile } = await loadFFmpeg();
-  const font = await loadCaptionFont();
+  const latin = await loadLatinFont();
+  const cjk = useCjk ? await loadCjkFont() : null;
   const logs: string[] = [];
   const onLog = ({ message }: { message: string }) => {
     if (message) logs.push(message);
@@ -71,9 +92,9 @@ export async function burnSubtitles(
   ffmpeg.on("log", onLog);
   ffmpeg.on("progress", onProg);
 
-  const inputName = `in.${inputExt(file.name)}`;
+  const inputName = "in." + inputExt(file.name);
   const outputName = "out.mp4";
-  const extra = [FONT_PATH, "subs.ass", ...drawn.files.map((item) => item.name)];
+  const extra = [CAPTION_LATIN_PATH, CAPTION_CJK_PATH, ...drawn.files.map((item) => item.name)];
 
   const encode = async (filter: string): Promise<number> => {
     await ignore(() => ffmpeg.deleteFile(outputName));
@@ -99,20 +120,19 @@ export async function burnSubtitles(
     await ignore(() => ffmpeg.createDir("/fonts"));
     await ffmpeg.writeFile(inputName, await fetchFile(file));
     // writeFile transfers the buffer. Keep the cached font intact.
-    await ffmpeg.writeFile(FONT_PATH, font.slice());
-    await ffmpeg.writeFile("subs.ass", new TextEncoder().encode(buildAss(cues, style, videoSize)));
+    await ffmpeg.writeFile(CAPTION_LATIN_PATH, latin.slice());
+    if (cjk) await ffmpeg.writeFile(CAPTION_CJK_PATH, cjk.slice());
 
-    const assCode = await encode("subtitles=subs.ass:fontsdir=/fonts");
-    const fontLoaded = logs.some((line) => /NotoSans/i.test(line));
-    if (assCode === 0 && fontLoaded) return await readOutput();
-
-    logs.length = 0;
+    // libass wraps the original cue text on its own, so its line breaks differ from the
+    // preview (which uses wrapCaption). drawtext draws the same wrapCaption lines the
+    // preview shows, one file per line, with the explicit fontfile. Use it for every
+    // language so preview and export wrap identically.
     for (const item of drawn.files) {
       await ffmpeg.writeFile(item.name, new TextEncoder().encode(item.text));
     }
     const drawCode = await encode(drawn.filter);
     if (drawCode !== 0) {
-      throw new Error(tail(logs) || `encoder stopped (${drawCode})`);
+      throw new Error(tail(logs) || ("encoder stopped (" + drawCode + ")"));
     }
     return await readOutput();
   } finally {

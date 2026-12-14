@@ -345,7 +345,7 @@ export const toolAlternatives: Record<string, ToolAlternative[]> = {
       label: "Video Converter",
     },
     {
-      when: "The words are Chinese, Japanese, Korean, Arabic, Hebrew, Thai, or emoji. This page's font will not draw them. Keep them in the subtitle file you already have. This page does not edit that file, and it does not hand one back.",
+      when: "The words are Japanese, Korean, Arabic, Hebrew, Thai, or emoji. Simplified Chinese is covered by an on-demand font, but those other scripts are not. Keep unsupported words in the subtitle file you already have. This page does not edit that file, and it does not hand one back.",
     },
   ],
   "subtitle-editor": [

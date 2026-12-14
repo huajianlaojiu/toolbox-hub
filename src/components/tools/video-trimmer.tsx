@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Upload, Download, Loader2, Scissors, FileVideo, RotateCcw } from "lucide-react";
 import { downloadBlob, formatBytes } from "@/lib/bytes";
 import { useI18n } from "@/lib/i18n";
@@ -8,7 +8,7 @@ import { clampTrimClock } from "@/lib/video-geometry";
 function fmtTime(s: number): string {
   const m = Math.floor(s / 60);
   const sec = (s % 60).toFixed(1);
-  return `${m}:${sec.padStart(4, "0")}`;
+  return m + ":" + sec.padStart(4, "0");
 }
 
 function TrimResult({ url }: { url: string }) {
@@ -60,6 +60,26 @@ export default function VideoTrimmer() {
   const [processing, setProcessing] = useState(false);
   const [progress, setProgress] = useState(0);
   const [result, setResult] = useState<{ url: string; blob: Blob; size: number } | null>(null);
+  const [engineState, setEngineState] = useState<"idle" | "loading" | "ready" | "error">("idle");
+  const enginePromise = useRef<Promise<unknown> | null>(null);
+
+  const preloadEngine = () => {
+    if (enginePromise.current) return enginePromise.current;
+    setEngineState("loading");
+    const pending = import("@/lib/ffmpeg")
+      .then(({ loadFFmpeg }) => loadFFmpeg())
+      .then((bundle) => {
+        setEngineState("ready");
+        return bundle;
+      })
+      .catch((err) => {
+        enginePromise.current = null;
+        setEngineState("error");
+        throw err;
+      });
+    enginePromise.current = pending;
+    return pending;
+  };
 
   const handleFile = (f: File) => {
     setFile(f);
@@ -68,7 +88,16 @@ export default function VideoTrimmer() {
     setDuration(0);
     setStart(0);
     setEnd(0);
+    // Start the ~32 MB engine download as soon as a clip is chosen, so Trim & export
+    // does not wait for that download on the first click.
+    void preloadEngine();
   };
+
+  useEffect(() => {
+    return () => {
+      if (videoUrl) URL.revokeObjectURL(videoUrl);
+    };
+  }, [videoUrl]);
 
   const run = async () => {
     if (!file || duration <= 0 || end - start < 0.1) return;
@@ -76,13 +105,15 @@ export default function VideoTrimmer() {
     setProgress(0);
     setResult(null);
     try {
-      const { loadFFmpeg } = await import("@/lib/ffmpeg");
-      const { ffmpeg, fetchFile } = await loadFFmpeg();
+      const { ffmpeg, fetchFile } = (await preloadEngine()) as {
+        ffmpeg: any;
+        fetchFile: (file: File | Blob | string) => Promise<Uint8Array | string>;
+      };
       const onProg = ({ progress: p }: { progress: number }) => setProgress(Math.min(99, Math.round(p * 100)));
       ffmpeg.on("progress", onProg);
 
       const ext = file.name.split(".").pop()?.toLowerCase() || "mp4";
-      const inputName = `input.${ext}`;
+      const inputName = "input." + ext;
       await ffmpeg.writeFile(inputName, await fetchFile(file));
 
       const args = [
@@ -139,15 +170,23 @@ export default function VideoTrimmer() {
                 <input type="range" min={0} max={duration} step={0.1} value={start} onChange={(e) => { const v = Number(e.target.value); setStart(Math.min(v, end - 0.1)); }} className="w-full" />
                 <input type="range" min={0} max={duration} step={0.1} value={end} onChange={(e) => { const v = Number(e.target.value); setEnd(Math.max(v, start + 0.1)); }} className="w-full mt-1" />
               </div>
-              <p className="text-xs text-muted-foreground">{L(`Clip length: ${(end - start).toFixed(1)}s`)}</p>
-              <p className="text-xs text-muted-foreground">{L("Stream copy mode: instant")}</p>
+              <p className="text-xs text-muted-foreground">{L("Clip length: " + (end - start).toFixed(1) + "s")}</p>
+              <p className="text-xs text-muted-foreground" data-testid="trimmer-engine">
+                {engineState === "loading"
+                  ? L("Loading video engine in the background…")
+                  : engineState === "ready"
+                    ? L("Stream copy mode: engine ready")
+                    : engineState === "error"
+                      ? L("Video engine failed to load. Trim will retry when you export.")
+                      : L("Stream copy mode: engine loads when you pick a file")}
+              </p>
             </div>
           )}
 
           {processing && (
             <div className="space-y-1">
               <div className="h-2 rounded-full bg-muted overflow-hidden">
-                <div className="h-full bg-primary transition-all" style={{ width: `${progress}%` }} />
+                <div className="h-full bg-primary transition-all" style={{ width: progress + "%" }} />
               </div>
               <p className="text-xs text-muted-foreground">{L("Trimming...")} {progress}%</p>
             </div>
@@ -158,7 +197,7 @@ export default function VideoTrimmer() {
               {processing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Scissors className="h-4 w-4" />}
               {L("Trim & export")}
             </button>
-            <button onClick={() => { setFile(null); setResult(null); }} className="tool-btn tool-btn-secondary">
+            <button onClick={() => { setFile(null); setResult(null); setEngineState(enginePromise.current ? engineState : "idle"); }} className="tool-btn tool-btn-secondary">
               <RotateCcw className="h-4 w-4" />{L("Reset")}
             </button>
           </div>
@@ -167,7 +206,7 @@ export default function VideoTrimmer() {
             <div className="rounded-lg border bg-muted/30 p-4 space-y-3">
               <p className="text-sm font-medium">{L("Done — ")}{formatBytes(result.size)}</p>
               <TrimResult url={result.url} />
-              <button onClick={() => downloadBlob(result.blob, `trimmed-${file.name.replace(/\.[^.]+$/, "")}.mp4`, "video/mp4")} className="tool-btn tool-btn-primary">
+              <button onClick={() => downloadBlob(result.blob, "trimmed-" + file.name.replace(/\.[^.]+$/, "") + ".mp4", "video/mp4")} className="tool-btn tool-btn-primary">
                 <Download className="h-4 w-4" />{L("Download MP4")}
               </button>
             </div>
