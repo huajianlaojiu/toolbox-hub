@@ -1,4 +1,4 @@
-import { CAPTION_FONT_FAMILY } from "@/lib/caption-font";
+import { CAPTION_FONT_FAMILY, CAPTION_LATIN_PATH } from "@/lib/caption-font";
 
 export interface Cue {
   /** Inclusive start, in milliseconds. */
@@ -152,12 +152,23 @@ function escapeAss(text: string): string {
   return text.replace(/\\/g, "\\\\").replace(/\{/g, "\\{").replace(/\}/g, "\\}").replace(/\n/g, "\\N");
 }
 
+/** ASS margin in video pixels — keep preview and burn using the same number. */
+export function captionMarginPx(videoHeight: number): number {
+  const height = Math.max(2, Math.round(videoHeight) || 720);
+  return Math.max(16, Math.round(height * 0.05));
+}
+
 /** ASS script using the bundled font. PlayRes matches the video so font size is in video pixels. */
-export function buildAss(cues: Cue[], style: CaptionStyle, play: { width: number; height: number }): string {
+export function buildAss(
+  cues: Cue[],
+  style: CaptionStyle,
+  play: { width: number; height: number },
+  fontFamily: string = CAPTION_FONT_FAMILY,
+): string {
   const width = Math.max(2, Math.round(play.width) || 1280);
   const height = Math.max(2, Math.round(play.height) || 720);
   const fontSize = clampFontSize(style.fontSize);
-  const margin = Math.max(16, Math.round(height * 0.05));
+  const margin = captionMarginPx(height);
   const outline = fontSize >= 48 ? 3 : 2;
   const events = cues
     .map(
@@ -174,7 +185,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,${CAPTION_FONT_FAMILY},${fontSize},${assColor(style.color)},&H000000FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,${outline},0,${alignment(style.position)},${margin},${margin},${margin},1
+Style: Default,${fontFamily},${fontSize},${assColor(style.color)},&H000000FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,${outline},0,${alignment(style.position)},${margin},${margin},${margin},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -209,19 +220,48 @@ function wrapLine(line: string, maxChars: number): string[] {
   return lines;
 }
 
-export function wrapCaption(text: string, fontSize: number, videoWidth: number): string[] {
+/** Average glyph width in em. Latin is narrower; CJK ideographs are ~1em. */
+export function captionCharWidthEm(text: string): number {
+  let cjk = 0;
+  let total = 0;
+  for (const char of text) {
+    if (/\s/u.test(char)) continue;
+    total += 1;
+    const cp = char.codePointAt(0) ?? 0;
+    if (
+      (cp >= 0x2e80 && cp <= 0x9fff) ||
+      (cp >= 0xf900 && cp <= 0xfaff) ||
+      (cp >= 0xff00 && cp <= 0xffef) ||
+      (cp >= 0x3000 && cp <= 0x303f)
+    ) {
+      cjk += 1;
+    }
+  }
+  if (total === 0) return 0.55;
+  const ratio = cjk / total;
+  return 0.55 * (1 - ratio) + 1.0 * ratio;
+}
+
+export function wrapCaption(text: string, fontSize: number, videoWidth: number, videoHeight?: number): string[] {
   const size = clampFontSize(fontSize);
   const width = Math.max(160, videoWidth || 1280);
-  const maxChars = Math.max(12, Math.floor((width * 0.88) / (size * 0.55)));
+  const margin = captionMarginPx(videoHeight ?? Math.round(width * 1.2));
+  const usable = Math.max(80, width - margin * 2);
+  // Prefer the wider CJK estimate whenever the cue is CJK-heavy, and leave a
+  // little headroom so drawtext outlines do not clip the frame edges.
+  const emRaw = captionCharWidthEm(text);
+  const em = emRaw >= 0.7 ? 1 : emRaw;
+  const maxChars = Math.max(8, Math.floor((usable * 0.92) / (size * em)));
   const lines: string[] = [];
   for (const raw of text.split("\n")) {
     const line = raw.trim();
     if (!line) continue;
     lines.push(...wrapLine(line, maxChars));
-    if (lines.length >= 4) break;
+    if (lines.length >= 6) break;
   }
-  return lines.slice(0, 4);
+  return lines.slice(0, 6);
 }
+
 
 export interface DrawtextPlan {
   filter: string;
@@ -232,15 +272,21 @@ export interface DrawtextPlan {
  * One drawtext per caption line, with fontfile pointed at the bundled TTF.
  * Text lives in sidecar files so quotes and commas in the caption do not break the filter graph.
  */
-export function drawtextFilter(cues: Cue[], style: CaptionStyle, videoWidth: number): DrawtextPlan {
+export function drawtextFilter(
+  cues: Cue[],
+  style: CaptionStyle,
+  videoWidth: number,
+  fontPath: string = CAPTION_LATIN_PATH,
+  videoHeight?: number,
+): DrawtextPlan {
   const fontSize = clampFontSize(style.fontSize);
   const color = captionHex(style.color).slice(1);
   const files: { name: string; text: string }[] = [];
   const parts: string[] = [];
   const step = fontSize + 8;
-  const margin = Math.max(16, Math.round(step * 0.6));
+  const margin = captionMarginPx(videoHeight ?? Math.round((videoWidth || 1280) * 1.2));
   cues.forEach((cue, cueIndex) => {
-    const lines = wrapCaption(cue.text, fontSize, videoWidth);
+    const lines = wrapCaption(cue.text, fontSize, videoWidth, videoHeight);
     const start = (cue.start / 1000).toFixed(3);
     const end = (cue.end / 1000).toFixed(3);
     const block = lines.length * step;
@@ -251,7 +297,7 @@ export function drawtextFilter(cues: Cue[], style: CaptionStyle, videoWidth: num
       if (style.position === "bottom") y = `h-${margin + (lines.length - lineIndex) * step}`;
       if (style.position === "center") y = `(h-${block})/2+${lineIndex * step}`;
       parts.push(
-        `drawtext=fontfile=/fonts/NotoSans-Regular.ttf:textfile=${name}:expansion=none:fontsize=${fontSize}:fontcolor=0x${color}:borderw=2:bordercolor=black:x=(w-text_w)/2:y=${y}:enable='between(t,${start},${end})'`,
+        `drawtext=fontfile=${fontPath}:textfile=${name}:expansion=none:fontsize=${fontSize}:fontcolor=0x${color}:borderw=2:bordercolor=black:x=(w-text_w)/2:y=${y}:enable='between(t,${start},${end})'`,
       );
     });
   });

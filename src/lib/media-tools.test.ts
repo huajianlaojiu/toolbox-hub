@@ -56,12 +56,11 @@ test("drawtext keeps caption text out of the filter graph", () => {
   assert.doesNotMatch(plan.filter, /Say 100%/);
 });
 
-test("bundled font covers European accents and not CJK", () => {
+test("bundled fonts cover European accents and common Simplified Chinese", () => {
   assert.deepEqual(unsupportedCaptionGlyphs("Café naïve — øł"), []);
-  const missing = unsupportedCaptionGlyphs("Hello 中文 café");
-  assert.ok(missing.includes("中"));
-  assert.ok(missing.includes("文"));
-  assert.equal(missing.includes("é"), false);
+  assert.deepEqual(unsupportedCaptionGlyphs("Hello 中文 café"), []);
+  const missing = unsupportedCaptionGlyphs("Hello 😀");
+  assert.ok(missing.includes("😀"));
 });
 
 test("resize presets keep aspect ratio and flag upscaling", () => {

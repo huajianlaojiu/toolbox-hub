@@ -866,7 +866,7 @@ const OVERRIDES: Record<string, Record<string, ToolSeoOverride>> = {
     en: {
       title: "Add Subtitles to a Video — Burn In SRT or VTT | Toolbox Hub",
       description:
-        "Burn SRT, VTT, or ASS captions into a video and download an MP4. The bundled font covers Latin, Greek, and Cyrillic, not Chinese, Japanese, or Korean.",
+        "Burn SRT, VTT, or ASS captions into a video and download an MP4. Latin, Greek, and Cyrillic use the bundled font; Simplified Chinese loads an on-demand CJK subset.",
     },
   },
   "openreel-video-editor": {
