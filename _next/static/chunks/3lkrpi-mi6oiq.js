@@ -1,4 +1,4 @@
-(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,90775,e=>{"use strict";let t="0.12.6",a=`https://unpkg.com/@ffmpeg/core@${t}/dist/esm/ffmpeg-core.js`,s=`https://unpkg.com/@ffmpeg/core@${t}/dist/esm/ffmpeg-core.wasm`,r=`
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,90775,e=>{"use strict";let t="0.12.6",a=["https://unpkg.com","https://cdn.jsdelivr.net/npm"];class s extends Error{constructor(e){super(e),this.name="EngineLoadError"}}let r=`
 const FFMessageType = {
   LOAD: "LOAD", EXEC: "EXEC", WRITE_FILE: "WRITE_FILE", READ_FILE: "READ_FILE",
   DELETE_FILE: "DELETE_FILE", RENAME: "RENAME", CREATE_DIR: "CREATE_DIR",
@@ -77,4 +77,4 @@ self.onmessage = async ({ data: { id, type, data: _data } }) => {
   if (data instanceof Uint8Array) trans.push(data.buffer);
   self.postMessage({ id, type, data }, trans);
 };
-`,o=null;e.s(["loadFFmpeg",0,function(){return o||(o=(async()=>{let e=new Blob([r],{type:"text/javascript"}),t=URL.createObjectURL(e),o=await import("https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js"),n=await import("https://unpkg.com/@ffmpeg/util@0.12.1/dist/esm/index.js"),p=new o.FFmpeg;return await p.load({classWorkerURL:t,coreURL:a,wasmURL:s}),{ffmpeg:p,fetchFile:n.fetchFile}})()).catch(()=>{o=null}),o}])}]);
+`,o=null;e.s(["EngineLoadError",0,s,"isEngineLoadError",0,function(e){return e instanceof s||e?.name==="EngineLoadError"},"loadFFmpeg",0,function(){return o||(o=(async()=>{let e=new Blob([r],{type:"text/javascript"}),o=URL.createObjectURL(e),n=[];for(let e of a){let a={ffmpeg:`${e}/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js`,util:`${e}/@ffmpeg/util@0.12.1/dist/esm/index.js`,core:`${e}/@ffmpeg/core@${t}/dist/esm/ffmpeg-core.js`,wasm:`${e}/@ffmpeg/core@${t}/dist/esm/ffmpeg-core.wasm`};try{let e=await import(a.ffmpeg),t=await import(a.util),s=new e.FFmpeg;return await s.load({classWorkerURL:o,coreURL:a.core,wasmURL:a.wasm}),{ffmpeg:s,fetchFile:t.fetchFile}}catch(t){n.push(`${e}: ${t instanceof Error?t.message:String(t)}`)}}throw new s(n.join("; "))})()).catch(()=>{o=null}),o}])}]);
