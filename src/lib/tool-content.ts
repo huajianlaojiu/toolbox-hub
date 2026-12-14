@@ -2886,7 +2886,7 @@ const overrides: Record<string, ToolContent> = {
   },
   "pdf-toolkit": {
     intro:
-      "This page links to five PDF jobs. Each job has its own page, because they start from different files and finish as different downloads. Merge joins PDFs in the order of the list, and you can move a file up or down before you merge. Split keeps a page range, or writes every page as its own PDF inside a zip. Images to PDF stacks JPG or PNG files into one document. PDF to images renders every page as a PNG in a zip. PDF to text reads the text layer and leaves the words on the page as well as in a .txt file.\n\nOpen the link that matches the file you have. A report that is already a PDF does not need Images to PDF. A scan with no text layer will not yield words from PDF to text. There is no PDF-to-Word conversion here, and this page does not unlock a password or rewrite sentences inside a page. The files stay in this browser. No account is required. If you select more than three PDFs, or more than three images, the button uses the first three.",
+      "This page links to five PDF jobs. Each job has its own page, because they start from different files and finish as different downloads. Merge joins PDFs in the order of the list, and you can move a file up or down before you merge. Split keeps a page range, or writes every page as its own PDF inside a zip. Images to PDF stacks JPG or PNG files into one document. PDF to images renders every page as a PNG in a zip. PDF to text reads the text layer and leaves the words on the page as well as in a .txt file.\n\nOpen the link that matches the file you have. A report that is already a PDF does not need Images to PDF. A scan with no text layer will not yield words from PDF to text. There is no PDF-to-Word conversion here, and this page does not unlock a password or rewrite sentences inside a page. The files stay in this browser. No account is required. Merge PDF can join up to 50 PDFs in one run. If you select more than three images, the button uses the first three.",
     howTo: [
       { step: "Open the page for that job", detail: "Merge, Split, Images to PDF, PDF to Images, or PDF to Text. An old link ending in #split opens the Split PDF page." },
       { step: "Add the files in the order you want", detail: "Merge needs at least two PDFs. Images to PDF takes JPG or PNG. The other pages take one PDF." },
@@ -2897,7 +2897,7 @@ const overrides: Record<string, ToolContent> = {
       { q: "Does merge follow the order I selected?", a: "Yes. Pages are copied in the list order. Use Move up and Move down on the Merge PDF page before you merge. Organize PDF is the page for moving pages inside one file." },
       { q: "Why did PDF to text come back empty?", a: "It reads the text layer. A scan, or a page made only of pictures, has no characters to extract. That page does not recognize text from the image. Export a page as PNG and use Image to Text if you need OCR." },
       { q: "Can I add a WebP or a GIF to Images to PDF?", a: "No. The PDF embeds PNG and JPG. Other image types are not written into the file." },
-      { q: "What happens if I select ten files?", a: "The button uses the first three." },
+      { q: "What happens if I select ten files?", a: "Merge PDF joins up to 50 PDFs in one run. Images to PDF uses the first three images." },
       { q: "Is the PDF uploaded?", a: "No. Merging, splitting, and building a PDF from images use pdf-lib in this browser. Rendering pages and reading text use PDF.js, also in this browser." },
     ],
     useCases: [

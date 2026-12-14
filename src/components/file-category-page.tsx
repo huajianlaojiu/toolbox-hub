@@ -50,7 +50,7 @@ const COPY: Record<
         title: "Where the file goes",
         paragraphs: [
           "The PDF stays in this browser tab. Closing or refreshing the page drops it from the tool. A very large file can still run out of memory, especially on a phone, because the work uses this device rather than a server.",
-          "If you select more than three PDFs to merge, or more than three images for a PDF, the button uses the first three.",
+          "Merge PDF can join up to 50 PDFs in one run. If you select more than three images for a PDF, the button uses the first three.",
         ],
       },
     ],
