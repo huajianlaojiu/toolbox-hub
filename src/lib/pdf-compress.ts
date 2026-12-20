@@ -1,11 +1,13 @@
 import {
   PDFArray,
+  PDFBool,
   PDFDict,
   PDFDocument,
   PDFName,
   PDFNumber,
   PDFRawStream,
   PDFRef,
+  PDFStream,
   decodePDFRawStream,
 } from "pdf-lib";
 import { assertPages, loadPdf } from "./pdf-load";
@@ -24,6 +26,12 @@ export type CompressResult = {
   /** Set when the download is a PDF rebuilt from JPEG page pictures. */
   pagesRasterized: number;
   keptOriginal: boolean;
+};
+
+export type ImageColorInfo = {
+  components: 1 | 3;
+  /** True when the original ColorSpace already matches 3-channel RGB JPEG output. */
+  preserveColorSpace: boolean;
 };
 
 const LEVELS: Record<CompressLevel, { quality: number; maxEdge: number }> = {
@@ -49,7 +57,7 @@ function singleFilter(dict: PDFDict): "DCTDecode" | "FlateDecode" | null {
   if (filter === PDFName.of("DCTDecode")) return "DCTDecode";
   if (filter === PDFName.of("FlateDecode")) return "FlateDecode";
   if (filter instanceof PDFArray && filter.size() === 1) {
-    const only = filter.get(0);
+    const only = filter.lookup(0);
     if (only === PDFName.of("DCTDecode")) return "DCTDecode";
     if (only === PDFName.of("FlateDecode")) return "FlateDecode";
   }
@@ -69,6 +77,67 @@ function parms(dict: PDFDict): { predictor: number; columns: number | null; colo
     columns: numberOf(raw, "Columns"),
     colors: numberOf(raw, "Colors"),
   };
+}
+
+/**
+ * Inspect an image's ColorSpace so we can safely decode 1- and 3-channel
+ * DeviceRGB, DeviceGray, and ICCBased images without corrupting CMYK or
+ * stripping ICC color profiles.
+ */
+export function inspectColorSpace(dict: PDFDict): ImageColorInfo | null {
+  let space = dict.lookup(PDFName.of("ColorSpace"));
+  if (space instanceof PDFArray && space.size() === 1) {
+    space = space.lookup(0);
+  }
+  if (space === PDFName.of("DeviceRGB")) {
+    return { components: 3, preserveColorSpace: true };
+  }
+  if (space === PDFName.of("DeviceGray")) {
+    return { components: 1, preserveColorSpace: false };
+  }
+  if (space instanceof PDFArray && space.size() >= 2) {
+    const family = space.lookup(0);
+    if (family === PDFName.of("ICCBased")) {
+      const profile = space.lookup(1);
+      if (profile instanceof PDFStream) {
+        const n = numberOf(profile.dict, "N");
+        if (n === 3) return { components: 3, preserveColorSpace: true };
+        if (n === 1) return { components: 1, preserveColorSpace: false };
+      }
+    }
+  }
+  return null;
+}
+
+/**
+ * Collect indirect object refs used as /SMask or /Mask by image XObjects.
+ * Soft masks must stay single-channel grayscale (DeviceGray) and must not be
+ * recompressed independently as RGB JPEGs.
+ */
+export function collectMaskRefs(doc: PDFDocument): Set<string> {
+  const maskRefs = new Set<string>();
+  for (const [, object] of doc.context.enumerateIndirectObjects()) {
+    if (!(object instanceof PDFRawStream)) continue;
+    if (object.dict.lookup(PDFName.of("Subtype")) !== PDFName.of("Image")) continue;
+    const smask = object.dict.get(PDFName.of("SMask"));
+    if (smask instanceof PDFRef) maskRefs.add(smask.toString());
+    const mask = object.dict.get(PDFName.of("Mask"));
+    if (mask instanceof PDFRef) maskRefs.add(mask.toString());
+  }
+  return maskRefs;
+}
+
+function hasCustomDecode(dict: PDFDict, components: 1 | 3): boolean {
+  const decode = dict.lookup(PDFName.of("Decode"));
+  if (!decode) return false;
+  if (!(decode instanceof PDFArray) || decode.size() !== components * 2) return true;
+  for (let i = 0; i < components; i++) {
+    const lo = decode.lookup(i * 2);
+    const hi = decode.lookup(i * 2 + 1);
+    if (!(lo instanceof PDFNumber) || !(hi instanceof PDFNumber)) return true;
+    if (lo.asNumber() !== 0 || hi.asNumber() !== 1) return true;
+  }
+  return false;
 }
 
 /** PNG predictors 10–15, the form PDF uses for many Flate images. */
@@ -133,14 +202,25 @@ async function canvasJpeg(canvas: HTMLCanvasElement, quality: number): Promise<U
   return blob ? blobBytes(blob) : null;
 }
 
-async function jpegFromBitmap(source: Blob | ImageBitmap, width: number, height: number, quality: number, maxEdge: number): Promise<{ bytes: Uint8Array; width: number; height: number } | null> {
+async function jpegFromBitmap(
+  source: Blob | ImageBitmap,
+  width: number,
+  height: number,
+  quality: number,
+  maxEdge: number,
+): Promise<{ bytes: Uint8Array; width: number; height: number } | null> {
   const edge = Math.max(width, height);
   const scale = edge > maxEdge ? maxEdge / edge : 1;
   const w = Math.max(1, Math.round(width * scale));
   const h = Math.max(1, Math.round(height * scale));
   const bitmap =
     source instanceof Blob
-      ? await createImageBitmap(source, { resizeWidth: w, resizeHeight: h, resizeQuality: "medium" })
+      ? await createImageBitmap(source, {
+          resizeWidth: w,
+          resizeHeight: h,
+          resizeQuality: "high",
+          colorSpaceConversion: "none",
+        })
       : source;
   try {
     const canvas = document.createElement("canvas");
@@ -169,40 +249,49 @@ async function jpegFromSamples(
   const scale = edge > maxEdge ? maxEdge / edge : 1;
   const w = Math.max(1, Math.round(width * scale));
   const h = Math.max(1, Math.round(height * scale));
-  const canvas = document.createElement("canvas");
-  canvas.width = w;
-  canvas.height = h;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return null;
-  const image = ctx.createImageData(w, h);
-  for (let y = 0; y < h; y++) {
-    const sy = Math.min(height - 1, Math.round(y / scale));
-    for (let x = 0; x < w; x++) {
-      const sx = Math.min(width - 1, Math.round(x / scale));
-      const src = (sy * width + sx) * colors;
-      const dst = (y * w + x) * 4;
-      if (colors === 1) {
-        image.data[dst] = samples[src];
-        image.data[dst + 1] = samples[src];
-        image.data[dst + 2] = samples[src];
-      } else {
-        image.data[dst] = samples[src];
-        image.data[dst + 1] = samples[src + 1];
-        image.data[dst + 2] = samples[src + 2];
-      }
+  const srcCanvas = document.createElement("canvas");
+  srcCanvas.width = width;
+  srcCanvas.height = height;
+  const srcCtx = srcCanvas.getContext("2d");
+  if (!srcCtx) return null;
+  const image = srcCtx.createImageData(width, height);
+  const pixels = width * height;
+  if (colors === 1) {
+    for (let i = 0; i < pixels; i++) {
+      const value = samples[i];
+      const dst = i * 4;
+      image.data[dst] = value;
+      image.data[dst + 1] = value;
+      image.data[dst + 2] = value;
+      image.data[dst + 3] = 255;
+    }
+  } else {
+    for (let i = 0; i < pixels; i++) {
+      const src = i * 3;
+      const dst = i * 4;
+      image.data[dst] = samples[src];
+      image.data[dst + 1] = samples[src + 1];
+      image.data[dst + 2] = samples[src + 2];
       image.data[dst + 3] = 255;
     }
   }
-  ctx.putImageData(image, 0, 0);
-  const bytes = await canvasJpeg(canvas, quality);
-  return bytes ? { bytes, width: w, height: h } : null;
-}
+  srcCtx.putImageData(image, 0, 0);
 
-function colorCount(dict: PDFDict): number | null {
-  const space = dict.lookup(PDFName.of("ColorSpace"));
-  if (space === PDFName.of("DeviceRGB")) return 3;
-  if (space === PDFName.of("DeviceGray")) return 1;
-  return null;
+  let target = srcCanvas;
+  if (w !== width || h !== height) {
+    const dstCanvas = document.createElement("canvas");
+    dstCanvas.width = w;
+    dstCanvas.height = h;
+    const dstCtx = dstCanvas.getContext("2d");
+    if (!dstCtx) return null;
+    dstCtx.imageSmoothingEnabled = true;
+    dstCtx.imageSmoothingQuality = "high";
+    dstCtx.drawImage(srcCanvas, 0, 0, w, h);
+    target = dstCanvas;
+  }
+
+  const bytes = await canvasJpeg(target, quality);
+  return bytes ? { bytes, width: w, height: h } : null;
 }
 
 function originalResult(
@@ -262,8 +351,8 @@ async function rasterizePages(
 }
 
 /**
- * Recompress embedded images inside the PDF. Text, fonts, and images this
- * browser cannot decode (fax, JPEG 2000, CMYK) are left untouched.
+ * Recompress embedded images inside the PDF. Text, fonts, soft masks, and
+ * images this browser cannot decode (fax, JPEG 2000, CMYK) are left untouched.
  * When that path does not shrink the file, pages are rendered to JPEG and a
  * new PDF is built from those pictures, but only when the rebuild is smaller.
  * If neither method shrinks the file, the original bytes are returned.
@@ -279,10 +368,12 @@ export async function compressPdf(
   const doc = await loadPdf(original.slice());
   assertPages(doc.getPageCount());
   const settings = LEVELS[level];
+  const maskRefs = collectMaskRefs(doc);
   const jobs: ImageJob[] = [];
   for (const [ref, object] of doc.context.enumerateIndirectObjects()) {
     if (!(object instanceof PDFRawStream)) continue;
     if (object.dict.lookup(PDFName.of("Subtype")) !== PDFName.of("Image")) continue;
+    if (maskRefs.has(ref.toString())) continue;
     jobs.push({ ref, stream: object });
   }
 
@@ -298,8 +389,19 @@ export async function compressPdf(
     const height = numberOf(dict, "Height");
     const bits = numberOf(dict, "BitsPerComponent") ?? 8;
     const filter = singleFilter(dict);
-    const colors = colorCount(dict);
-    if (!width || !height || bits !== 8 || !filter || (filter === "FlateDecode" && !colors)) {
+    const colorInfo = inspectColorSpace(dict);
+    const isStencilMask = dict.lookup(PDFName.of("ImageMask")) === PDFBool.True;
+    const hasExplicitMask = dict.has(PDFName.of("Mask"));
+    if (
+      !width ||
+      !height ||
+      bits !== 8 ||
+      !filter ||
+      !colorInfo ||
+      isStencilMask ||
+      hasExplicitMask ||
+      hasCustomDecode(dict, colorInfo.components)
+    ) {
       imagesSkipped += 1;
       continue;
     }
@@ -307,21 +409,22 @@ export async function compressPdf(
       imagesSkipped += 1;
       continue;
     }
-    // A soft mask has to stay the same size as the image, so only the quality changes.
-    const maxEdge = dict.has(PDFName.of("SMask")) ? Math.max(width, height) : settings.maxEdge;
+    const hasSmask = dict.has(PDFName.of("SMask"));
+    // Keep soft-masked images at their original dimensions so the mask stays aligned.
+    const maxEdge = hasSmask ? Math.max(width, height) : settings.maxEdge;
     let encoded: { bytes: Uint8Array; width: number; height: number } | null = null;
     try {
       if (filter === "DCTDecode") {
         const jpegBytes = new Uint8Array(stream.contents.byteLength);
         jpegBytes.set(stream.contents);
         encoded = await jpegFromBitmap(new Blob([jpegBytes]), width, height, settings.quality, maxEdge);
-      } else if (colors) {
-        const samples = samplesFromFlate(stream, width, height, colors);
+      } else {
+        const samples = samplesFromFlate(stream, width, height, colorInfo.components);
         if (!samples) {
           imagesSkipped += 1;
           continue;
         }
-        encoded = await jpegFromSamples(samples, width, height, colors, settings.quality, maxEdge);
+        encoded = await jpegFromSamples(samples, width, height, colorInfo.components, settings.quality, maxEdge);
       }
     } catch {
       encoded = null;
@@ -331,14 +434,20 @@ export async function compressPdf(
       else imagesSkipped += 1;
       continue;
     }
+    // Never drop a soft mask if the browser returned unexpected dimensions.
+    if (hasSmask && (encoded.width !== width || encoded.height !== height)) {
+      imagesSkipped += 1;
+      continue;
+    }
     dict.set(PDFName.of("Width"), PDFNumber.of(encoded.width));
     dict.set(PDFName.of("Height"), PDFNumber.of(encoded.height));
-    dict.set(PDFName.of("ColorSpace"), PDFName.of("DeviceRGB"));
+    if (!colorInfo.preserveColorSpace) {
+      dict.set(PDFName.of("ColorSpace"), PDFName.of("DeviceRGB"));
+    }
     dict.set(PDFName.of("BitsPerComponent"), PDFNumber.of(8));
     dict.set(PDFName.of("Filter"), PDFName.of("DCTDecode"));
     dict.delete(PDFName.of("DecodeParms"));
     dict.delete(PDFName.of("Decode"));
-    if (encoded.width !== width || encoded.height !== height) dict.delete(PDFName.of("SMask"));
     doc.context.assign(ref, PDFRawStream.of(dict, encoded.bytes));
     imagesRecompressed += 1;
   }

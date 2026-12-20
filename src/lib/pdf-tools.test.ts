@@ -3,10 +3,10 @@ import { createRequire } from "node:module";
 import { test } from "node:test";
 import { pathToFileURL } from "node:url";
 import zlib from "node:zlib";
-import { PDFDocument, PDFRawStream, StandardFonts, decodePDFRawStream } from "pdf-lib";
+import { PDFArray, PDFDict, PDFDocument, PDFName, PDFNumber, PDFRawStream, StandardFonts, decodePDFRawStream } from "pdf-lib";
 import { md5, rc4 } from "./pdf-crypto.ts";
 import { numberPdf, organizePdf, parsePageSelection, rotatePdf, watermarkPdf } from "./pdf-edit.ts";
-import { unfilterPng } from "./pdf-compress.ts";
+import { collectMaskRefs, inspectColorSpace, unfilterPng } from "./pdf-compress.ts";
 import { protectPdf } from "./pdf-protect.ts";
 
 const require = createRequire(import.meta.url);
@@ -199,4 +199,81 @@ test("protect requires the password and keeps the text", async () => {
   const content = await page.getTextContent();
   const text = content.items.map((item) => ("str" in item ? item.str : "")).join(" ");
   assert.match(text, /Secret marker 1842/);
+});
+
+test("inspectColorSpace handles DeviceRGB, DeviceGray, and ICCBased profiles", async () => {
+  const doc = await PDFDocument.create();
+  const makeDict = (cs: unknown) => {
+    const dict = doc.context.obj({ Subtype: "Image" });
+    dict.set(PDFName.of("ColorSpace"), cs as never);
+    return dict;
+  };
+
+  assert.deepEqual(inspectColorSpace(makeDict(PDFName.of("DeviceRGB"))), {
+    components: 3,
+    preserveColorSpace: true,
+  });
+  assert.deepEqual(inspectColorSpace(makeDict(PDFName.of("DeviceGray"))), {
+    components: 1,
+    preserveColorSpace: false,
+  });
+  assert.equal(inspectColorSpace(makeDict(PDFName.of("DeviceCMYK"))), null);
+
+  const iccRgbRef = doc.context.register(
+    PDFRawStream.of(doc.context.obj({ N: 3 }), new Uint8Array([1, 2, 3])),
+  );
+  const iccRgbArray = PDFArray.withContext(doc.context);
+  iccRgbArray.push(PDFName.of("ICCBased"));
+  iccRgbArray.push(iccRgbRef);
+  assert.deepEqual(inspectColorSpace(makeDict(iccRgbArray)), {
+    components: 3,
+    preserveColorSpace: true,
+  });
+
+  const iccGrayRef = doc.context.register(
+    PDFRawStream.of(doc.context.obj({ N: 1 }), new Uint8Array([1])),
+  );
+  const iccGrayArray = PDFArray.withContext(doc.context);
+  iccGrayArray.push(PDFName.of("ICCBased"));
+  iccGrayArray.push(iccGrayRef);
+  assert.deepEqual(inspectColorSpace(makeDict(iccGrayArray)), {
+    components: 1,
+    preserveColorSpace: false,
+  });
+
+  const iccCmykRef = doc.context.register(
+    PDFRawStream.of(doc.context.obj({ N: 4 }), new Uint8Array([1, 2, 3, 4])),
+  );
+  const iccCmykArray = PDFArray.withContext(doc.context);
+  iccCmykArray.push(PDFName.of("ICCBased"));
+  iccCmykArray.push(iccCmykRef);
+  assert.equal(inspectColorSpace(makeDict(iccCmykArray)), null);
+});
+
+test("collectMaskRefs identifies SMask and Mask image refs so masks are never recompressed", async () => {
+  const doc = await PDFDocument.create();
+  const smaskRef = doc.context.register(
+    PDFRawStream.of(
+      doc.context.obj({ Subtype: "Image", Width: 2, Height: 2, ColorSpace: "DeviceGray", BitsPerComponent: 8 }),
+      new Uint8Array([255, 255, 255, 255]),
+    ),
+  );
+  const maskRef = doc.context.register(
+    PDFRawStream.of(
+      doc.context.obj({ Subtype: "Image", Width: 2, Height: 2, ImageMask: true, BitsPerComponent: 1 }),
+      new Uint8Array([255]),
+    ),
+  );
+  const img1Dict = doc.context.obj({ Subtype: "Image", Width: 2, Height: 2, ColorSpace: "DeviceRGB", BitsPerComponent: 8 });
+  img1Dict.set(PDFName.of("SMask"), smaskRef);
+  const img1Ref = doc.context.register(PDFRawStream.of(img1Dict, new Uint8Array(12)));
+
+  const img2Dict = doc.context.obj({ Subtype: "Image", Width: 2, Height: 2, ColorSpace: "DeviceRGB", BitsPerComponent: 8 });
+  img2Dict.set(PDFName.of("Mask"), maskRef);
+  doc.context.register(PDFRawStream.of(img2Dict, new Uint8Array(12)));
+
+  const refs = collectMaskRefs(doc);
+  assert.equal(refs.has(smaskRef.toString()), true);
+  assert.equal(refs.has(maskRef.toString()), true);
+  assert.equal(refs.has(img1Ref.toString()), false);
 });
