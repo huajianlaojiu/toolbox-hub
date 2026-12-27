@@ -92,6 +92,20 @@ const STATIC_PAGES = [
 
 const LASTMOD = new Date().toISOString().slice(0, 10);
 
+// Keep the lastmod already published for each URL instead of stamping today's date on
+// every build. Only URLs that are not in the existing sitemap (new pages) get today's date.
+const PREVIOUS_LASTMOD = new Map();
+{
+  const existing = join(ROOT, "public/sitemap.xml");
+  if (existsSync(existing)) {
+    const prev = readFileSync(existing, "utf8");
+    for (const m of prev.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)) {
+      PREVIOUS_LASTMOD.set(m[1], m[2]);
+    }
+  }
+}
+const lastmodFor = (loc) => PREVIOUS_LASTMOD.get(loc) ?? LASTMOD;
+
 function indexableLangs(loc, langs = LANGS_PUB) {
   return langs.filter((l) => localePathIndexable(l.code, loc));
 }
@@ -109,7 +123,7 @@ for (const p of STATIC_PAGES) {
   const langs = indexableLangs(p.loc);
   for (const l of langs) {
     urls.push(
-      `  <url><loc>${SITE}${prefix(l.code)}${p.loc}</loc><lastmod>${LASTMOD}</lastmod><changefreq>${p.changefreq}</changefreq><priority>${p.priority}</priority>\n${alternateLinks(p.loc, langs)}\n  </url>`
+      `  <url><loc>${SITE}${prefix(l.code)}${p.loc}</loc><lastmod>${lastmodFor(`${SITE}${prefix(l.code)}${p.loc}`)}</lastmod><changefreq>${p.changefreq}</changefreq><priority>${p.priority}</priority>\n${alternateLinks(p.loc, langs)}\n  </url>`
     );
   }
 }
@@ -118,7 +132,7 @@ for (const s of postSlugs) {
   const langs = blogLangsFor(s);
   for (const l of langs) {
     urls.push(
-      `  <url><loc>${SITE}${prefix(l.code)}${loc}</loc><lastmod>${LASTMOD}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>\n${alternateLinks(loc, langs)}\n  </url>`
+      `  <url><loc>${SITE}${prefix(l.code)}${loc}</loc><lastmod>${lastmodFor(`${SITE}${prefix(l.code)}${loc}`)}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>\n${alternateLinks(loc, langs)}\n  </url>`
     );
   }
 }
@@ -129,7 +143,7 @@ for (const s of slugs) {
   indexableToolUrls += langs.length;
   for (const l of langs) {
     urls.push(
-      `  <url><loc>${SITE}${prefix(l.code)}${loc}</loc><lastmod>${LASTMOD}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>\n${alternateLinks(loc, langs)}\n  </url>`
+      `  <url><loc>${SITE}${prefix(l.code)}${loc}</loc><lastmod>${lastmodFor(`${SITE}${prefix(l.code)}${loc}`)}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>\n${alternateLinks(loc, langs)}\n  </url>`
     );
   }
 }

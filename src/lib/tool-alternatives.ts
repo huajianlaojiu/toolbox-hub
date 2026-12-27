@@ -6,6 +6,55 @@ import type { ToolAlternative } from "@/lib/tool-content";
  * 只挂在 getToolContent 的英文结果上；整篇译文替换时不带这组句子，避免中英混排。
  */
 export const toolAlternatives: Record<string, ToolAlternative[]> = {
+  "pdf-to-word": [
+    {
+      when: "You only need the words in a text file, not a Word layout.",
+      href: "/tools/pdf-to-text/",
+      label: "PDF to Text",
+    },
+    {
+      when: "You need slides instead of a Word document.",
+      href: "/tools/pdf-to-powerpoint/",
+      label: "PDF to PowerPoint",
+    },
+  ],
+  "pdf-to-powerpoint": [
+    {
+      when: "You need a Word document instead of slides.",
+      href: "/tools/pdf-to-word/",
+      label: "PDF to Word",
+    },
+    {
+      when: "You only need page pictures, not editable slides.",
+      href: "/tools/pdf-to-images/",
+      label: "PDF to Images",
+    },
+  ],
+  "word-to-pdf": [
+    {
+      when: "You already have a PDF and need Word again.",
+      href: "/tools/pdf-to-word/",
+      label: "PDF to Word",
+    },
+    {
+      when: "You only need the text of a PDF, not a Word file.",
+      href: "/tools/pdf-to-text/",
+      label: "PDF to Text",
+    },
+  ],
+  "powerpoint-to-pdf": [
+    {
+      when: "You already have a PDF and need slides again.",
+      href: "/tools/pdf-to-powerpoint/",
+      label: "PDF to PowerPoint",
+    },
+    {
+      when: "You only need page pictures of the PDF, not slides.",
+      href: "/tools/pdf-to-images/",
+      label: "PDF to Images",
+    },
+  ],
+
   "pdf-toolkit": [
     {
       when: "The PDF is one file and it is large because of the pictures inside it.",

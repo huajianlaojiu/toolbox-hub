@@ -24,6 +24,8 @@ function hreflangAlternates(slug: string) {
   return languageAlternates(`/tools/${slug}/`);
 }
 
+const SERVER_CONVERSION_SLUGS = new Set(["pdf-to-word", "pdf-to-powerpoint", "word-to-pdf", "powerpoint-to-pdf"]);
+
 export function generateToolStaticParams() {
   return tools.map((tool) => ({ slug: tool.slug }));
 }
@@ -131,6 +133,8 @@ export default async function ToolPageBody({ lang, slug }: { lang: string; slug:
         processingNote={
           slug === "video-download"
             ? "The link is sent to a parser to get the download. The video file is not processed in this browser."
+            : SERVER_CONVERSION_SLUGS.has(slug)
+            ? ""
             : isEmbeddedThirdParty(slug)
             ? "This page embeds a third-party application. It may contact its own services. See the privacy policy."
             : undefined

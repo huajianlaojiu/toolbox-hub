@@ -656,7 +656,7 @@ const OVERRIDES: Record<string, Record<string, ToolSeoOverride>> = {
     en: {
       title: "Merge, Split, and Convert a PDF in the Browser | Toolbox Hub",
       description:
-        "Merge PDFs, extract page ranges, turn PNG or JPG files into a PDF, or export pages as PNG and text. No Word conversion. Files stay in the browser.",
+        "Merge PDFs, extract page ranges, turn PNG or JPG files into a PDF, or export pages as PNG and text. Files stay in the browser. Word and PowerPoint conversion are separate tools.",
     },
   },
   "compress-pdf": {
@@ -692,6 +692,34 @@ const OVERRIDES: Record<string, Record<string, ToolSeoOverride>> = {
       title: "Add Page Numbers to PDF Online | Toolbox Hub",
       description:
         "Number PDF pages with a position, font size, typeface, and starting number. Choose a plain number, Page 1, or 1 of 4. Runs in the browser.",
+    },
+  },
+  "pdf-to-word": {
+    en: {
+      title: "PDF to Word Online — Convert PDF to DOCX | Toolbox Hub",
+      description:
+        "Upload a PDF and download an editable Word .docx. Conversion runs on the server; the upload is deleted afterward.",
+    },
+  },
+  "pdf-to-powerpoint": {
+    en: {
+      title: "PDF to PowerPoint Online — Convert PDF to PPTX | Toolbox Hub",
+      description:
+        "Upload a PDF and download a PowerPoint .pptx. Conversion runs on the server; the upload is deleted afterward.",
+    },
+  },
+  "word-to-pdf": {
+    en: {
+      title: "Word to PDF Online — Convert DOC or DOCX | Toolbox Hub",
+      description:
+        "Upload a Word .doc or .docx and download a PDF. Conversion runs on the server; the upload is deleted afterward.",
+    },
+  },
+  "powerpoint-to-pdf": {
+    en: {
+      title: "PowerPoint to PDF Online — Convert PPT or PPTX | Toolbox Hub",
+      description:
+        "Upload a PowerPoint .ppt or .pptx and download a PDF. Conversion runs on the server; the upload is deleted afterward.",
     },
   },
   "protect-pdf": {

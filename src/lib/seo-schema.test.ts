@@ -386,7 +386,23 @@ test("English pages stay indexable and the sitemap lists them", () => {
   for (const slug of DIRECTORY_POST_SLUGS) {
     assert.equal(locs.includes(`https://toolbox-hub.io/blog/${slug}/`), false, slug);
   }
-  assert.equal(locs.length, 58);
+  assert.equal(locs.length, 62);
+  // Existing URLs keep their published lastmod; only the 4 new conversion tools are dated 2026-12-24.
+  const lastmods = [...xml.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)];
+  const newTools = new Set([
+    "https://toolbox-hub.io/tools/pdf-to-word/",
+    "https://toolbox-hub.io/tools/pdf-to-powerpoint/",
+    "https://toolbox-hub.io/tools/word-to-pdf/",
+    "https://toolbox-hub.io/tools/powerpoint-to-pdf/",
+  ]);
+  assert.equal(lastmods.length, 62);
+  for (const [, loc, lastmod] of lastmods) {
+    assert.equal(lastmod, newTools.has(loc) ? "2026-12-24" : "2026-12-13", loc);
+  }
+  assert.ok(locs.includes("https://toolbox-hub.io/tools/pdf-to-word/"));
+  assert.ok(locs.includes("https://toolbox-hub.io/tools/pdf-to-powerpoint/"));
+  assert.ok(locs.includes("https://toolbox-hub.io/tools/word-to-pdf/"));
+  assert.ok(locs.includes("https://toolbox-hub.io/tools/powerpoint-to-pdf/"));
   assert.equal(xml.includes("/zh/"), false);
   assert.equal(xml.includes('hreflang="zh"'), false);
   assert.equal(xml.includes("/tools/merge-pdf/"), true);

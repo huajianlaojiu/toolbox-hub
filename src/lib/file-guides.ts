@@ -63,7 +63,7 @@ export const fileGuidePosts: Post[] = [
       { h: "What this site will not do to a PDF" },
       {
         l: [
-          "There is no PDF-to-Word conversion.",
+          "PDF to Word and PDF to PowerPoint upload the file to the conversion server and delete it afterward.",
           "There is no tool that removes a password. [[protect-pdf|Protect PDF]] can add standard 128-bit RC4 protection. It stores only the first 32 characters, it will not replace a password that is already set, and it cannot recover a password you forget.",
           "There is no editor for rewriting the sentences already on a page.",
           "[[watermark-pdf|Watermark PDF]] and [[pdf-page-numbers|Page Numbers]] add a stamp or a number. They do not make the file smaller.",

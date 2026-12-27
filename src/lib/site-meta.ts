@@ -15,7 +15,7 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
  */
 export const HOME_TITLE = "Free PDF, Image, and Video Tools | Toolbox Hub";
 export const HOME_DESCRIPTION =
-  "Toolbox Hub is a free English-language workshop. PDF, image, and video tools run in your browser. Most files are processed in your browser and are not uploaded, and no account is required.";
+  "Toolbox Hub is a free English-language workshop for PDFs, images, and videos. Most files are processed in your browser and are not uploaded, and no account is required.";
 export const HOME_H1 = "Merge a PDF, convert an image, or trim a video";
 export const HOME_INTRO = HOME_DESCRIPTION;
 

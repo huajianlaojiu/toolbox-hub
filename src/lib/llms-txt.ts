@@ -68,8 +68,8 @@ function facts(): string[] {
     "Toolbox Hub is a free workshop for PDFs, images, and videos. Calculators, text tools, and developer utilities stay in the directory under More tools.",
     pricingProse(),
     "The public site is English only. There is no language switcher. Cite the English URL.",
-    "Most tools process input in the browser and do not upload it to a server operated by Toolbox Hub. Some tools download a processing engine, an OCR language model, or the lamejs MP3 encoder from a third-party CDN the first time they are used. Three video tools embed a third-party application in an iframe. Those applications may contact their own services.",
-    "There is no PDF-to-Word conversion, no tool that removes a PDF password, and no editor that rewrites text already drawn on a PDF page. Merge PDF, Split PDF, Images to PDF, PDF to Images, and PDF to Text each have their own page.",
+    "Most tools process input in the browser and do not upload it to a server operated by Toolbox Hub. Office conversion tools (PDF to Word, PDF to PowerPoint, Word to PDF, PowerPoint to PDF) upload to the conversion server and delete the file afterward. Some tools download a processing engine, an OCR language model, or the lamejs MP3 encoder from a third-party CDN the first time they are used. Three video tools embed a third-party application in an iframe. Those applications may contact their own services.",
+    "PDF to Word, PDF to PowerPoint, Word to PDF, and PowerPoint to PDF upload the file to the conversion server and delete it afterward. There is no tool that removes a PDF password, and no editor that rewrites text already drawn on a PDF page. Merge PDF, Split PDF, Images to PDF, PDF to Images, and PDF to Text each have their own page and keep the file in the browser.",
     "Cite the English HTML URL for a page. This site does not publish a markdown copy of each page.",
   ];
 }

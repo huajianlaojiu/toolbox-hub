@@ -53,7 +53,7 @@ export default function AboutPage() {
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="Where the work happens" /></h2>
         <p>
-          <I18nText id="File tools run in your browser. You choose a PDF, a picture, or a video on this device, and the page builds the download there. The file is not uploaded to a server we operate. No account is required. Closing the tab drops the file from the tool." />
+          <I18nText id="Most file tools run in your browser. You choose a PDF, a picture, or a video on this device, and the page builds the download there. The file is not uploaded to a server we operate. PDF to Word, PDF to PowerPoint, Word to PDF, and PowerPoint to PDF are the exception: they upload the file to the Toolbox Hub conversion server and delete it afterward. No account is required. Closing the tab drops the file from the tool." />
         </p>
         <p>
           <I18nText id="Some jobs still need a network request, and it is not a copy of your file. The first video tool in a browser downloads an ffmpeg engine from a third-party CDN. Image to Text downloads an OCR language model the first time you use that language. The first MP3 conversion downloads the lamejs script from the unpkg CDN. A few embedded editors load their own code. The privacy policy names those requests." />
@@ -61,7 +61,7 @@ export default function AboutPage() {
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="What the file tools will not do" /></h2>
         <p>
-          <I18nText id="The pages describe the job they actually run. There is no PDF-to-Word conversion, no tool that removes a PDF password, and no editor for rewriting the text already on a PDF page. PNG compression often saves little or nothing. GIF animation is not kept. Making a picture or a video larger does not add real detail. Protect PDF is standard 128-bit RC4 protection and stores only the first 32 characters of the password. Add Subtitles draws with Noto Sans Regular, which does not cover Chinese, Japanese, Korean, Arabic, Hebrew, Thai, or emoji. A long video can run out of memory on a phone." />
+          <I18nText id="The pages describe the job they actually run. PDF to Word and related Office conversions upload to the conversion server and delete the file afterward. There is no tool that removes a PDF password, and no editor for rewriting the text already on a PDF page. PNG compression often saves little or nothing. GIF animation is not kept. Making a picture or a video larger does not add real detail. Protect PDF is standard 128-bit RC4 protection and stores only the first 32 characters of the password. Add Subtitles draws with Noto Sans Regular, which does not cover Chinese, Japanese, Korean, Arabic, Hebrew, Thai, or emoji. A long video can run out of memory on a phone." />
         </p>
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="What a job costs" /></h2>
