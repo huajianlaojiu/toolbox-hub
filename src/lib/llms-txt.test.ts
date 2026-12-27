@@ -27,7 +27,7 @@ test("llms.txt leads with the file front door and lists real English tools", () 
   assert.doesNotMatch(llms, /static redirects/);
   assert.doesNotMatch(llms, /ad slots are empty/i);
   assert.doesNotMatch(llms, /Purchase is not available yet/);
-  assert.match(llms, /no PDF-to-Word conversion/);
+  assert.match(llms, /PDF to Word/);
   assert.match(llms, /each have their own page/);
   assert.match(llms, /does not publish a markdown copy/);
   assert.match(llms, /lamejs MP3 encoder/);
@@ -58,7 +58,7 @@ test("llms.txt leads with the file front door and lists real English tools", () 
   assert.match(llms, /hello@toolbox-hub\.io/);
   assert.doesNotMatch(llms, /twitter\.com|facebook\.com|linkedin\.com|instagram\.com|github\.com/i);
   assert.doesNotMatch(llms, /aggregateRating|reviewCount|5-star/);
-  assert.doesNotMatch(llms, /\/tools\/pdf-to-word/);
+  assert.match(llms, /\/tools\/pdf-to-word/);
   assert.match(llms, /\/tools\/merge-pdf\//);
 
   const front = llms.indexOf("## Front door");

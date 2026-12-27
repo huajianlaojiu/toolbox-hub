@@ -31,11 +31,11 @@ const COPY: Record<
 > = {
   pdf: {
     title: "PDF tools",
-    countLine: "{count} tools. Merge, compress, or protect a file in your browser.",
+    countLine: "{count} tools. Merge, compress, convert, or protect a PDF.",
     lead: [
       "Toolbox Hub's PDF tools are this English page. A job that is not listed below is not offered. Merge PDF has its own page.",
-      "These pages do a specific PDF job in your browser. You choose a file on this device, the page builds the download, and the PDF is not uploaded to Toolbox Hub. No account is required.",
-      "The tiles are the whole PDF inventory. Merge, split, images to PDF, PDF to images, PDF to text, compress, rotate, organize, watermark, page numbers, and password protection each have their own page. There is no PDF-to-Word conversion, no tool that removes a password, and no editor for rewriting the words already on a page.",
+      "Each page does one specific PDF job. Most run in your browser, and the PDF is not uploaded. PDF to Word, PDF to PowerPoint, Word to PDF, and PowerPoint to PDF upload the file to the Toolbox Hub conversion server and delete it afterward. No account is required.",
+      "The tiles are the whole PDF inventory. Merge, split, images to PDF, PDF to images, PDF to text, compress, PDF to Word, PDF to PowerPoint, Word to PDF, PowerPoint to PDF, rotate, organize, watermark, page numbers, and password protection each have their own page. There is no tool that removes a password, and no editor for rewriting the words already on a page.",
     ],
     sections: [
       {
@@ -49,7 +49,7 @@ const COPY: Record<
       {
         title: "Where the file goes",
         paragraphs: [
-          "The PDF stays in this browser tab. Closing or refreshing the page drops it from the tool. A very large file can still run out of memory, especially on a phone, because the work uses this device rather than a server.",
+          "For most PDF tools, the file stays in this browser tab, and closing or refreshing the page drops it from the tool. A very large file can still run out of memory, especially on a phone, because the work uses this device rather than a server. The 4 conversion tools send the file to the conversion server and delete it afterward.",
           "Merge PDF can join up to 50 PDFs in one run. If you select more than three images for a PDF, the button uses the first three.",
         ],
       },

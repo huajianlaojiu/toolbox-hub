@@ -10,7 +10,18 @@ export const FILE_TOOL_EXAMPLES: Record<string, string> = {
   "pdf-toolkit":
     "Merge is the tab for two chapter PDFs. Add chapter 2, then chapter 1, and the pages come out in that selection order. There is no drag handle on this tab; Organize PDF is the page that reorders pages inside one file. Merge PDF can join up to 50 PDFs in one run.\n\nSplit with the range 1-3, 5 keeps those pages as one PDF. The box that writes every page as its own file produces a zip instead. Images to PDF accepts JPG and PNG only, in the order you add them, and a width of 0 keeps each picture's width. PDF to images renders every page as a PNG in a zip, at the scale you pick from 1x to 3x. PDF to text reads the text layer into the box and into a .txt file. A scan with no text layer comes back empty; this tab does not run OCR.",
 
-  "rotate-pdf":
+    "pdf-to-word":
+    "Choose a digital PDF that already has a text layer, such as a school notice exported from Word. This page uploads the file to the conversion server, rebuilds the Word .docx with each text run placed at its original position and keeps titles, lines, tables, and images as a page background, and deletes the upload afterward. When the download finishes, open the .docx and check the first page: headings, body lines, and any stamp should still sit near their original places.\n\nA scan that is only page pictures becomes a Word file whose pages are images. There is no OCR on this page. If you only need the words in a plain text file, use PDF to Text instead. Browser-only PDF tools on this site do not upload; this one does, on purpose, and says so above the file picker.",
+
+  "pdf-to-powerpoint":
+    "Choose a short landscape PDF handout. The page uploads it to the conversion server and LibreOffice Impress imports each PDF page as a slide in a .pptx. Text PDFs usually land in editable text boxes. When the download finishes, open the deck and step through the slides to confirm page order and that titles are still readable.\n\nTall portrait PDFs still convert, but the slide layout can feel cramped. Image-only pages stay as pictures on the slide. This is not a browser-only tool: the file leaves your computer for the conversion, then the server deletes it.",
+
+  "word-to-pdf":
+    "Choose a .doc or .docx report. The page uploads the file to the conversion server, LibreOffice Writer exports a PDF, and the upload is deleted afterward. Open the PDF and skim page breaks, tables, and any uncommon fonts. Missing fonts on the server are substituted, so a decorative typeface may not match what you saw in Word.\n\nMacros are not executed. If you need the other direction, use PDF to Word. Other PDF tools on this site keep files in the browser; this conversion cannot.",
+
+  "powerpoint-to-pdf":
+    "Choose a .ppt or .pptx deck. The page uploads it to the conversion server, LibreOffice Impress exports one PDF page per slide, and the upload is deleted afterward. Animations and transitions do not survive in a PDF. Open the result and check that logos and slide titles still fit on the page.\n\nComplex SmartArt can flatten. If you need editable slides again later, keep the original PowerPoint file. This page is a server conversion, not an in-browser rewrite.",
+"rotate-pdf":
     "A phone scan that opens sideways is one 90 degree turn, with All pages left on. The tool adds that angle to any rotation already stored on the page, then downloads a new PDF. A 90 degree turn makes a portrait page landscape, because the page box itself changes. Text and images stay selectable when they were before; the page is not flattened into a picture.\n\nTurn All pages off and type 1-3, 5 when only those pages are sideways. Every page you did not name stays as it was. If the page is upright and only a photo on it is sideways, this tool turns the text as well. Export that page as a PNG from the PDF toolkit and rotate the picture there instead.",
 
   "organize-pdf":

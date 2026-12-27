@@ -2886,7 +2886,7 @@ const overrides: Record<string, ToolContent> = {
   },
   "pdf-toolkit": {
     intro:
-      "This page links to five PDF jobs. Each job has its own page, because they start from different files and finish as different downloads. Merge joins PDFs in the order of the list, and you can move a file up or down before you merge. Split keeps a page range, or writes every page as its own PDF inside a zip. Images to PDF stacks JPG or PNG files into one document. PDF to images renders every page as a PNG in a zip. PDF to text reads the text layer and leaves the words on the page as well as in a .txt file.\n\nOpen the link that matches the file you have. A report that is already a PDF does not need Images to PDF. A scan with no text layer will not yield words from PDF to text. There is no PDF-to-Word conversion here, and this page does not unlock a password or rewrite sentences inside a page. The files stay in this browser. No account is required. Merge PDF can join up to 50 PDFs in one run. If you select more than three images, the button uses the first three.",
+      "This page links to five PDF jobs. Each job has its own page, because they start from different files and finish as different downloads. Merge joins PDFs in the order of the list, and you can move a file up or down before you merge. Split keeps a page range, or writes every page as its own PDF inside a zip. Images to PDF stacks JPG or PNG files into one document. PDF to images renders every page as a PNG in a zip. PDF to text reads the text layer and leaves the words on the page as well as in a .txt file.\n\nOpen the link that matches the file you have. A report that is already a PDF does not need Images to PDF. A scan with no text layer will not yield words from PDF to text. PDF to Word and PDF to PowerPoint are separate pages that upload to the conversion server. This toolkit page does not unlock a password or rewrite sentences inside a page. The files stay in this browser. No account is required. Merge PDF can join up to 50 PDFs in one run. If you select more than three images, the button uses the first three.",
     howTo: [
       { step: "Open the page for that job", detail: "Merge, Split, Images to PDF, PDF to Images, or PDF to Text. An old link ending in #split opens the Split PDF page." },
       { step: "Add the files in the order you want", detail: "Merge needs at least two PDFs. Images to PDF takes JPG or PNG. The other pages take one PDF." },
@@ -3071,6 +3071,89 @@ const overrides: Record<string, ToolContent> = {
     tips: [
       "Write the password down before you close the tab. The site never sees it and cannot email it back.",
       "Prefer a long password made of words you can type on another computer.",
+    ],
+  },
+  "pdf-to-word": {
+    intro:
+      "PDF to Word turns a PDF into an editable .docx. The file is uploaded to the Toolbox Hub conversion server, converted with a layout-preserving method that places the text at its original positions and keeps titles, lines, tables, and images, and deleted afterward. Scanned pages are kept as page images. Complex layouts may need a manual check in Word.\n\nUnlike Merge PDF or Compress PDF on this site, this tool does not keep the file in the browser.",
+    howTo: [
+      { step: "Choose a PDF", detail: "One PDF per run." },
+      { step: "Convert", detail: "Click Convert to Word and wait for the server to finish." },
+      { step: "Download", detail: "Open the .docx in Word or LibreOffice and check the layout." },
+    ],
+    faq: [
+      { q: "Is the file uploaded?", a: "Yes. This conversion runs on the server. The upload is deleted after the file is converted and returned." },
+      { q: "Will every PDF look perfect in Word?", a: "Text PDFs keep a close layout with positioned text. Scans become page images. Very complex designs may still need cleanup." },
+      { q: "Do you keep my file?", a: "No. Temporary files on the server are removed after the response." },
+    ],
+    useCases: [
+      "Editing a notice that only exists as a PDF.",
+      "Pulling a contract draft into Word for tracked changes.",
+      "Recovering text from a digital PDF when you need a .docx.",
+    ],
+    tips: [
+      "Prefer a text PDF over a photograph of a page when you need editable text.",
+      "After download, skim page breaks and fonts before you send the file on.",
+    ],
+  },
+  "pdf-to-powerpoint": {
+    intro:
+      "PDF to PowerPoint turns a PDF into a .pptx. The file is uploaded to the conversion server, imported with LibreOffice Impress, and deleted afterward. Each PDF page becomes a slide with editable text boxes when the PDF has text.\n\nThis is a server conversion. Browser-only PDF tools on this site do not upload your file.",
+    howTo: [
+      { step: "Choose a PDF", detail: "One PDF per run." },
+      { step: "Convert", detail: "Click Convert to PowerPoint and wait for the server." },
+      { step: "Download", detail: "Check each slide in PowerPoint or LibreOffice." },
+    ],
+    faq: [
+      { q: "Is the file uploaded?", a: "Yes. The server converts the file and deletes the upload afterward." },
+      { q: "Can I edit the text on each slide?", a: "When the PDF has real text, LibreOffice places it in text boxes you can edit. Image-only pages stay as pictures." },
+    ],
+    useCases: [
+      "Turning a PDF handout into slides you can reorder.",
+      "Reusing a one-pager as the start of a deck.",
+    ],
+    tips: [
+      "Wide landscape PDFs usually map more cleanly to slides than tall portrait pages.",
+    ],
+  },
+  "word-to-pdf": {
+    intro:
+      "Word to PDF converts a .doc or .docx to PDF on the conversion server. The upload is deleted afterward. Layout uses LibreOffice Writer, so fonts that are missing on the server are substituted.",
+    howTo: [
+      { step: "Choose a Word file", detail: "Accepts .doc or .docx." },
+      { step: "Convert", detail: "Click Convert to PDF." },
+      { step: "Download", detail: "Spot-check the pages in a PDF viewer." },
+    ],
+    faq: [
+      { q: "Is the file uploaded?", a: "Yes. Conversion runs on the server and the upload is deleted afterward." },
+      { q: "Which Word formats work?", a: ".doc and .docx. Macros are not executed." },
+    ],
+    useCases: [
+      "Sending a fixed layout copy of a Word draft.",
+      "Archiving a .docx as PDF before email.",
+    ],
+    tips: [
+      "Embed uncommon fonts in Word when you can, or stick to common fonts for closer matches.",
+    ],
+  },
+  "powerpoint-to-pdf": {
+    intro:
+      "PowerPoint to PDF converts a .ppt or .pptx to PDF on the conversion server. The upload is deleted afterward. LibreOffice Impress renders the slides.",
+    howTo: [
+      { step: "Choose a PowerPoint file", detail: "Accepts .ppt or .pptx." },
+      { step: "Convert", detail: "Click Convert to PDF." },
+      { step: "Download", detail: "Check each slide page in a PDF viewer." },
+    ],
+    faq: [
+      { q: "Is the file uploaded?", a: "Yes. The server converts the file and deletes the upload afterward." },
+      { q: "Are animations preserved?", a: "No. A PDF is a static page per slide." },
+    ],
+    useCases: [
+      "Sharing a deck as a fixed PDF handout.",
+      "Printing slides without opening PowerPoint.",
+    ],
+    tips: [
+      "Complex SmartArt may flatten; skim the PDF before you distribute it.",
     ],
   },
   "archive-tool": {

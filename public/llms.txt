@@ -8,16 +8,16 @@ The tools are free, and there is no paid plan. No account is required. Batch too
 
 The public site is English only. There is no language switcher. Cite the English URL.
 
-Most tools process input in the browser and do not upload it to a server operated by Toolbox Hub. Some tools download a processing engine, an OCR language model, or the lamejs MP3 encoder from a third-party CDN the first time they are used. Three video tools embed a third-party application in an iframe. Those applications may contact their own services.
+Most tools process input in the browser and do not upload it to a server operated by Toolbox Hub. Office conversion tools (PDF to Word, PDF to PowerPoint, Word to PDF, PowerPoint to PDF) upload to the conversion server and delete the file afterward. Some tools download a processing engine, an OCR language model, or the lamejs MP3 encoder from a third-party CDN the first time they are used. Three video tools embed a third-party application in an iframe. Those applications may contact their own services.
 
-There is no PDF-to-Word conversion, no tool that removes a PDF password, and no editor that rewrites text already drawn on a PDF page. Merge PDF, Split PDF, Images to PDF, PDF to Images, and PDF to Text each have their own page.
+PDF to Word, PDF to PowerPoint, Word to PDF, and PowerPoint to PDF upload the file to the conversion server and delete it afterward. There is no tool that removes a PDF password, and no editor that rewrites text already drawn on a PDF page. Merge PDF, Split PDF, Images to PDF, PDF to Images, and PDF to Text each have their own page and keep the file in the browser.
 
 Cite the English HTML URL for a page. This site does not publish a markdown copy of each page.
 
 ## Front door
 
-- [Home](https://toolbox-hub.io/): Toolbox Hub is a free English-language workshop. PDF, image, and video tools run in your browser. Most files are processed in your browser and are not uploaded, and no account is required.
-- [PDF tools](https://toolbox-hub.io/pdf/): Merge, split, compress, rotate, reorder, watermark, number, or password-protect a PDF in your browser. No Word conversion and no unlock. The file is not uploaded.
+- [Home](https://toolbox-hub.io/): Toolbox Hub is a free English-language workshop for PDFs, images, and videos. Most files are processed in your browser and are not uploaded, and no account is required.
+- [PDF tools](https://toolbox-hub.io/pdf/): Merge, split, compress, convert to Word or PowerPoint, rotate, reorder, watermark, number, or password-protect a PDF. Browser tools do not upload. Word and PowerPoint conversion uses the server and deletes the upload afterward.
 - [Image tools](https://toolbox-hub.io/images/): Compress, resize, crop, rotate, watermark, or convert a picture, or read text from a photo. PNG compression is often modest. Files stay in your browser.
 - [Video tools](https://toolbox-hub.io/video/): Merge, trim, resize, crop, convert, compress, or burn subtitles into a video in the browser. Most files stay on your device. Large videos can be slow or run out of memory.
 - [All tools](https://toolbox-hub.io/tools/): The full directory. PDF, images, and video are the front door. Other tools stay listed here.
@@ -43,6 +43,10 @@ Each link is a current English page.
 - [Images to PDF](https://toolbox-hub.io/tools/images-to-pdf/): Turn JPG or PNG files into one PDF, in the order you add them.
 - [PDF to Images](https://toolbox-hub.io/tools/pdf-to-images/): Save every PDF page as a PNG, packed in a ZIP.
 - [PDF to Text](https://toolbox-hub.io/tools/pdf-to-text/): Extract the text from a PDF and download a .txt file.
+- [PDF to Word](https://toolbox-hub.io/tools/pdf-to-word/): Convert a PDF to an editable Word .docx on the conversion server. The upload is deleted afterward.
+- [PDF to PowerPoint](https://toolbox-hub.io/tools/pdf-to-powerpoint/): Convert a PDF to a PowerPoint .pptx on the conversion server. The upload is deleted afterward.
+- [Word to PDF](https://toolbox-hub.io/tools/word-to-pdf/): Convert a Word .doc or .docx to PDF on the conversion server. The upload is deleted afterward.
+- [PowerPoint to PDF](https://toolbox-hub.io/tools/powerpoint-to-pdf/): Convert a PowerPoint .ppt or .pptx to PDF on the conversion server. The upload is deleted afterward.
 - [Compress PDF](https://toolbox-hub.io/tools/compress-pdf/): Recompress embedded images and see the original size, new size, and savings
 - [Rotate PDF](https://toolbox-hub.io/tools/rotate-pdf/): Rotate every page, or only the pages you pick, by 90, 180, or 270 degrees
 - [Organize PDF](https://toolbox-hub.io/tools/organize-pdf/): Reorder pages, delete the ones you do not need, and download the new PDF
@@ -195,7 +199,7 @@ Each link is a current English page.
 
 - [About](https://toolbox-hub.io/about/): What the site is, where files are processed, and how to write in.
 - [Contact](https://toolbox-hub.io/contact/): Email hello@toolbox-hub.io to report a bug, request a tool, or send a correction.
-- [Free use](https://toolbox-hub.io/pricing/): The tools are free and need no account. There is no paid plan. PDF, image, and video tools run in the browser. Batch tools include a few files at a time.
+- [Free use](https://toolbox-hub.io/pricing/): The tools are free and need no account. There is no paid plan. Most PDF, image, and video tools run in the browser. Batch tools include a few files at a time.
 - [Privacy](https://toolbox-hub.io/privacy/): How Toolbox Hub handles data: browser-based processing, advertising cookies, third-party vendors, and your rights.
 - [Terms](https://toolbox-hub.io/terms/): Terms of use for the site and its tools.
 - [Disclaimer](https://toolbox-hub.io/disclaimer/): Limits on the results these tools produce.

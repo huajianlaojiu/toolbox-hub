@@ -47,11 +47,11 @@ export const PDF_ACTIONS: PdfAction[] = [
 ];
 
 export const PDF_BLURB =
-  "Merge, split, compress, rotate, reorder, watermark, number, or password-protect a PDF. The file stays in your browser.";
+  "Merge, split, compress, convert to Word or PowerPoint, rotate, reorder, watermark, number, or password-protect a PDF. Most jobs stay in your browser; Word and PowerPoint conversion uploads to the server and deletes the file afterward.";
 
-export const PDF_PAGE_TITLE = "PDF Tools: Merge, Split, Compress, and Protect";
+export const PDF_PAGE_TITLE = "PDF Tools: Merge, Split, Compress, Convert, and Protect";
 export const PDF_PAGE_DESCRIPTION =
-  "Merge, split, compress, rotate, reorder, watermark, number, or password-protect a PDF in your browser. No Word conversion and no unlock. The file is not uploaded.";
+  "Merge, split, compress, convert to Word or PowerPoint, rotate, reorder, watermark, number, or password-protect a PDF. Browser tools do not upload. Word and PowerPoint conversion uses the server and deletes the upload afterward.";
 
 /** Standalone PDF jobs. Each one is a real tool with its own page. */
 export const PDF_STANDALONE: HomeLink[] = [
@@ -59,6 +59,26 @@ export const PDF_STANDALONE: HomeLink[] = [
     label: "Compress PDF",
     description: "Recompress embedded images and show the original size, the new size, and what you saved.",
     href: `/tools/${toolOrThrow("compress-pdf").slug}/`,
+  },
+  {
+    label: "PDF to Word",
+    description: "Convert a PDF to an editable Word .docx on the server. The upload is deleted afterward.",
+    href: `/tools/${toolOrThrow("pdf-to-word").slug}/`,
+  },
+  {
+    label: "PDF to PowerPoint",
+    description: "Convert a PDF to a PowerPoint .pptx on the server. The upload is deleted afterward.",
+    href: `/tools/${toolOrThrow("pdf-to-powerpoint").slug}/`,
+  },
+  {
+    label: "Word to PDF",
+    description: "Convert a Word .doc or .docx to PDF on the server. The upload is deleted afterward.",
+    href: `/tools/${toolOrThrow("word-to-pdf").slug}/`,
+  },
+  {
+    label: "PowerPoint to PDF",
+    description: "Convert a PowerPoint .ppt or .pptx to PDF on the server. The upload is deleted afterward.",
+    href: `/tools/${toolOrThrow("powerpoint-to-pdf").slug}/`,
   },
   {
     label: "Rotate PDF",
@@ -153,6 +173,10 @@ const TILE_DESCRIPTIONS: Record<string, string> = {
   merge: "Join files into one PDF",
   split: "Cut out the pages you need",
   "/tools/compress-pdf/": "Shrink the file, keep the pages",
+  "/tools/pdf-to-word/": "Turn a PDF into an editable Word file",
+  "/tools/pdf-to-powerpoint/": "Turn a PDF into editable slides",
+  "/tools/word-to-pdf/": "Save a Word file as a PDF",
+  "/tools/powerpoint-to-pdf/": "Save a PowerPoint deck as a PDF",
   img2pdf: "Turn pictures into a document",
   pdf2img: "Save each page as a picture",
   "/tools/rotate-pdf/": "Turn pages the right way",
@@ -181,6 +205,10 @@ const PDF_TILE_ORDER = [
   "merge",
   "split",
   "/tools/compress-pdf/",
+  "/tools/pdf-to-word/",
+  "/tools/pdf-to-powerpoint/",
+  "/tools/word-to-pdf/",
+  "/tools/powerpoint-to-pdf/",
   "img2pdf",
   "pdf2img",
   "/tools/rotate-pdf/",

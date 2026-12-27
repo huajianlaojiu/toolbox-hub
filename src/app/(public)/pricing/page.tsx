@@ -147,7 +147,7 @@ export default function PricingPage() {
           <I18nText id="Free use on Toolbox Hub" />
         </h1>
         <p className="mt-3 text-sm leading-7 text-muted-foreground hyphens-none">
-          <I18nText id="The tools are free and need no account. There is no paid plan. PDF, image, and video tools run in this browser. Most files are processed in your browser and are not uploaded." />
+          <I18nText id="The tools are free and need no account. There is no paid plan. Most PDF, image, and video tools run in this browser. Most files are processed in your browser and are not uploaded." />
         </p>
 
         <section className="mt-8 rounded-2xl border bg-card p-6">
