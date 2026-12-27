@@ -504,4 +504,89 @@ export const toolAlternatives: Record<string, ToolAlternative[]> = {
       label: "Timestamp Converter",
     },
   ],
+  "merge-pdf": [
+    {
+      when: "The pages are already in one file and you only need to reorder or drop some of them.",
+      href: "/tools/organize-pdf/",
+      label: "Organize PDF",
+    },
+    {
+      when: "You need a range from one PDF, not a join of separate files.",
+      href: "/tools/split-pdf/",
+      label: "Split PDF",
+    },
+    {
+      when: "The pictures are still JPG or PNG files and are not in a PDF yet.",
+      href: "/tools/images-to-pdf/",
+      label: "Images to PDF",
+    },
+  ],
+  "split-pdf": [
+    {
+      when: "The pages you want are still in different PDFs.",
+      href: "/tools/merge-pdf/",
+      label: "Merge PDF",
+    },
+    {
+      when: "You want to reorder or delete pages and keep one file, not extract a copy.",
+      href: "/tools/organize-pdf/",
+      label: "Organize PDF",
+    },
+    {
+      when: "You need each page as a PNG, not as a smaller PDF.",
+      href: "/tools/pdf-to-images/",
+      label: "PDF to Images",
+    },
+  ],
+  "images-to-pdf": [
+    {
+      when: "The pictures are already pages inside a PDF and you only need some of them.",
+      href: "/tools/split-pdf/",
+      label: "Split PDF",
+    },
+    {
+      when: "Camera photos are too heavy before you staple them into a PDF.",
+      href: "/tools/image-compressor/",
+      label: "Compress Image",
+    },
+    {
+      when: "The file is already a PDF and it is large because of the pictures inside it.",
+      href: "/tools/compress-pdf/",
+      label: "Compress PDF",
+    },
+  ],
+  "pdf-to-images": [
+    {
+      when: "You need the words as text, and the PDF already has a text layer.",
+      href: "/tools/pdf-to-text/",
+      label: "PDF to Text",
+    },
+    {
+      when: "You only need one page as a picture. Split that page first.",
+      href: "/tools/split-pdf/",
+      label: "Split PDF",
+    },
+    {
+      when: "The words are only inside a scan picture and you need OCR.",
+      href: "/tools/image-to-text/",
+      label: "Image to Text",
+    },
+  ],
+  "pdf-to-text": [
+    {
+      when: "The box came back empty because the pages are pictures of text.",
+      href: "/tools/image-to-text/",
+      label: "Image to Text",
+    },
+    {
+      when: "You need a PNG of the page, not the words.",
+      href: "/tools/pdf-to-images/",
+      label: "PDF to Images",
+    },
+    {
+      when: "You only need some pages before you copy the text.",
+      href: "/tools/split-pdf/",
+      label: "Split PDF",
+    },
+  ],
 };

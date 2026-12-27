@@ -2927,16 +2927,26 @@ const overrides: Record<string, ToolContent> = {
   },
   "merge-pdf": {
     intro:
-      "Merge PDF combines two or more PDF files into one download. Add the files, then move them up or down so the list order is the page order. Add files appends more PDFs. Remove drops a file from the list only. One run can merge up to 50 PDFs. The merge runs in this browser, and the files are not uploaded.\n\nThe old address /tools/pdf-toolkit/#merge opens this page.",
+      "Merge PDF combines two or more PDF files into one download. Add the files, then move them up or down so the list order is the page order. Add files appends more PDFs. Remove drops a file from the list only. One run can merge up to 50 PDFs. The merge runs in this browser, and the files are not uploaded.\n\nUse this page when the pages you need are still in separate PDFs. If everything is already in one file and you only need to reorder or drop pages, use Organize PDF instead. The old address /tools/pdf-toolkit/#merge opens this page.",
     howTo: [
       { step: "Select PDF files", detail: "Choose two or more PDFs, or drop them on the page. You can add more after the first selection." },
-      { step: "Set the order", detail: "Use Move up and Move down. Add files if you need another PDF." },
-      { step: "Merge PDFs", detail: "The combined file downloads as merged.pdf." },
+      { step: "Set the order", detail: "Use Move up and Move down. Add files if you need another PDF. Remove drops one file from the list only." },
+      { step: "Merge PDFs", detail: "The combined file downloads as merged.pdf with the pages in list order." },
     ],
     faq: [
-      { q: "Can I change the order?", a: "Yes. Move up and Move down change the list before you merge." },
-      { q: "How many PDFs can I merge?", a: "Up to 50 in one run. That is the browser limit this page uses, not a free-tier cut." },
-      { q: "Are the files uploaded?", a: "No. Merging runs in your browser." },
+      { q: "Can I change the order?", a: "Yes. Move up and Move down change the list before you merge. The download follows that list." },
+      { q: "How many PDFs can I merge?", a: "Up to 50 in one run. That is the browser limit this page uses, not a free-tier cut. If you add more, the page keeps the first 50 and says so." },
+      { q: "Are the files uploaded?", a: "No. Merging runs in your browser. Closing the tab drops the files from the tool." },
+      { q: "Does merge compress the file?", a: "No. This page joins pages. If the result is large because of pictures, open Compress PDF afterward." },
+    ],
+    useCases: [
+      "Joining chapter PDFs into one packet before you send it.",
+      "Stacking a cover page PDF in front of a report.",
+      "Combining signed pages that arrived as separate files.",
+    ],
+    tips: [
+      "Set the order before you merge. The download does not ask again.",
+      "If you only need a range from one file, use Split PDF. Merge is for separate files.",
     ],
   },
   "compress-pdf": {
@@ -3183,6 +3193,102 @@ const overrides: Record<string, ToolContent> = {
     tips: [
       "Header names become JSON keys. Rename duplicate headers in the sheet first if two columns would collide.",
       "CSV from this page includes a BOM. That is intentional for Excel on Windows.",
+    ],
+  },
+  "split-pdf": {
+    intro:
+      "Split PDF pulls pages out of one PDF. Type a range such as 1-3, 5 to download those pages as a new PDF, or turn on the option that writes every page as its own file and downloads a zip. The original file on your computer is not changed. The work runs in this browser, and the file is not uploaded.\n\nUse this when you need fewer pages from a document that is already one file. If the pages you want are still in different PDFs, merge them first. This page does not join files, and it does not compress pictures.",
+    howTo: [
+      { step: "Choose a PDF", detail: "The page count appears after the file loads." },
+      { step: "Pick the pages", detail: "Type a range such as 1-3, 5, or turn on the option that saves every page as its own PDF." },
+      { step: "Download", detail: "A range downloads as one PDF. The every-page option downloads a zip of separate PDFs." },
+    ],
+    faq: [
+      { q: "Does Split PDF change my original file?", a: "No. The download is a new file. The PDF you opened stays as it was on your computer." },
+      { q: "What happens if a range is past the last page?", a: "Pages that do not exist are ignored. You still get the pages that were valid." },
+      { q: "Can I split and merge in one step?", a: "No. This page only extracts. Merge PDF joins separate files afterward if you need that." },
+      { q: "Is the file uploaded?", a: "No. The split runs in your browser." },
+    ],
+    useCases: [
+      "Sending only the pages a client asked for.",
+      "Pulling a signed signature page out of a longer packet.",
+      "Saving each page as its own PDF for a print queue.",
+    ],
+    tips: [
+      "A blank page you want gone is Organize PDF, not a split that keeps the blank page elsewhere.",
+      "Ranges use ordinary page numbers as shown in the viewer, starting at 1.",
+    ],
+  },
+  "images-to-pdf": {
+    intro:
+      "Images to PDF turns JPG or PNG files into one PDF, one picture per page, in the order you add them. A max width of 0 keeps each picture at its own width. A smaller max width shrinks wide photos before they become pages, which is usually what you want for camera photos. The download is one PDF. The pictures stay in this browser and are not uploaded.\n\nOther image types are not the job of this page. Convert those first with Image Converter, then come back. If the PDF is still too heavy after you build it, Compress PDF can recompress embedded pictures.",
+    howTo: [
+      { step: "Choose pictures", detail: "Pick JPG or PNG files in the order they should appear. You can add more after the first selection." },
+      { step: "Set max width", detail: "Leave 0 to keep each picture's width. Enter a smaller width when camera photos would make an oversized PDF." },
+      { step: "Build the PDF", detail: "Each picture becomes one page. The combined PDF downloads from this browser." },
+    ],
+    faq: [
+      { q: "Which image types work?", a: "JPG and PNG. Convert other formats on Image Converter first." },
+      { q: "Does the order follow my selection?", a: "Yes. The list order is the page order. Re-add files if you need a different order." },
+      { q: "Will the PDF be email-sized?", a: "Not automatically. Cap the width for large photos, or open Compress PDF after the PDF is built." },
+      { q: "Are the pictures uploaded?", a: "No. The PDF is built in your browser." },
+    ],
+    useCases: [
+      "Stapling phone photos into one PDF for a claim form.",
+      "Turning scanned page images into a single document.",
+      "Building a short picture packet without opening a desktop suite.",
+    ],
+    tips: [
+      "Shrink wide camera photos with max width before you build the PDF.",
+      "Transparent PNGs keep transparency in the page image data; many viewers still show a flat page.",
+    ],
+  },
+  "pdf-to-images": {
+    intro:
+      "PDF to Images renders every page of a PDF as a PNG and downloads a zip of those pictures. Pick a resolution scale from 1x to 3x. Use a higher scale when the next step needs a sharper picture; use 1x when you only need a quick preview-sized export. The work runs in this browser, and the PDF is not uploaded.\n\nUse this when the next step needs a picture rather than a document. It does not edit the PDF, it does not OCR the text, and it does not keep a text layer inside the PNG. If you need the words as text, use PDF to Text when the file already has a text layer, or Image to Text when the words are only in a scan.",
+    howTo: [
+      { step: "Choose a PDF", detail: "One file per run. The page count appears after it loads." },
+      { step: "Pick a scale", detail: "1x is the page at its normal render size. 2x and 3x make larger PNGs." },
+      { step: "Export", detail: "Every page is rendered as a PNG. The download is a zip of those pictures." },
+    ],
+    faq: [
+      { q: "Does the PNG keep selectable text?", a: "No. A PNG is a picture. Copy the words with PDF to Text or Image to Text instead." },
+      { q: "Why is the zip large?", a: "Higher scale means more pixels. Try 1x when you only need a preview." },
+      { q: "Can I export one page only?", a: "This page exports every page. Split the PDF first when you only need one page as a picture." },
+      { q: "Is the PDF uploaded?", a: "No. Rendering runs in your browser. A long high-scale export can still run out of memory on a phone." },
+    ],
+    useCases: [
+      "Turning each page into a PNG for a slide deck or chat upload that rejects PDFs.",
+      "Making preview images from a multi-page handout.",
+      "Preparing scan-like pictures before OCR on Image to Text.",
+    ],
+    tips: [
+      "Split first when you only need one page as a picture.",
+      "3x is for detail. It is slower and heavier than 1x.",
+    ],
+  },
+  "pdf-to-text": {
+    intro:
+      "PDF to Text copies the text layer out of a PDF into a box and a .txt download. Choose one PDF that already has selectable text. The words appear in order as the PDF stores them. The file is not uploaded, and no account is required.\n\nA scan with no text layer comes back empty. This page does not run OCR. When the words are only inside a picture, export a page with PDF to Images, then open Image to Text. Protected PDFs that need a password are not unlocked here.",
+    howTo: [
+      { step: "Choose a PDF", detail: "Pick a file that already lets you select words in an ordinary viewer." },
+      { step: "Extract", detail: "The text appears in the box on the page." },
+      { step: "Copy or download", detail: "Copy from the box, or download the .txt file." },
+    ],
+    faq: [
+      { q: "Why is the box empty?", a: "The PDF has no text layer, or the pages are pictures of text. Use Image to Text after exporting a page as a PNG." },
+      { q: "Does this unlock a password PDF?", a: "No. Protect PDF can add a password. This page does not remove one." },
+      { q: "Is the layout preserved?", a: "You get the text stream, not a perfect replica of columns and tables. Check anything that depends on layout." },
+      { q: "Is the file uploaded?", a: "No. Extraction runs in your browser." },
+    ],
+    useCases: [
+      "Pulling wording from a text PDF into another document.",
+      "Searching a long handout after copying it into a text editor.",
+      "Checking whether a PDF actually has a text layer before you send it.",
+    ],
+    tips: [
+      "If you can select a sentence in a normal PDF viewer, this page should return text.",
+      "Empty output usually means a scan. That is an OCR job, not a text-layer job.",
     ],
   },
 };
