@@ -129,13 +129,13 @@ test("the new tools are real catalog entries", () => {
   assert.deepEqual(
     orderedPdfListings().map((item) => item.label),
     [
+      "Word to PDF",
+      "PDF to Word",
+      "PDF to PowerPoint",
+      "PowerPoint to PDF",
       "Merge PDF",
       "Split PDF",
       "Compress PDF",
-      "PDF to Word",
-      "PDF to PowerPoint",
-      "Word to PDF",
-      "PowerPoint to PDF",
       "Images to PDF",
       "PDF to Images",
       "Rotate PDF",

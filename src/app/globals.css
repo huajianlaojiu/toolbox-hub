@@ -392,8 +392,10 @@ html.tbh-pro .adsbygoogle {
 .tool-stage > div > p.text-xs {
   text-align: center;
 }
+/* safe center：链接条放得下时仍居中，放不下时从第一个开始排，避免开头几个被裁掉且滚不回来。 */
 .tool-stage nav[aria-label] {
   justify-content: center;
+  justify-content: safe center;
 }
 
 .tool-stage label:has(> input[type="checkbox"]) {

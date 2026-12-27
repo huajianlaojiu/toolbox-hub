@@ -56,9 +56,9 @@ export const PDF_PAGE_DESCRIPTION =
 /** Standalone PDF jobs. Each one is a real tool with its own page. */
 export const PDF_STANDALONE: HomeLink[] = [
   {
-    label: "Compress PDF",
-    description: "Recompress embedded images and show the original size, the new size, and what you saved.",
-    href: `/tools/${toolOrThrow("compress-pdf").slug}/`,
+    label: "Word to PDF",
+    description: "Convert a Word .doc or .docx to PDF on the server. The upload is deleted afterward.",
+    href: `/tools/${toolOrThrow("word-to-pdf").slug}/`,
   },
   {
     label: "PDF to Word",
@@ -71,14 +71,14 @@ export const PDF_STANDALONE: HomeLink[] = [
     href: `/tools/${toolOrThrow("pdf-to-powerpoint").slug}/`,
   },
   {
-    label: "Word to PDF",
-    description: "Convert a Word .doc or .docx to PDF on the server. The upload is deleted afterward.",
-    href: `/tools/${toolOrThrow("word-to-pdf").slug}/`,
-  },
-  {
     label: "PowerPoint to PDF",
     description: "Convert a PowerPoint .ppt or .pptx to PDF on the server. The upload is deleted afterward.",
     href: `/tools/${toolOrThrow("powerpoint-to-pdf").slug}/`,
+  },
+  {
+    label: "Compress PDF",
+    description: "Recompress embedded images and show the original size, the new size, and what you saved.",
+    href: `/tools/${toolOrThrow("compress-pdf").slug}/`,
   },
   {
     label: "Rotate PDF",
@@ -202,13 +202,13 @@ const TILE_DESCRIPTIONS: Record<string, string> = {
 };
 
 const PDF_TILE_ORDER = [
+  "/tools/word-to-pdf/",
+  "/tools/pdf-to-word/",
+  "/tools/pdf-to-powerpoint/",
+  "/tools/powerpoint-to-pdf/",
   "merge",
   "split",
   "/tools/compress-pdf/",
-  "/tools/pdf-to-word/",
-  "/tools/pdf-to-powerpoint/",
-  "/tools/word-to-pdf/",
-  "/tools/powerpoint-to-pdf/",
   "img2pdf",
   "pdf2img",
   "/tools/rotate-pdf/",
