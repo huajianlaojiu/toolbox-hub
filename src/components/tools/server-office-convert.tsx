@@ -7,9 +7,11 @@ import { recordJob } from "@/lib/job-history";
 import { PdfMessage, formatBytes, errorMessage } from "./pdf-job-ui";
 
 /**
- * Production/default local convert service.
+ * Production convert service (Railway).
  * Override with NEXT_PUBLIC_PDF_CONVERT_URL (origin only, no trailing slash).
+ * localhost / 127.0.0.1 keep using the local service on port 8091.
  */
+const PRODUCTION_CONVERT_URL = "https://toolbox-hub-pdf-convert-production.up.railway.app";
 export function resolveConvertBase(): string {
   const configured = (process.env.NEXT_PUBLIC_PDF_CONVERT_URL || "").trim().replace(/\/$/, "");
   if (configured) return configured;
@@ -19,8 +21,7 @@ export function resolveConvertBase(): string {
       return "http://127.0.0.1:8091";
     }
   }
-  // Placeholder until a container host is chosen; pages must fail clearly when unreachable.
-  return "http://127.0.0.1:8091";
+  return PRODUCTION_CONVERT_URL;
 }
 
 export type ConvertKind = "pdf-to-word" | "pdf-to-powerpoint" | "word-to-pdf" | "powerpoint-to-pdf";
@@ -95,7 +96,7 @@ export function ServerOfficeConvert({
         if (!health.ok) throw new Error("health not ok");
       } catch {
         throw new Error(
-          t("The conversion service is unreachable. Start it locally on port 8091, or set NEXT_PUBLIC_PDF_CONVERT_URL."),
+          t("The conversion service is unreachable. Please try again later."),
         );
       }
       const body = new FormData();
