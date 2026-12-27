@@ -876,6 +876,48 @@ const OVERRIDES: Record<string, Record<string, ToolSeoOverride>> = {
         "Cut on a multi-track timeline, add text, transitions, and audio, then export. This page embeds OpenReel, which may contact its own services. A current Chromium browser is the comfortable case.",
     },
   },
+  "merge-pdf": {
+    en: {
+      title: "Merge PDF Online — Combine Files in Your Browser | Toolbox Hub",
+      description:
+        "Combine two or more PDFs into one download. Reorder the list before you merge. Up to 50 files per run. Nothing is uploaded.",
+    },
+  },
+  "split-pdf": {
+    en: {
+      title: "Split PDF Online — Extract Pages or Save Each Page | Toolbox Hub",
+      description:
+        "Download a page range as a new PDF, or save every page as its own file in a zip. The original stays unchanged. Nothing is uploaded.",
+    },
+  },
+  "images-to-pdf": {
+    en: {
+      title: "Images to PDF Online — JPG or PNG to One Document | Toolbox Hub",
+      description:
+        "Turn JPG or PNG files into one PDF in the order you add them. Cap width for camera photos. Files stay in the browser.",
+    },
+  },
+  "pdf-to-images": {
+    en: {
+      title: "PDF to Images Online — Export Pages as PNG | Toolbox Hub",
+      description:
+        "Render every PDF page as a PNG and download a zip. Choose 1x to 3x scale. Text is not kept selectable. Nothing is uploaded.",
+    },
+  },
+  "pdf-to-text": {
+    en: {
+      title: "PDF to Text Online — Copy the Text Layer | Toolbox Hub",
+      description:
+        "Extract selectable text from a PDF into a box and a .txt file. Scans without a text layer stay empty. No OCR, nothing uploaded.",
+    },
+  },
+  "video-download": {
+    en: {
+      title: "Video Download — Douyin, Kuaishou, Bilibili, Xiaohongshu | Toolbox Hub",
+      description:
+        "Paste a Douyin, Kuaishou, Bilibili, or Xiaohongshu link to get a download. YouTube is not supported on this page.",
+    },
+  },
 };
 
 /** 取某 (lang, slug) 的 SEO 覆盖；未覆盖返回 undefined，调用方回退到原拼法 */
