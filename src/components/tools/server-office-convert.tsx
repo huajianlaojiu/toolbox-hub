@@ -90,18 +90,21 @@ export function ServerOfficeConvert({
     abortRef.current = controller;
     const timer = window.setTimeout(() => controller.abort(), 3 * 60 * 1000);
     try {
-      // Quick reachability check so a down service fails fast with a clear message
-      try {
-        const health = await fetch(`${base}/health`, { signal: AbortSignal.timeout(5000) });
-        if (!health.ok) throw new Error("health not ok");
-      } catch {
-        throw new Error(
-          t("The conversion service is unreachable. Please try again later."),
-        );
-      }
+      // No preflight /health check: a busy conversion server can answer /health slowly,
+      // and a slow or failed health check must not stop the upload. Only the conversion
+      // request itself decides success or failure.
       const body = new FormData();
       body.append("file", file, file.name);
-      const response = await fetch(endpoint, { method: "POST", body, signal: controller.signal });
+      let response: Response;
+      try {
+        response = await fetch(endpoint, { method: "POST", body, signal: controller.signal });
+      } catch (err) {
+        // The browser reports network failures (service down, CORS, connection lost) as TypeError.
+        if (err instanceof TypeError) {
+          throw new Error(t("The conversion service is unreachable. Please try again later."));
+        }
+        throw err;
+      }
       if (!response.ok) {
         let detail = "";
         try {
