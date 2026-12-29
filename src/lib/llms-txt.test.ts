@@ -151,3 +151,16 @@ test("robots.txt keeps crawlers allowed and points at llms.txt", () => {
   assert.doesNotMatch(robots, /GPTBot|ClaudeBot|PerplexityBot|Google-Extended/);
   assert.match(robots, /assistant crawlers/);
 });
+
+test("llms files describe standalone PDF pages and the video download proxy accurately", () => {
+  for (const text of [llms, full]) {
+    assert.doesNotMatch(text, /not separate addresses/);
+    assert.match(text, /parser proxy/);
+    assert.match(text, /each have their own page/);
+  }
+  for (const slug of ["merge-pdf", "split-pdf", "images-to-pdf", "pdf-to-images", "pdf-to-text"]) {
+    const url = `https://toolbox-hub.io/tools/${slug}/)`;
+    assert.equal(full.split(url).length - 1, 1, slug);
+    assert.equal(llms.split(url).length - 1, 1, slug);
+  }
+});
