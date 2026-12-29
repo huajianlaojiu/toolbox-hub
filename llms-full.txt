@@ -8,7 +8,7 @@ The tools are free, and there is no paid plan. No account is required. Batch too
 
 The public site is English only. There is no language switcher. Cite the English URL.
 
-Most tools process input in the browser and do not upload it to a server operated by Toolbox Hub. Office conversion tools (PDF to Word, PDF to PowerPoint, Word to PDF, PowerPoint to PDF) upload to the conversion server and delete the file afterward. Some tools download a processing engine, an OCR language model, or the lamejs MP3 encoder from a third-party CDN the first time they are used. Three video tools embed a third-party application in an iframe. Those applications may contact their own services.
+Most tools process input in the browser and do not upload it to a server operated by Toolbox Hub. Office conversion tools (PDF to Word, PDF to PowerPoint, Word to PDF, PowerPoint to PDF) upload to the conversion server and delete the file afterward. Video Download is different: the pasted share link is sent to Toolbox Hub's parser proxy, which returns the download address, so that page is not local-only. Some tools download a processing engine, an OCR language model, or the lamejs MP3 encoder from a third-party CDN the first time they are used. Three video tools embed a third-party application in an iframe. Those applications may contact their own services.
 
 PDF to Word, PDF to PowerPoint, Word to PDF, and PowerPoint to PDF upload the file to the conversion server and delete it afterward. There is no tool that removes a PDF password, and no editor that rewrites text already drawn on a PDF page. Merge PDF, Split PDF, Images to PDF, PDF to Images, and PDF to Text each have their own page and keep the file in the browser.
 
@@ -37,12 +37,7 @@ Each link is a current English page.
 
 ## PDF
 
-- [Merge, Split, and Convert PDF](https://toolbox-hub.io/tools/pdf-toolkit/): Merge PDFs, extract pages, build a PDF from JPG or PNG files, or export pages as PNG images and text. Merge, split, images to PDF, PDF to images, and PDF to text are modes on this page, not separate addresses.
-- [Merge PDF](https://toolbox-hub.io/tools/merge-pdf/): Combine PDFs in the order you add them, in your browser. This is its own page.
-- [Split PDF](https://toolbox-hub.io/tools/split-pdf/): Pull out a page range and download it as a new file. This is its own page.
-- [Images to PDF](https://toolbox-hub.io/tools/images-to-pdf/): Turn JPG or PNG files into one PDF, in the order you add them. This is its own page.
-- [PDF to Images](https://toolbox-hub.io/tools/pdf-to-images/): Save every page as a PNG, packed in a ZIP. This is its own page.
-- [PDF to Text](https://toolbox-hub.io/tools/pdf-to-text/): Extract the text from a PDF and download a .txt file. This is its own page.
+- [Merge, Split, and Convert PDF](https://toolbox-hub.io/tools/pdf-toolkit/): Merge PDFs, extract pages, build a PDF from JPG or PNG files, or export pages as PNG images and text. This page links to those five jobs. Merge PDF, Split PDF, Images to PDF, PDF to Images, and PDF to Text each have their own page.
 - [Merge PDF](https://toolbox-hub.io/tools/merge-pdf/): Combine multiple PDFs into one file. You can change the order.
 - [Split PDF](https://toolbox-hub.io/tools/split-pdf/): Pull out a page range, or save every page as its own PDF.
 - [Images to PDF](https://toolbox-hub.io/tools/images-to-pdf/): Turn JPG or PNG files into one PDF, in the order you add them.
