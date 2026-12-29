@@ -10,9 +10,9 @@ export const fileGuidePosts: Post[] = [
     metaTitle: "Shrink a PDF Before You Email It",
     title: "Shrink a PDF Before You Email It",
     description:
-      "Compress PDF only recompresses embedded pictures. A text-only report often will not shrink. Here is how to tell which job you actually have, and which page on Toolbox Hub does that job.",
+      "Compress PDF first recompresses embedded pictures, then tries page pictures only when that helps. A text-only report often will not shrink. Here is how to tell which job you actually have, and which page on Toolbox Hub does that job.",
     date: "2026-11-30",
-    updated: "2026-11-30",
+    updated: "2026-12-22",
     readingTime: "8 min read",
     category: "PDF",
     blocks: [
@@ -23,7 +23,7 @@ export const fileGuidePosts: Post[] = [
       { h: "Look at the file before you pick a tool" },
       {
         p:
-          "Open the PDF and scroll one page. If you can select a sentence and copy it, the page has a text layer. If the page is a photograph of a page, or a scan where the cursor never selects a word, the weight is in the pictures. Compress PDF recompresses embedded images. It does not subset fonts, and it does not rebuild the content streams the way a desktop compressor can. A text-only report often barely shrinks. When the savings are under about 5 percent, the page says so, and the honest result is to keep the original.",
+          "Open the PDF and scroll one page. If you can select a sentence and copy it, the page has a text layer. If the page is a photograph of a page, or a scan where the cursor never selects a word, the weight is in the pictures. Compress PDF first recompresses embedded images. It does not subset fonts, and it does not rebuild the content streams the way a desktop compressor can. When that does not shrink the file, it renders each page as a JPEG picture and rebuilds the PDF, and keeps that rebuild only when it is smaller. A text-only report often barely shrinks, and a page-picture rebuild means the text can no longer be selected. When the savings are under about 5 percent, the page says so, and the honest result is to keep the original.",
       },
       {
         b:
@@ -36,7 +36,7 @@ export const fileGuidePosts: Post[] = [
       },
       {
         p:
-          "The text stays selectable when the original had a text layer. The tool does not flatten pages into pictures. It only replaces embedded images it can decode. A very large PDF can still run out of memory, especially on a phone, because the work uses this device. Nothing is uploaded.",
+          "The text stays selectable when the image recompression shrinks the file, because that path only replaces embedded images it can decode. When the tool instead rebuilds the PDF from page pictures, the text can no longer be selected or copied, and the result message says so. A very large PDF can still run out of memory, especially on a phone, because the work uses this device. Nothing is uploaded.",
       },
       { h: "When the pictures are not in a PDF yet" },
       {

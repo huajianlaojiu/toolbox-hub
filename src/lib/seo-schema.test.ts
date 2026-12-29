@@ -666,3 +666,47 @@ test("every public English tool can be listed, and merge is not its own URL", ()
   assert.equal(slugs.includes("json-formatter"), false);
   assert.equal(new Set(slugs).size, slugs.length);
 });
+
+test("standalone PDF pages have their own copy instead of the generic template", () => {
+  const expected: Record<string, RegExp> = {
+    "split-pdf": /split-pages\.zip/,
+    "images-to-pdf": /first three images/,
+    "pdf-to-images": /pdf-pages\.zip/,
+    "pdf-to-text": /extracted\.txt/,
+  };
+  for (const [slug, marker] of Object.entries(expected)) {
+    const content = getToolContent(slug);
+    const all = JSON.stringify(content);
+    assert.doesNotMatch(all, /free browser-based tool on Toolbox Hub/, slug);
+    assert.doesNotMatch(all, /Enter your data|converting a batch of numbers/, slug);
+    assert.match(all, marker, slug);
+    assert.ok(content.howTo.length >= 3, slug);
+    assert.ok(content.faq.length >= 4, slug);
+    const tool = visibleTools.find((entry) => entry.slug === slug);
+    assert.ok(tool, slug);
+    const ld = toolPageJsonLd({
+      slug,
+      title: tool.title,
+      category: tool.category,
+      intro: content.intro,
+      howTo: content.howTo,
+      faq: content.faq,
+    });
+    assert.doesNotMatch(JSON.stringify(ld), /Enter your data|free browser-based tool/, slug);
+  }
+  assert.match(getToolContent("split-pdf").intro, /page order of the original/);
+  assert.match(getToolContent("images-to-pdf").intro, /JPG or PNG/);
+  assert.match(getToolContent("pdf-to-text").intro, /does not run OCR/);
+});
+
+test("compress PDF copy mentions ICCBased images and the page-picture fallback", () => {
+  const example = getToolContent("compress-pdf").example ?? "";
+  assert.match(example, /ICCBased/);
+  assert.match(example, /renders each page as a JPEG picture/);
+  assert.doesNotMatch(example, /has no picture to recompress, so the download is the file you opened/);
+  const guide = posts.find((post) => post.slug === "shrink-a-pdf-for-email");
+  assert.ok(guide);
+  const text = JSON.stringify(guide);
+  assert.doesNotMatch(text, /only recompresses embedded pictures/);
+  assert.doesNotMatch(text, /does not flatten pages into pictures/);
+});

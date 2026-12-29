@@ -68,7 +68,7 @@ function facts(): string[] {
     "Toolbox Hub is a free workshop for PDFs, images, and videos. Calculators, text tools, and developer utilities stay in the directory under More tools.",
     pricingProse(),
     "The public site is English only. There is no language switcher. Cite the English URL.",
-    "Most tools process input in the browser and do not upload it to a server operated by Toolbox Hub. Office conversion tools (PDF to Word, PDF to PowerPoint, Word to PDF, PowerPoint to PDF) upload to the conversion server and delete the file afterward. Some tools download a processing engine, an OCR language model, or the lamejs MP3 encoder from a third-party CDN the first time they are used. Three video tools embed a third-party application in an iframe. Those applications may contact their own services.",
+    "Most tools process input in the browser and do not upload it to a server operated by Toolbox Hub. Office conversion tools (PDF to Word, PDF to PowerPoint, Word to PDF, PowerPoint to PDF) upload to the conversion server and delete the file afterward. Video Download is different: the pasted share link is sent to Toolbox Hub's parser proxy, which returns the download address, so that page is not local-only. Some tools download a processing engine, an OCR language model, or the lamejs MP3 encoder from a third-party CDN the first time they are used. Three video tools embed a third-party application in an iframe. Those applications may contact their own services.",
     "PDF to Word, PDF to PowerPoint, Word to PDF, and PowerPoint to PDF upload the file to the conversion server and delete it afterward. There is no tool that removes a PDF password, and no editor that rewrites text already drawn on a PDF page. Merge PDF, Split PDF, Images to PDF, PDF to Images, and PDF to Text each have their own page and keep the file in the browser.",
     "Cite the English HTML URL for a page. This site does not publish a markdown copy of each page.",
   ];
@@ -112,7 +112,7 @@ function toolsInCategory(category: string): ToolMeta[] {
 function toolDescription(tool: ToolMeta): string {
   if (tool.slug !== "pdf-toolkit") return tool.description;
   const base = /[.!?]$/.test(tool.description) ? tool.description : `${tool.description}.`;
-  return `${base} Merge, split, images to PDF, PDF to images, and PDF to text are modes on this page, not separate addresses.`;
+  return `${base} This page links to those five jobs. Merge PDF, Split PDF, Images to PDF, PDF to Images, and PDF to Text each have their own page.`;
 }
 
 function categorySections(includeModes: boolean): string[] {
@@ -124,13 +124,10 @@ function categorySections(includeModes: boolean): string[] {
       lines.push(item(tool.title, `/tools/${tool.slug}/`, toolDescription(tool)));
       if (includeModes && tool.slug === "pdf-toolkit") {
         for (const action of PDF_ACTIONS) {
-          lines.push(
-            item(
-              action.label,
-              PDF_STANDALONE_PATH[action.id],
-              `${action.description} This is its own page.`,
-            ),
-          );
+          const path = PDF_STANDALONE_PATH[action.id];
+          // The standalone pages are tools in the directory now, so listing them again would repeat the entry.
+          if (visibleTools.some((entry) => `/tools/${entry.slug}/` === path)) continue;
+          lines.push(item(action.label, path, `${action.description} This is its own page.`));
         }
       }
     }
