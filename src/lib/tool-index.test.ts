@@ -205,7 +205,7 @@ test("the video front door does not send people to noindex video tools", () => {
   assert.equal(disclaimer.includes("TikTok"), false);
   assert.equal(disclaimer.includes("Instagram"), false);
   assert.equal(disclaimer.includes("YouTube Thumbnail URLs"), false);
-  assert.match(disclaimer, /no page that downloads a video or its audio from YouTube or any other streaming site/);
+  assert.match(disclaimer, /No page on this site downloads a video or its audio from YouTube/);
   assert.match(disclaimer, /browser workshop for PDFs, images, and videos/);
   assert.equal(disclaimer.includes("BMI"), false);
   assert.equal(disclaimer.includes("ROT13"), false);

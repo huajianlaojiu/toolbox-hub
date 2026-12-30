@@ -41,11 +41,11 @@ const freeFaqs = [
   },
   {
     q: "What does a job include?",
-    a: "PDF merge, images combined into a PDF, ZIP or TAR packing, and video merge include 3 files at a time. Frame capture includes one frame or a batch of 8. You can read the job list on this browser. The button on the tool runs that portion.",
+    a: "Merge PDF joins up to 50 PDFs at a time. Combining images into a PDF, packing a ZIP or TAR, and video merge include 3 files at a time. Frame capture includes one frame or a batch of 8. You can read the job list on this browser. The button on the tool runs that portion.",
   },
   {
     q: "Where do my files go?",
-    a: "They stay in this browser. The job list stores a one-line summary, not the file.",
+    a: "Most stay in this browser. PDF to Word, PDF to PowerPoint, Word to PDF, and PowerPoint to PDF upload the file to the conversion server, which deletes it afterward. The job list stores a one-line summary, not the file.",
   },
 ];
 
@@ -56,7 +56,7 @@ const paidFaqs = [
   },
   {
     q: "What is capped on the free plan?",
-    a: "PDF merge, images combined into a PDF, ZIP or TAR packing, and video merge include 3 files at a time. Frame capture includes one frame or a batch of 8. You can read the job list on this browser. The button on the tool runs the free portion instead of stopping the tool.",
+    a: "Merge PDF joins up to 50 PDFs at a time. Combining images into a PDF, packing a ZIP or TAR, and video merge include 3 files at a time. Frame capture includes one frame or a batch of 8. You can read the job list on this browser. The button on the tool runs the free portion instead of stopping the tool.",
   },
   {
     q: "What does Pro add?",
@@ -159,7 +159,7 @@ export default function PricingPage() {
               <I18nText id="Every current tool for one file, one conversion, or one calculation." />
             </li>
             <li>
-              <I18nText id="Up to 3 files when merging PDFs, combining images into a PDF, packing a ZIP or TAR, or merging videos." />
+              <I18nText id="Up to 50 PDFs when merging PDFs. Up to 3 files when combining images into a PDF, packing a ZIP or TAR, or merging videos." />
             </li>
             <li>
               <I18nText id="One video frame, or a batch of 8." />
@@ -172,7 +172,7 @@ export default function PricingPage() {
 
         <div className="mt-8 space-y-4 text-sm leading-7 text-muted-foreground">
           <p>
-            <I18nText id="Not included: cloud storage, an account, server-side processing, an API, or team seats. Files keep being processed in your browser." />
+            <I18nText id="Not included: cloud storage, an account, an API, or team seats. Most files are processed in your browser. PDF to Word, PDF to PowerPoint, Word to PDF, and PowerPoint to PDF are converted on the conversion server, which deletes the upload afterward." />
           </p>
           <p>
             <I18nText id="Open the tool that matches the file." />{" "}
@@ -220,7 +220,7 @@ export default function PricingPage() {
               <I18nText id="Every current tool for one file, one conversion, or one calculation." />
             </li>
             <li>
-              <I18nText id="Up to 3 files when merging PDFs, combining images into a PDF, packing a ZIP or TAR, or merging videos." />
+              <I18nText id="Up to 50 PDFs when merging PDFs. Up to 3 files when combining images into a PDF, packing a ZIP or TAR, or merging videos." />
             </li>
             <li>
               <I18nText id="One video frame, or a batch of 8." />

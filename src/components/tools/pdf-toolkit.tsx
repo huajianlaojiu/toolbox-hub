@@ -441,7 +441,7 @@ function Img2PdfPanel({ busy, onRun }: { busy: boolean; onRun: (f: File[], maxW:
       {trimmed && <p className="text-sm text-muted-foreground">Kept the first {PRO_FILE_BATCH} images. That is the maximum for one run.</p>}
       <BatchNote decision={decision} noun="images" proLimit={PRO_FILE_BATCH} />
       <div>
-        <label className="text-xs text-muted-foreground">Max width (px, for compression; 0 = original)</label>
+        <label className="text-xs text-muted-foreground">Max width (px; 0 = original)</label>
         <input type="number" value={maxW} onChange={(e) => setMaxW(+e.target.value)} className="tool-input w-full" />
       </div>
       <button disabled={busy || files.length === 0} onClick={() => onRun(files.slice(0, decision.take), maxW)} className="tool-btn tool-btn-primary">
