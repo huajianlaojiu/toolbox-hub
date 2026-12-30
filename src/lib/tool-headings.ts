@@ -104,6 +104,56 @@ const VERB_HEADINGS: Record<string, { about: string; how: string; where: string 
     how: "How to save audio from a video",
     where: "Where people save audio from a video",
   },
+  "Merge PDF": {
+    about: "About merging PDFs",
+    how: "How to merge PDFs",
+    where: "Where people merge PDFs",
+  },
+  "Split PDF": {
+    about: "About splitting a PDF",
+    how: "How to split a PDF",
+    where: "Where people split a PDF",
+  },
+  "Images to PDF": {
+    about: "About turning images into a PDF",
+    how: "How to turn images into a PDF",
+    where: "Where people turn images into a PDF",
+  },
+  "PDF to Images": {
+    about: "About turning PDF pages into images",
+    how: "How to turn PDF pages into images",
+    where: "Where people turn PDF pages into images",
+  },
+  "PDF to Text": {
+    about: "About extracting text from a PDF",
+    how: "How to extract text from a PDF",
+    where: "Where people extract text from a PDF",
+  },
+  "PDF to Word": {
+    about: "About converting a PDF to Word",
+    how: "How to convert a PDF to Word",
+    where: "Where people convert a PDF to Word",
+  },
+  "Word to PDF": {
+    about: "About converting Word to PDF",
+    how: "How to convert Word to PDF",
+    where: "Where people convert Word to PDF",
+  },
+  "PDF to PowerPoint": {
+    about: "About converting a PDF to PowerPoint",
+    how: "How to convert a PDF to PowerPoint",
+    where: "Where people convert a PDF to PowerPoint",
+  },
+  "PowerPoint to PDF": {
+    about: "About converting PowerPoint to PDF",
+    how: "How to convert PowerPoint to PDF",
+    where: "Where people convert PowerPoint to PDF",
+  },
+  "Video Download": {
+    about: "About downloading a video from a share link",
+    how: "How to download a video from a share link",
+    where: "Where people download a video from a share link",
+  },
 };
 
 export function aboutHeading(title: string): string | null {

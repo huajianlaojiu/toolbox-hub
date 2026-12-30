@@ -16,7 +16,7 @@ export default function PrivacyPage() {
     <div className="mx-auto max-w-3xl px-4 py-10">
       <h1 className="text-3xl font-bold tracking-tight"><I18nText id="Privacy Policy" /></h1>
       <p className="mt-2 text-sm text-muted-foreground">
-        <I18nText id="Last updated: 13 December 2026" />
+        <I18nText id="Last updated: 30 December 2026" />
       </p>
 
       <div className="mt-6 space-y-5 text-sm leading-7 text-muted-foreground">
@@ -26,7 +26,7 @@ export default function PrivacyPage() {
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="1. The short version" /></h2>
         <p>
-          <I18nText id="Most tools process your input inside your browser and do not upload it to a server. The Site can still load third-party resources: an advertising script only after you consent, JavaScript engines and language models from a CDN for some tools, and a small number of embedded third-party applications that make their own network requests. These points are described in sections 4 and 5 below." />
+          <I18nText id="Most tools process your input inside your browser and do not upload it to a server. Four conversion tools are the exception: PDF to Word, PDF to PowerPoint, Word to PDF, and PowerPoint to PDF upload the file you choose to the Toolbox Hub conversion server, which converts it and deletes the upload afterward. Video Download sends the share link you paste to a parser proxy operated by Toolbox Hub, which returns the download address. The Site can still load third-party resources: an advertising script only after you consent, JavaScript engines and language models from a CDN for some tools, and a small number of embedded third-party applications that make their own network requests. These points are described in sections 4 and 5 below." />
         </p>
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="2. Information you provide" /></h2>
@@ -37,6 +37,12 @@ export default function PrivacyPage() {
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="3. Files you select" /></h2>
         <p>
           <I18nText id="When you use a tool such as the image compressor, the PDF merger, or the video trimmer, the file is read by JavaScript running in your browser. For these tools the file is not transmitted to a server we operate and is discarded when you close or refresh the page. Some tools need to download a processing engine or language model from a third-party CDN before they can work, so they require an internet connection on first use. A few embedded third-party applications handle data inside an iframe under their own policies." />
+        </p>
+        <p>
+          <I18nText id="PDF to Word, PDF to PowerPoint, Word to PDF, and PowerPoint to PDF work differently. The file you choose is uploaded to the Toolbox Hub conversion server, converted there, and returned to your browser as the download. The server deletes the uploaded file after the conversion. These pages say so above the file picker." />
+        </p>
+        <p>
+          <I18nText id="Video Download does not upload a video from your device. It sends the share link you paste to a parser proxy operated by Toolbox Hub, and the proxy returns the address of the video or the pictures. The download itself comes from the platform that hosts it." />
         </p>
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="4. Advertising and cookies" /></h2>

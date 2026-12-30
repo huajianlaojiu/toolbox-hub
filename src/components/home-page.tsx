@@ -101,7 +101,7 @@ export default function HomePage() {
       <section className="mt-7">
         <SectionHead
           title="PDF tools"
-          countLine="{count} tools. Merge, compress, or protect a file in your browser."
+          countLine="{count} tools. Merge, compress, convert, or protect a PDF."
           count={pdf.length}
           href="/pdf/"
           linkLabel="All PDF tools"

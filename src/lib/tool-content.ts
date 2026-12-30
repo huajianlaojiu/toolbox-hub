@@ -3305,7 +3305,7 @@ const overrides: Record<string, ToolContent> = {
   },
   "images-to-pdf": {
     intro:
-      "Images to PDF turns JPG or PNG files into one PDF named images.pdf, one picture per page, in the order you add them. On the free plan, one run uses the first three images. If you select more, the button says it will build the PDF from the first three. Max width starts at 1600 pixels. A picture wider than the max width gets a page scaled down to that width, with the height scaled by the same ratio. A max width of 0 keeps each picture at its own width. The pictures stay in this browser and are not uploaded.\n\nOther image types are not the job of this page. Convert those first with Image Converter, then come back. If the PDF is still too heavy after you build it, Compress PDF can recompress embedded pictures.",
+      "Images to PDF turns JPG or PNG files into one PDF named images.pdf, one picture per page, in the order you add them. One run uses the first three images. If you select more, the button says it will build the PDF from the first three. Max width starts at 1600 pixels. A picture wider than the max width gets a page scaled down to that width, with the height scaled by the same ratio. A max width of 0 keeps each picture at its own width. The pictures stay in this browser and are not uploaded.\n\nOther image types are not the job of this page. Convert those first with Image Converter, then come back. If the PDF is still too heavy after you build it, Compress PDF can recompress embedded pictures.",
     howTo: [
       { step: "Choose pictures", detail: "Pick JPG or PNG files in the order they should appear. You can add more after the first selection." },
       { step: "Set max width", detail: "It starts at 1600 pixels. Enter 0 to keep each picture's own width, or a smaller width when camera photos would make an oversized PDF." },
@@ -3315,7 +3315,7 @@ const overrides: Record<string, ToolContent> = {
       { q: "Which image types work?", a: "JPG and PNG. Convert other formats on Image Converter first." },
       { q: "Does the order follow my selection?", a: "Yes. The list order is the page order. Re-add files if you need a different order." },
       { q: "Will the PDF be email-sized?", a: "Not automatically. Cap the width for large photos, or open Compress PDF after the PDF is built." },
-      { q: "How many images can I add in one run?", a: "On the free plan, the first three images. If you select more than three, the button says it will build the PDF from the first three." },
+      { q: "How many images can I add in one run?", a: "The first three images. If you select more than three, the button says it will build the PDF from the first three." },
       { q: "Are the pictures uploaded?", a: "No. The PDF is built in your browser." },
     ],
     useCases: [

@@ -38,7 +38,7 @@ export default function DisclaimerPage() {
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="Streaming sites" /></h2>
         <p>
-          <I18nText id="This site has no page that downloads a video or its audio from YouTube or any other streaming site. You need a file you already have." />
+          <I18nText id="Video Download takes a share link from Douyin, Kuaishou, Bilibili, or Xiaohongshu and returns a download address. No page on this site downloads a video or its audio from YouTube. The other video tools work on a file you already have." />
         </p>
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="Third-party links" /></h2>

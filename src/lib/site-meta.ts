@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PRO_MONTHLY_USD, PRO_YEARLY_USD, purchaseAvailable } from "./billing";
+import { howHeading } from "./tool-headings";
 
 export const SITE_URL = "https://toolbox-hub.io";
 
@@ -250,7 +251,7 @@ export function siteFaqItems(): SiteFaqItem[] {
     },
     {
       q: "Is my data uploaded to a server?",
-      a: "Most tools process your input in the browser and do not upload it to a server. Some tools download a processing engine, an OCR language model, or the lamejs MP3 encoder from a third-party CDN on first use. See the privacy policy for what else the site may load.",
+      a: "Most tools process your input in the browser and do not upload it to a server. PDF to Word, PDF to PowerPoint, Word to PDF, and PowerPoint to PDF upload the file to the conversion server and delete it afterward. Video Download sends the pasted share link to a parser proxy. Some tools download a processing engine, an OCR language model, or the lamejs MP3 encoder from a third-party CDN on first use. See the privacy policy for what else the site may load.",
     },
     {
       q: "Can I use these tools on mobile?",
@@ -336,7 +337,7 @@ export function toolPageJsonLd(input: {
     graph.push({
       "@type": "HowTo",
       "@id": `${pageUrl}#howto`,
-      name: `How to use the ${input.title}`,
+      name: howHeading(input.title) ?? `How to use the ${input.title}`,
       description: clipSentences(input.intro, 200),
       url: pageUrl,
       inLanguage: "en",
