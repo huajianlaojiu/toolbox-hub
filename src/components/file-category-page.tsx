@@ -84,7 +84,7 @@ const COPY: Record<
   },
   video: {
     title: "Video tools",
-    countLine: "{count} tools. Trim, compress, or add subtitles in the browser.",
+    countLine: "{count} tools. Trim, compress, or add subtitles. Most files stay on your device.",
     lead: [
       "Toolbox Hub's video file tools are this English page. They trim, join, resize, crop, convert, compress, or caption a file you already have, or save stills and a soundtrack from it.",
       "The work stays on this device and is not uploaded to Toolbox Hub, except Video Download, which sends the pasted link to Toolbox Hub's parser proxy. No account is required. The first job that uses ffmpeg downloads that engine from a third-party CDN, and later jobs reuse the download. Frame capture uses the browser's player and does not download that engine. A long video, or a phone with little free memory, can be slow or fail.",

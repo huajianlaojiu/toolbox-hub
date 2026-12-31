@@ -225,7 +225,7 @@ export function PostArticle({ slug }: { slug: string }) {
         </div>
 
         <section className="mt-14 rounded-xl border bg-muted/40 p-6">
-          <h2 className="text-lg font-semibold"><I18nText id="Tools run privately in your browser" /></h2>
+          <h2 className="text-lg font-semibold"><I18nText id="Where the tools in this guide run" /></h2>
           <p className="mt-2 text-sm text-muted-foreground leading-7">
             <I18nText id={purchaseAvailable()
               ? "Every tool referenced in this guide processes your input in the browser rather than uploading it to a server we operate, and requires no account. A typical single job stays free. Larger batches, history export, and an ad-free page are optional on Pro. A few tools load a processing engine from a CDN on first use; see the privacy policy for details."

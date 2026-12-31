@@ -48,7 +48,7 @@ export default function TermsPage() {
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="3. Your content" /></h2>
         <p>
-          <I18nText id="You keep all rights to the text and files you process with our tools. Most processing happens on your device. The Office conversion tools upload the file to our conversion server only to convert it and delete it afterward. We never claim or license any rights to that content." />
+          <I18nText id="You keep all rights to the text and files you process with our tools. Most processing happens on your device. The Office conversion tools upload the file to our conversion server only to convert it and delete it afterward. Video Download sends the share link you paste to our parser proxy, which returns the download address. We never claim or license any rights to that content." />
         </p>
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="4. No warranty" /></h2>

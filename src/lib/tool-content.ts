@@ -3085,6 +3085,7 @@ const overrides: Record<string, ToolContent> = {
       { q: "Is the file uploaded?", a: "Yes. This conversion runs on the server. The upload is deleted after the file is converted and returned." },
       { q: "Will every PDF look perfect in Word?", a: "Text PDFs keep a close layout with positioned text. Scans become page images. Very complex designs may still need cleanup." },
       { q: "Do you keep my file?", a: "No. Temporary files on the server are removed after the response." },
+      { q: "How large can the PDF be?", a: "Up to 60 MB." },
     ],
     useCases: [
       "Editing a notice that only exists as a PDF.",
@@ -3107,6 +3108,7 @@ const overrides: Record<string, ToolContent> = {
     faq: [
       { q: "Is the file uploaded?", a: "Yes. The server converts the file and deletes the upload afterward." },
       { q: "Can I edit the text on each slide?", a: "When the PDF has real text, LibreOffice places it in text boxes you can edit. Image-only pages stay as pictures." },
+      { q: "How large can the PDF be?", a: "Up to 25 MB." },
     ],
     useCases: [
       "Turning a PDF handout into slides you can reorder.",
@@ -3127,6 +3129,7 @@ const overrides: Record<string, ToolContent> = {
     faq: [
       { q: "Is the file uploaded?", a: "Yes. Conversion runs on the server and the upload is deleted afterward." },
       { q: "Which Word formats work?", a: ".doc and .docx. Macros are not executed." },
+      { q: "How large can the Word file be?", a: "Up to 60 MB." },
     ],
     useCases: [
       "Sending a fixed layout copy of a Word draft.",
@@ -3147,6 +3150,7 @@ const overrides: Record<string, ToolContent> = {
     faq: [
       { q: "Is the file uploaded?", a: "Yes. The server converts the file and deletes the upload afterward." },
       { q: "Are animations preserved?", a: "No. A PDF is a static page per slide." },
+      { q: "How large can the PowerPoint file be?", a: "Up to 60 MB." },
     ],
     useCases: [
       "Sharing a deck as a fixed PDF handout.",
