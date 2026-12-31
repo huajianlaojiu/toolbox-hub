@@ -53,7 +53,7 @@ export default function AboutPage() {
 
         <h2 className="text-xl font-semibold text-foreground"><I18nText id="Where the work happens" /></h2>
         <p>
-          <I18nText id="Most file tools run in your browser. You choose a PDF, a picture, or a video on this device, and the page builds the download there. The file is not uploaded to a server we operate. PDF to Word, PDF to PowerPoint, Word to PDF, and PowerPoint to PDF are the exception: they upload the file to the Toolbox Hub conversion server and delete it afterward. No account is required. Closing the tab drops the file from the tool." />
+          <I18nText id="Most file tools run in your browser. You choose a PDF, a picture, or a video on this device, and the page builds the download there. The file is not uploaded to a server we operate. PDF to Word, PDF to PowerPoint, Word to PDF, and PowerPoint to PDF are the exception: they upload the file to the Toolbox Hub conversion server and delete it afterward. Video Download is a different exception: it does not upload a video from your device, but it sends the share link you paste to Toolbox Hub's parser proxy, which returns the download address. No account is required. Closing the tab drops the file from the tool." />
         </p>
         <p>
           <I18nText id="Some jobs still need a network request, and it is not a copy of your file. The first video tool in a browser downloads an ffmpeg engine from a third-party CDN. Image to Text downloads an OCR language model the first time you use that language. The first MP3 conversion downloads the lamejs script from the unpkg CDN. A few embedded editors load their own code. The privacy policy names those requests." />

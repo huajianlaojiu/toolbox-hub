@@ -132,7 +132,7 @@ export default function ToolsIndex() {
           <div>
             <h3 className="font-semibold text-foreground"><I18nText id="Runs on your device" /></h3>
             <p className="mt-2 text-sm leading-7 text-muted-foreground">
-              <I18nText id="Most conversions, formats and calculations happen in the page, so your input is not sent to a server we operate. A few tools download a processing engine from a CDN on first use; see the privacy policy for details." />
+              <I18nText id="Most conversions, formats and calculations happen in the page, so your input is not sent to a server we operate. PDF to Word, PDF to PowerPoint, Word to PDF, and PowerPoint to PDF upload the file to the conversion server and delete it afterward, and Video Download sends the pasted link to a parser proxy. A few tools download a processing engine from a CDN on first use; see the privacy policy for details." />
             </p>
           </div>
           <div>

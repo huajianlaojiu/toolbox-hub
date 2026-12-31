@@ -157,7 +157,7 @@ export const CATEGORY_BLURBS: Record<string, string> = {
   Audio:
     "Convert between audio formats and trim tracks with a waveform, entirely on your device.",
   Document:
-    "Work with PDFs in your browser: merge, split, compress, rotate, reorder, watermark, number, or password-protect a file. Nothing is uploaded.",
+    "Work with PDFs: merge, split, compress, rotate, reorder, watermark, number, or password-protect a file in your browser, or convert between PDF and Word or PowerPoint. Browser PDF tools do not upload. Word and PowerPoint conversion uploads to the server and deletes the file afterward.",
   File:
     "Pack and unpack archives without installing anything: build a ZIP or TAR from your files, or open an archive and pull out what you need, all processed locally in your browser.",
 };

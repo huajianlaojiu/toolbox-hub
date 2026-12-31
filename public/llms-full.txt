@@ -43,10 +43,10 @@ Each link is a current English page.
 - [Images to PDF](https://toolbox-hub.io/tools/images-to-pdf/): Turn JPG or PNG files into one PDF, in the order you add them.
 - [PDF to Images](https://toolbox-hub.io/tools/pdf-to-images/): Save every PDF page as a PNG, packed in a ZIP.
 - [PDF to Text](https://toolbox-hub.io/tools/pdf-to-text/): Extract the text from a PDF and download a .txt file.
-- [PDF to Word](https://toolbox-hub.io/tools/pdf-to-word/): Convert a PDF to an editable Word .docx on the conversion server. The upload is deleted afterward.
-- [PDF to PowerPoint](https://toolbox-hub.io/tools/pdf-to-powerpoint/): Convert a PDF to a PowerPoint .pptx on the conversion server. The upload is deleted afterward.
-- [Word to PDF](https://toolbox-hub.io/tools/word-to-pdf/): Convert a Word .doc or .docx to PDF on the conversion server. The upload is deleted afterward.
-- [PowerPoint to PDF](https://toolbox-hub.io/tools/powerpoint-to-pdf/): Convert a PowerPoint .ppt or .pptx to PDF on the conversion server. The upload is deleted afterward.
+- [PDF to Word](https://toolbox-hub.io/tools/pdf-to-word/): Convert a PDF to an editable Word .docx on the conversion server. The upload is deleted afterward. The server accepts a file up to 60 MB.
+- [PDF to PowerPoint](https://toolbox-hub.io/tools/pdf-to-powerpoint/): Convert a PDF to a PowerPoint .pptx on the conversion server. The upload is deleted afterward. The server accepts a file up to 25 MB.
+- [Word to PDF](https://toolbox-hub.io/tools/word-to-pdf/): Convert a Word .doc or .docx to PDF on the conversion server. The upload is deleted afterward. The server accepts a file up to 60 MB.
+- [PowerPoint to PDF](https://toolbox-hub.io/tools/powerpoint-to-pdf/): Convert a PowerPoint .ppt or .pptx to PDF on the conversion server. The upload is deleted afterward. The server accepts a file up to 60 MB.
 - [Compress PDF](https://toolbox-hub.io/tools/compress-pdf/): Recompress embedded images and see the original size, new size, and savings
 - [Rotate PDF](https://toolbox-hub.io/tools/rotate-pdf/): Rotate every page, or only the pages you pick, by 90, 180, or 270 degrees
 - [Organize PDF](https://toolbox-hub.io/tools/organize-pdf/): Reorder pages, delete the ones you do not need, and download the new PDF
@@ -74,7 +74,7 @@ Each link is a current English page.
 - [Crop Video](https://toolbox-hub.io/tools/video-cropper/): Crop a region of a video and download an MP4
 - [Add Subtitles](https://toolbox-hub.io/tools/add-subtitles/): Burn SRT, VTT, or ASS captions into a video and download an MP4
 - [Video Converter](https://toolbox-hub.io/tools/video-converter/): MP4 and MOV re-encode to H.264. WebM re-encodes to VP9. MKV copies the selected video and audio. AVI copies video and encodes audio as MP3
-- [Video Download](https://toolbox-hub.io/tools/video-download/): Download a video from a Douyin, Kuaishou, Bilibili, or Xiaohongshu share link, without a watermark.
+- [Video Download](https://toolbox-hub.io/tools/video-download/): Download a video from a Douyin, Kuaishou, Bilibili, or Xiaohongshu share link, without a watermark. The pasted link is sent to Toolbox Hub's parser proxy, which returns the download address, so this page is not local-only. YouTube is not supported.
 - [Video Speed Changer](https://toolbox-hub.io/tools/video-speed-changer/): Play a video from 0.25× to 4× speed
 - [Flip, Rotate and Reverse Video](https://toolbox-hub.io/tools/video-transformer/): Flip, rotate, or play a video backwards
 - [Video to GIF](https://toolbox-hub.io/tools/video-to-gif/): Up to 30 seconds of a video, as a silent GIF

@@ -93,7 +93,7 @@ export const fileGuidePosts: Post[] = [
       { h: "Where the file goes" },
       {
         p:
-          "The PDF stays in the browser tab. Closing or refreshing the page drops it from the tool. The original on your computer is not replaced until you choose to replace it. Write the password down before you close the tab if you used Protect PDF. This site never sees that password and cannot email it back.",
+          "For the browser PDF tools in this guide, the PDF stays in the browser tab. PDF to Word and PDF to PowerPoint, named above, upload the file to the conversion server and delete it afterward. Closing or refreshing the page drops it from the tool. The original on your computer is not replaced until you choose to replace it. Write the password down before you close the tab if you used Protect PDF. This site never sees that password and cannot email it back.",
       },
     ],
   },

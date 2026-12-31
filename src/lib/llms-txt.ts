@@ -109,7 +109,18 @@ function toolsInCategory(category: string): ToolMeta[] {
   return visibleTools.filter((tool) => tool.category === category);
 }
 
+// 线上转换服务 /health 在 2026-12-30 返回的上限：pdf-to-powerpoint 25 MB，其余三个 60 MB。
+const CONVERSION_LIMITS: Record<string, string> = {
+  "pdf-to-word": "60 MB",
+  "word-to-pdf": "60 MB",
+  "powerpoint-to-pdf": "60 MB",
+  "pdf-to-powerpoint": "25 MB",
+};
+
 function toolDescription(tool: ToolMeta): string {
+  if (tool.slug === "video-download") return `${tool.description} The pasted link is sent to Toolbox Hub's parser proxy, which returns the download address, so this page is not local-only. YouTube is not supported.`;
+  const limit = CONVERSION_LIMITS[tool.slug];
+  if (limit) return `${tool.description} The server accepts a file up to ${limit}.`;
   if (tool.slug !== "pdf-toolkit") return tool.description;
   const base = /[.!?]$/.test(tool.description) ? tool.description : `${tool.description}.`;
   return `${base} This page links to those five jobs. Merge PDF, Split PDF, Images to PDF, PDF to Images, and PDF to Text each have their own page.`;

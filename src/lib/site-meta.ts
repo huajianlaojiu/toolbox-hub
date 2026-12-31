@@ -143,7 +143,7 @@ export function siteFactRows(): SiteFactRow[] {
     {
       term: "Files",
       detail:
-        "A typical job runs on the visitor's device, with no account. Some video tools download an ffmpeg engine, Image to Text downloads an OCR model, and the first MP3 conversion downloads the lamejs script, from a third-party CDN.",
+        "A typical job runs on the visitor's device, with no account. PDF to Word, PDF to PowerPoint, Word to PDF, and PowerPoint to PDF upload the file to the conversion server and delete it afterward. Video Download sends the pasted share link to Toolbox Hub's parser proxy. Some video tools download an ffmpeg engine, Image to Text downloads an OCR model, and the first MP3 conversion downloads the lamejs script, from a third-party CDN.",
     },
     {
       term: "Price",
